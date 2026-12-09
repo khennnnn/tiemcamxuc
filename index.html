@@ -320,9 +320,6 @@
   .top-20 {
     top: calc(var(--spacing) * 20);
   }
-  .right-3 {
-    right: calc(var(--spacing) * 3);
-  }
   .right-4 {
     right: calc(var(--spacing) * 4);
   }
@@ -340,9 +337,6 @@
   }
   .left-6 {
     left: calc(var(--spacing) * 6);
-  }
-  .isolate {
-    isolation: isolate;
   }
   .z-10 {
     z-index: 10;
@@ -386,9 +380,6 @@
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
   }
-  .mr-1\.5 {
-    margin-right: calc(var(--spacing) * 1.5);
-  }
   .mb-1\.5 {
     margin-bottom: calc(var(--spacing) * 1.5);
   }
@@ -400,12 +391,6 @@
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
-  }
-  .ml-1 {
-    margin-left: calc(var(--spacing) * 1);
-  }
-  .ml-1\.5 {
-    margin-left: calc(var(--spacing) * 1.5);
   }
   .block {
     display: block;
@@ -431,9 +416,6 @@
   .h-3 {
     height: calc(var(--spacing) * 3);
   }
-  .h-3\.5 {
-    height: calc(var(--spacing) * 3.5);
-  }
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
@@ -448,9 +430,6 @@
   }
   .h-10 {
     height: calc(var(--spacing) * 10);
-  }
-  .h-12 {
-    height: calc(var(--spacing) * 12);
   }
   .h-14 {
     height: calc(var(--spacing) * 14);
@@ -551,9 +530,6 @@
   .w-10 {
     width: calc(var(--spacing) * 10);
   }
-  .w-12 {
-    width: calc(var(--spacing) * 12);
-  }
   .w-14 {
     width: calc(var(--spacing) * 14);
   }
@@ -590,9 +566,6 @@
   .max-w-3xl {
     max-width: var(--container-3xl);
   }
-  .max-w-\[125px\] {
-    max-width: 125px;
-  }
   .max-w-\[170px\] {
     max-width: 170px;
   }
@@ -622,12 +595,6 @@
   }
   .min-w-0 {
     min-width: calc(var(--spacing) * 0);
-  }
-  .min-w-\[36px\] {
-    min-width: 36px;
-  }
-  .min-w-\[40px\] {
-    min-width: 40px;
   }
   .min-w-max {
     min-width: max-content;
@@ -721,9 +688,6 @@
   }
   .gap-3 {
     gap: calc(var(--spacing) * 3);
-  }
-  .gap-3\.5 {
-    gap: calc(var(--spacing) * 3.5);
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
@@ -865,12 +829,6 @@
       border-color: color-mix(in oklab, var(--color-amber-300) 60%, transparent);
     }
   }
-  .border-amber-400\/70 {
-    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 70%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-amber-400) 70%, transparent);
-    }
-  }
   .border-current {
     border-color: currentcolor;
   }
@@ -915,12 +873,6 @@
   }
   .bg-rose-500 {
     background-color: var(--color-rose-500);
-  }
-  .bg-rose-500\/15 {
-    background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 15%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-rose-500) 15%, transparent);
-    }
   }
   .bg-rose-950\/40 {
     background-color: color-mix(in srgb, oklch(27.1% 0.105 12.094) 40%, transparent);
@@ -1181,9 +1133,6 @@
   .py-6 {
     padding-block: calc(var(--spacing) * 6);
   }
-  .pt-0\.5 {
-    padding-top: calc(var(--spacing) * 0.5);
-  }
   .pt-1 {
     padding-top: calc(var(--spacing) * 1);
   }
@@ -1198,12 +1147,6 @@
   }
   .pb-1 {
     padding-bottom: calc(var(--spacing) * 1);
-  }
-  .pb-1\.5 {
-    padding-bottom: calc(var(--spacing) * 1.5);
-  }
-  .pb-2\.5 {
-    padding-bottom: calc(var(--spacing) * 2.5);
   }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
@@ -1326,32 +1269,14 @@
   .text-amber-300 {
     color: var(--color-amber-300);
   }
-  .text-amber-400 {
-    color: var(--color-amber-400);
-  }
-  .text-emerald-400 {
-    color: var(--color-emerald-400);
-  }
   .text-pink-300 {
     color: var(--color-pink-300);
-  }
-  .text-pink-400 {
-    color: var(--color-pink-400);
-  }
-  .text-rose-400 {
-    color: var(--color-rose-400);
   }
   .text-sky-400 {
     color: var(--color-sky-400);
   }
   .text-slate-300 {
     color: var(--color-slate-300);
-  }
-  .text-teal-400 {
-    color: var(--color-teal-400);
-  }
-  .text-violet-400 {
-    color: var(--color-violet-400);
   }
   .text-white {
     color: var(--color-white);
@@ -1386,12 +1311,6 @@
   }
   .opacity-65 {
     opacity: 65%;
-  }
-  .opacity-70 {
-    opacity: 70%;
-  }
-  .opacity-80 {
-    opacity: 80%;
   }
   .opacity-90 {
     opacity: 90%;
@@ -1431,11 +1350,6 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
-  .transition-opacity {
-    transition-property: opacity;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
   .transition-transform {
     transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -1444,10 +1358,6 @@
   .duration-300 {
     --tw-duration: 300ms;
     transition-duration: 300ms;
-  }
-  .ease-in-out {
-    --tw-ease: var(--ease-in-out);
-    transition-timing-function: var(--ease-in-out);
   }
   .backface-hidden {
     backface-visibility: hidden;
@@ -1466,33 +1376,6 @@
     &:is(:where(.group):hover *) {
       @media (hover: hover) {
         text-decoration-line: underline;
-      }
-    }
-  }
-  .hover\:bg-rose-500\/20 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 20%, transparent);
-        @supports (color: color-mix(in lab, red, red)) {
-          background-color: color-mix(in oklab, var(--color-rose-500) 20%, transparent);
-        }
-      }
-    }
-  }
-  .hover\:bg-rose-500\/25 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 25%, transparent);
-        @supports (color: color-mix(in lab, red, red)) {
-          background-color: color-mix(in oklab, var(--color-rose-500) 25%, transparent);
-        }
-      }
-    }
-  }
-  .hover\:text-rose-400 {
-    &:hover {
-      @media (hover: hover) {
-        color: var(--color-rose-400);
       }
     }
   }
@@ -1541,11 +1424,6 @@
   .sm\:col-span-2 {
     @media (width >= 40rem) {
       grid-column: span 2 / span 2;
-    }
-  }
-  .sm\:block {
-    @media (width >= 40rem) {
-      display: block;
     }
   }
   .sm\:flex {
@@ -1598,11 +1476,6 @@
       width: auto;
     }
   }
-  .sm\:max-w-\[165px\] {
-    @media (width >= 40rem) {
-      max-width: 165px;
-    }
-  }
   .sm\:min-w-0 {
     @media (width >= 40rem) {
       min-width: calc(var(--spacing) * 0);
@@ -1638,24 +1511,9 @@
       flex-direction: row;
     }
   }
-  .sm\:items-center {
-    @media (width >= 40rem) {
-      align-items: center;
-    }
-  }
-  .sm\:gap-2 {
-    @media (width >= 40rem) {
-      gap: calc(var(--spacing) * 2);
-    }
-  }
   .sm\:gap-3 {
     @media (width >= 40rem) {
       gap: calc(var(--spacing) * 3);
-    }
-  }
-  .sm\:self-center {
-    @media (width >= 40rem) {
-      align-self: center;
     }
   }
   .sm\:p-5 {
@@ -1730,19 +1588,9 @@
       line-height: var(--tw-leading, var(--text-sm--line-height));
     }
   }
-  .md\:right-5 {
-    @media (width >= 48rem) {
-      right: calc(var(--spacing) * 5);
-    }
-  }
   .md\:flex {
     @media (width >= 48rem) {
       display: flex;
-    }
-  }
-  .md\:hidden {
-    @media (width >= 48rem) {
-      display: none;
     }
   }
   .md\:flex-row {
@@ -1790,11 +1638,6 @@
       grid-column: span 12 / span 12;
     }
   }
-  .lg\:inline {
-    @media (width >= 64rem) {
-      display: inline;
-    }
-  }
   .lg\:grid-cols-3 {
     @media (width >= 64rem) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1804,6 +1647,12 @@
     @media (width >= 64rem) {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .opacity-25 {
+    opacity: 25%;
   }
 }
 @property --tw-translate-x {
@@ -2339,10 +2188,9 @@
       z-index: 0;
       pointer-events: none;
       opacity: var(--glow-opacity);
-      background: radial-gradient(ellipse at 18% 20%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 40%),
-                  radial-gradient(ellipse at 82% 74%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 42%),
-                  radial-gradient(ellipse at 52% 12%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 38%);
-      filter: blur(28px);
+      background: radial-gradient(ellipse at 18% 20%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 58%),
+                  radial-gradient(ellipse at 82% 74%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+                  radial-gradient(ellipse at 52% 12%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 54%);
       animation: floatGlow 14s ease-in-out infinite;
     }
 
@@ -2372,6 +2220,9 @@
     .text-mut { color: var(--text-muted); }
     .bg-black\/55 { background-color: rgb(0 0 0 / 0.55); }
     .max-h-\[88vh\] { max-height: 88vh; }
+    .max-h-\[260px\] { max-height: 260px; }
+    .max-h-\[275px\] { max-height: 275px; }
+    .max-h-\[340px\] { max-height: 340px; }
     .shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
     .py-10 { padding-block: 2.5rem; }
     .whitespace-nowrap { white-space: nowrap; }
@@ -2958,7 +2809,6 @@
     .mini-ctrl-btn:active { transform: scale(0.94); }
 
     /* Chế độ tối ưu cho thiết bị rất yếu & giảm chuyển động (vẫn giữ trọn hiệu ứng chủ đề khi người dùng bật) */
-    html[data-performance="lite"] body::after { filter: blur(16px); }
     html[data-performance="lite"] :is(.backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl) {
       -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
     }
@@ -3004,7 +2854,7 @@
         letter-spacing: -0.008em;
         padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
       }
-      body::after { filter: blur(12px); animation-duration: 22s; }
+      body::after { animation-duration: 22s; }
       .surface-card-hover:hover { transform: none; }
       .home-categories { gap: 1.45rem; padding-bottom: 2rem; }
       .home-category-heading { gap: 0.55rem; }
@@ -3196,7 +3046,7 @@
               <span class="home-feature-icon bg-gradient-to-br from-amber-500/20 to-orange-500/20 themed-accent-icon">🎧</span>
               <span class="home-feature-copy">
                 <span class="home-feature-title theme-heading">Không Gian Âm Thanh</span>
-                <span class="home-feature-description text-sec">8 không gian Lo-Fi, VHS, Neo-Tokyo &amp; Chill biến tấu ngẫu hứng kèm 6 lớp âm thanh môi trường.</span>
+                <span class="home-feature-description text-sec">Đa dạng dòng nhạc Lo-Fi, Jazz, Acoustic, Synthwave, Cổ điển &amp; Thiền biến tấu ngẫu hứng cùng âm thanh thiên nhiên êm dịu.</span>
               </span>
               <span class="home-feature-cta">Mở phòng nhạc <span aria-hidden="true">→</span></span>
             </button>
@@ -3280,7 +3130,7 @@
               </span>
               <span class="home-feature-copy">
                 <span class="home-feature-title theme-heading">Tạp Hóa Vui Nhộn</span>
-                <span class="home-feature-description text-sec">Cái Nút Đỏ Cấm Bấm, Soi Giá Chốt Đơn hãm phanh ví tiền và Văn Mẫu Hủy Kèo.</span>
+                <span class="home-feature-description text-sec">Cái Nút Đỏ Cấm Bấm đầy thử thách và Soi Giá Chốt Đơn giúp hãm phanh ví tiền.</span>
               </span>
               <span class="home-feature-cta">Ghé tạp hóa <span aria-hidden="true">→</span></span>
             </button>
@@ -3420,7 +3270,7 @@
         <!-- Wheel -->
         <div class="lg:col-span-7 surface-card p-5 sm:p-7 flex flex-col items-center">
           <div class="wheel-stage-ring w-full max-w-[360px] aspect-square flex items-center justify-center">
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-md" aria-hidden="true">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md" aria-hidden="true">
               <svg width="34" height="40" viewBox="0 0 36 42" fill="none">
                 <path d="M18 40L4 11C2.5 7.8 4.8 4 8.3 4H27.7C31.2 4 33.5 7.8 32 11L18 40Z" fill="#f59e0b" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
                 <circle cx="18" cy="13" r="3.5" fill="#fffbeb"/>
@@ -3467,7 +3317,7 @@
 
           <!-- Quick Search Filter -->
           <div class="relative">
-            <input id="food-filter-input" aria-label="Tìm món ăn trong danh sách" type="text" oninput="renderFoodUI()" placeholder="Tìm nhanh món trong danh sách..." class="w-full field-input px-3.5 py-2 text-xs min-h-[38px]" />
+            <input id="food-filter-input" aria-label="Tìm món ăn trong danh sách" type="text" oninput="renderFoodUI(false)" placeholder="Tìm nhanh món trong danh sách..." class="w-full field-input px-3.5 py-2 text-xs min-h-[38px]" />
           </div>
 
           <!-- Scrollable Food Tags Container (Fixed Max Height) -->
@@ -3513,7 +3363,7 @@
             </div>
             <button onclick="AudioStudio.stopAllAmbient()" class="text-xs text-mut hover:underline font-semibold">Tắt hết</button>
           </div>
-          <div id="healing-ambient-list" class="space-y-2.5"></div>
+          <div id="healing-ambient-list" class="space-y-2.5 max-h-[340px] overflow-y-auto nice-scroll pr-1"></div>
         </div>
 
         <!-- 1-Line Gratitude Journal (Scrollable) -->
@@ -3631,7 +3481,6 @@
       <div class="flex flex-wrap gap-2 surface-soft rounded-2xl p-1.5 w-fit max-w-full">
         <button id="tools-tab-red" onclick="switchToolsTab('red')" class="tools-tab px-4 py-2.5 rounded-xl text-xs font-bold min-h-[42px]">🔴 Nút Đỏ Cấm Bấm</button>
         <button id="tools-tab-converter" onclick="switchToolsTab('converter')" class="tools-tab px-4 py-2.5 rounded-xl text-xs font-bold min-h-[42px]">🧾 Soi Giá Chốt Đơn</button>
-        <button id="tools-tab-excuse" onclick="switchToolsTab('excuse')" class="tools-tab px-4 py-2.5 rounded-xl text-xs font-bold min-h-[42px]">💬 Văn Mẫu Hủy Kèo</button>
       </div>
 
       <div id="tools-panel-red" class="surface-card p-5 sm:p-7 space-y-4">
@@ -3681,19 +3530,6 @@
         </div>
       </div>
 
-      <div id="tools-panel-excuse" class="hidden max-w-3xl mx-auto surface-card p-5 sm:p-7 space-y-5">
-        <div><h3 class="theme-heading text-xl font-bold">Soạn một lời nhắn khéo léo</h3><p class="text-sm text-sec mt-1">Chọn đúng người nhận, tình huống và sắc thái để có câu nhắn tự nhiên, đúng vai vế và dùng được ngay.</p></div>
-        <div class="space-y-2"><div class="text-xs font-bold">Gửi cho ai?</div><div class="flex flex-wrap gap-2">
-          <button data-val="friends" onclick="setExcuseOption('recipient','friends')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Bạn bè</button><button data-val="boss" onclick="setExcuseOption('recipient','boss')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Sếp</button><button data-val="teacher" onclick="setExcuseOption('recipient','teacher')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Thầy cô</button><button data-val="lover" onclick="setExcuseOption('recipient','lover')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Người thương</button>
-        </div></div>
-        <div class="space-y-2"><div class="text-xs font-bold">Tình huống</div><div class="flex flex-wrap gap-2">
-          <button data-val="cancel" onclick="setExcuseOption('situation','cancel')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Hủy hẹn</button><button data-val="leave" onclick="setExcuseOption('situation','leave')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Xin nghỉ</button><button data-val="reply" onclick="setExcuseOption('situation','reply')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Trả lời muộn</button><button data-val="party" onclick="setExcuseOption('situation','party')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Từ chối cuộc vui</button>
-        </div></div>
-        <div class="space-y-2"><div class="flex justify-between text-xs font-bold"><label for="excuse-level">Sắc thái lời nhắn</label><span id="excuse-level-label" class="text-mut">Khéo léo, tự nhiên</span></div><input id="excuse-level" type="range" min="1" max="10" value="5" oninput="updateExcuseSlider(this.value)" class="chill-slider w-full" /></div>
-        <p class="text-[11px] text-mut" id="excuse-guidance">Mẹo nhỏ: Với Sếp hoặc Thầy cô, nên ưu tiên mức 1–7 để lời nhắn vẫn lịch sự nhé.</p>
-        <div id="excuse-output" class="surface-soft rounded-2xl p-5 text-sm sm:text-base leading-relaxed" aria-live="polite"></div>
-        <div class="flex flex-wrap gap-2"><button onclick="generateExcuse(true)" class="accent-btn flex-1 px-5 py-3 rounded-xl text-xs font-bold min-h-[44px]">🎲 Tạo lời nhắn khác</button><button onclick="copyTextValue(document.getElementById('excuse-output').textContent,'Đã sao chép lời nhắn!')" class="surface-soft px-5 py-3 rounded-xl text-xs font-bold min-h-[44px]">📋 Sao chép</button></div>
-      </div>
     </section>
 
     <!-- ==================== H. GÓC XẢ STRESS ==================== -->
@@ -3823,7 +3659,16 @@
         </div>
       </div>
 
-      <div id="studio-tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      <!-- Bộ lọc nhanh theo dòng nhạc -->
+      <div id="studio-genre-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Lọc theo dòng nhạc">
+        <button type="button" data-genre="all" onclick="AudioStudio.setGenreFilter('all')" class="studio-genre-btn accent-pill shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold min-h-[32px]">✨ Tất cả</button>
+        <button type="button" data-genre="lofi" onclick="AudioStudio.setGenreFilter('lofi')" class="studio-genre-btn surface-soft text-sec shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold min-h-[32px]">📼 Lo-Fi &amp; Chill</button>
+        <button type="button" data-genre="focus" onclick="AudioStudio.setGenreFilter('focus')" class="studio-genre-btn surface-soft text-sec shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold min-h-[32px]">📖 Học sâu &amp; Thiền</button>
+        <button type="button" data-genre="acoustic" onclick="AudioStudio.setGenreFilter('acoustic')" class="studio-genre-btn surface-soft text-sec shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold min-h-[32px]">🎸 Acoustic &amp; Jazz</button>
+        <button type="button" data-genre="synth" onclick="AudioStudio.setGenreFilter('synth')" class="studio-genre-btn surface-soft text-sec shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold min-h-[32px]">🌌 Synth &amp; Vũ trụ</button>
+      </div>
+
+      <div id="studio-tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[275px] overflow-y-auto nice-scroll pr-1"></div>
 
       <!-- Independent Music & Master Volume Sliders -->
       <div class="pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-4" style="border-color: var(--border-subtle);">
@@ -3840,12 +3685,12 @@
       <div class="pt-3 border-t space-y-3" style="border-color: var(--border-subtle);">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-mut">Bộ trộn Âm thanh Môi trường (6 lớp)</span>
-            <p class="text-[11px] text-mut mt-0.5">Kéo nhạc giai điệu về 0% nếu chỉ muốn nghe mưa, đĩa than hoặc tiếng dế.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-mut">Bộ trộn Âm thanh Môi trường</span>
+            <p class="text-[11px] text-mut mt-0.5">Kéo nhạc giai điệu về 0% nếu chỉ muốn nghe mưa, quán cà phê, suối chảy hoặc tiếng ồn nâu.</p>
           </div>
-          <button onclick="AudioStudio.stopAllAmbient()" class="text-xs text-mut hover:underline font-semibold shrink-0">Tắt hết</button>
+          <button type="button" onclick="AudioStudio.stopAllAmbient()" class="text-xs text-mut hover:underline font-semibold shrink-0">Tắt hết</button>
         </div>
-        <div id="studio-ambient-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="studio-ambient-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[260px] overflow-y-auto nice-scroll pr-1"></div>
       </div>
     </div>
   </div>
@@ -3926,28 +3771,129 @@
     }
 
     /* =========================================================================
-       1. HỆ THỐNG NHẠC LO-FI & BIẾN TẤU NGẪU HỨNG V2 (WEB AUDIO ENGINE)
-       - 8 phong cách lạ tai: Cassette Lo-Fi, Neo-Tokyo, VHS Dream, Quán Trà,
-         Trạm Vũ Trụ, Bossa Mưa, Đồi Thông, Đèn Bàn 2h Sáng
-       - Sinh cụm giai điệu Call & Response + đổi hòa âm 8 đoạn + J-Dilla Swing
-       - Stereo Ping-Pong Delay + Convolution Reverb + Tape Warmth Saturation
-       - Tách độc lập Âm lượng Nhạc giai điệu vs Âm thanh môi trường (6 lớp)
+       1. HỆ THỐNG NHẠC & ÂM THANH MÔI TRƯỜNG V3 (WEB AUDIO ENGINE BỀN BỈ)
+       - 14 dòng nhạc phong phú: Lo-Fi, Neo-Tokyo, VHS, Asian Lo-Fi, Space, Bossa,
+         Indie Acoustic, Felt Piano, Synthwave 80s, Celtic Harp, Tropical Marimba,
+         Neo-Classical Strings, Liquid Chill, Chuông Xoay Thiền
+       - 10 lớp âm thanh môi trường phối độc lập (cache buffer sẵn)
+       - Tự động hồi sinh AudioContext (suspended & iOS interrupted), keepalive
+         phiên âm thanh di động, Media Session API, Watchdog chống treo Worker,
+         và cache buffer trống để nghe nhiều giờ không rò rỉ bộ nhớ
     ========================================================================= */
     const AudioStudio = (() => {
       let ctx = null, masterGain = null, musicGain = null, ambientGain = null, sfxBus = null;
       let musicBus = null, chordBus = null, tapeLP = null, tapeShaper = null, reverbSend = null, delaySend = null;
-      let isPlaying = false, currentTrack = 0, masterVol = 0.8, musicVol = 0.78, uiSfxEnabled = false;
+      let isPlaying = false, currentTrack = 0, activeGenreFilter = 'all';
+      let masterVol = 0.8, musicVol = 0.78, uiSfxEnabled = false;
       let autoNext = true, tapeMode = true;
-      let stepIdx = 0, nextNoteTime = 0, schedulerWorker = null, schedulerWorkerUrl = null, schedulerWorkerActive = false, schedulerFallbackId = null;
+      let stepIdx = 0, nextNoteTime = 0;
+      let schedulerWorker = null, schedulerWorkerUrl = null, schedulerWorkerActive = false, schedulerFallbackId = null;
+      let lastSchedulerTickAt = 0;
       let elapsedSec = 0, trackElapsedSec = 0, elapsedTimerId = null, elapsedLastTickAt = 0;
-      let trackTransitionTimerId = null;
+      let trackTransitionTimerId = null, isCrossfading = false;
+      let keepaliveAudio = null, keepaliveUrl = null;
+      let drumBuffers = null, burnFireBuffer = null;
       const AUTO_NEXT_SECONDS = 360;
+
+      // Tạo tệp WAV im lặng 1 giây gọn nhẹ giúp giữ phiên âm thanh khi chuyển tab trên iOS/Android
+      function ensureKeepaliveAudio() {
+        if (keepaliveAudio) return keepaliveAudio;
+        try {
+          const sampleRate = 8000, numSamples = 8000, dataSize = numSamples * 2;
+          const buffer = new ArrayBuffer(44 + dataSize);
+          const view = new DataView(buffer);
+          const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+          writeStr(0, 'RIFF');
+          view.setUint32(4, 36 + dataSize, true);
+          writeStr(8, 'WAVE');
+          writeStr(12, 'fmt ');
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true);
+          view.setUint16(22, 1, true);
+          view.setUint32(24, sampleRate, true);
+          view.setUint32(28, sampleRate * 2, true);
+          view.setUint16(32, 2, true);
+          view.setUint16(34, 16, true);
+          writeStr(36, 'data');
+          view.setUint32(40, dataSize, true);
+          keepaliveUrl = URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+          const a = new Audio();
+          a.src = keepaliveUrl;
+          a.loop = true;
+          a.preload = 'auto';
+          a.setAttribute('playsinline', '');
+          a.setAttribute('webkit-playsinline', '');
+          a.volume = 0.01;
+          keepaliveAudio = a;
+        } catch (e) {
+          keepaliveAudio = null;
+        }
+        return keepaliveAudio;
+      }
+
+      function hasActiveAmbient() {
+        return Object.keys(ambient).some((k) => ambient[k].active);
+      }
+      function hasActiveAudio() {
+        return isPlaying || hasActiveAmbient();
+      }
+
+      function syncKeepalivePlayback() {
+        const active = hasActiveAudio();
+        if (active) {
+          const a = ensureKeepaliveAudio();
+          if (a && a.paused) a.play().catch(() => {});
+        } else if (keepaliveAudio && !keepaliveAudio.paused) {
+          try { keepaliveAudio.pause(); } catch (e) {}
+        }
+        updateMediaSession();
+      }
+
+      function updateMediaSession() {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          const tr = TRACKS[currentTrack] || TRACKS[0];
+          const activeAmbCount = Object.keys(ambient).filter((k) => ambient[k].active).length;
+          const title = isPlaying ? tr.name : (activeAmbCount ? 'Âm thanh môi trường' : 'Tiệm Cảm Xúc');
+          const artist = isPlaying ? tr.desc.split('•')[0].trim() : 'Tiệm Cảm Xúc';
+          if (typeof MediaMetadata !== 'undefined') {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title,
+              artist,
+              album: 'Tiệm Cảm Xúc',
+              artwork: [
+                { src: './assets/icon-192.png', sizes: '192x192', type: 'image/png' },
+                { src: './assets/icon-512.png', sizes: '512x512', type: 'image/png' },
+              ],
+            });
+          }
+          navigator.mediaSession.playbackState = hasActiveAudio() ? 'playing' : 'paused';
+        } catch (e) {}
+      }
+
+      function bindMediaSessionHandlers() {
+        if (!('mediaSession' in navigator) || bindMediaSessionHandlers.bound) return;
+        bindMediaSessionHandlers.bound = true;
+        const safeAction = (name, fn) => {
+          try { navigator.mediaSession.setActionHandler(name, fn); } catch (e) {}
+        };
+        safeAction('play', () => {
+          if (!isPlaying && !hasActiveAmbient()) togglePlay();
+          else ensureAudioAlive(true);
+        });
+        safeAction('pause', () => {
+          if (isPlaying) togglePlay();
+        });
+        safeAction('previoustrack', () => prevTrack());
+        safeAction('nexttrack', () => nextTrack());
+      }
 
       function cancelPendingTrackTransition(restoreGain = true) {
         if (trackTransitionTimerId !== null) {
           clearTimeout(trackTransitionTimerId);
           trackTransitionTimerId = null;
         }
+        isCrossfading = false;
         if (restoreGain && ctx && musicBus) {
           const now = ctx.currentTime;
           musicBus.gain.cancelScheduledValues(now);
@@ -3955,7 +3901,6 @@
         }
       }
 
-      // Motif memory so melodies feel musical yet evolve continually without looping
       let motifState = {
         seed: 1,
         sectionIdx: -1,
@@ -3975,22 +3920,22 @@
       };
 
       const SECTIONS = [
-        { key: 'intro',   label: 'Mở đầu băng cũ',      density: 0.34, octShift: 1, beat: false, halfBeat: false, progIdx: 0, filterHz: 1750, candy: 0.15 },
-        { key: 'groove1', label: 'Nhịp đầu gõ cửa',     density: 0.56, octShift: 1, beat: true,  halfBeat: false, progIdx: 0, filterHz: 2600, candy: 0.25 },
-        { key: 'themeA',  label: 'Giai điệu chính',     density: 0.72, octShift: 1, beat: true,  halfBeat: false, progIdx: 0, filterHz: 3100, candy: 0.35 },
-        { key: 'varB',    label: 'Biến tấu ngẫu hứng',  density: 0.80, octShift: 1, beat: true,  halfBeat: false, progIdx: 1, filterHz: 3300, candy: 0.50 },
-        { key: 'drop',    label: 'Khoảng lặng trôi nổi',density: 0.28, octShift: 1, beat: false, halfBeat: true,  progIdx: 1, filterHz: 1950, candy: 0.40 },
-        { key: 'bridge',  label: 'Đổi màu hòa âm',      density: 0.66, octShift: 1, beat: true,  halfBeat: false, progIdx: 2, filterHz: 3000, candy: 0.45 },
-        { key: 'lift',    label: 'Cao trào êm ái',      density: 0.84, octShift: 2, beat: true,  halfBeat: false, progIdx: 2, filterHz: 3600, candy: 0.60 },
-        { key: 'fade',    label: 'Lắng xuống dịu dàng', density: 0.38, octShift: 1, beat: false, halfBeat: false, progIdx: 3, filterHz: 2050, candy: 0.25 },
+        { key: 'intro',   label: 'Mở đầu băng cũ',       density: 0.34, octShift: 1, beat: false, halfBeat: false, progIdx: 0, filterHz: 1850, candy: 0.15 },
+        { key: 'groove1', label: 'Nhịp đầu gõ cửa',      density: 0.56, octShift: 1, beat: true,  halfBeat: false, progIdx: 0, filterHz: 2650, candy: 0.25 },
+        { key: 'themeA',  label: 'Giai điệu chính',      density: 0.72, octShift: 1, beat: true,  halfBeat: false, progIdx: 0, filterHz: 3100, candy: 0.35 },
+        { key: 'varB',    label: 'Biến tấu ngẫu hứng',   density: 0.80, octShift: 1, beat: true,  halfBeat: false, progIdx: 1, filterHz: 3300, candy: 0.50 },
+        { key: 'drop',    label: 'Khoảng lặng trôi nổi', density: 0.28, octShift: 1, beat: false, halfBeat: true,  progIdx: 1, filterHz: 2050, candy: 0.40 },
+        { key: 'bridge',  label: 'Đổi màu hòa âm',       density: 0.66, octShift: 1, beat: true,  halfBeat: false, progIdx: 2, filterHz: 3000, candy: 0.45 },
+        { key: 'lift',    label: 'Cao trào êm ái',       density: 0.84, octShift: 2, beat: true,  halfBeat: false, progIdx: 2, filterHz: 3600, candy: 0.60 },
+        { key: 'fade',    label: 'Lắng xuống dịu dàng',  density: 0.38, octShift: 1, beat: false, halfBeat: false, progIdx: 3, filterHz: 2150, candy: 0.25 },
       ];
 
-      // 8 distinct sound worlds: Lo-Fi Hip-Hop, Neo-Tokyo City-Pop, VHS Vapor-Chill,
-      // Asian Lo-Fi Fusion, Space Modular, Midnight Bossa, Nordic Folk, Deep Focus Felt Piano
+      // 14 phong cách âm nhạc đa dạng (giữ nguyên thứ tự 8 bài đầu để tương thích bản sao lưu cũ)
       const TRACKS = [
         {
           name: 'Đêm Mưa Băng Cassette',
           desc: 'Dusty Lo-Fi Hip-Hop • Rhodes maj9, swing trống & sub ấm',
+          genre: 'lofi',
           icon: '📼',
           bpm: 74,
           swing: 0.036,
@@ -4012,6 +3957,7 @@
         {
           name: 'Phố Đêm Neo-Tokyo',
           desc: 'City-Pop Jazzhop • FM Piano lấp lánh & nhịp hi-hat lơi',
+          genre: 'lofi',
           icon: '🏮',
           bpm: 84,
           swing: 0.026,
@@ -4033,6 +3979,7 @@
         {
           name: 'Ký Ức Băng VHS',
           desc: 'Vapor-Chill • Synth rung hoài niệm, lọc ấm & nhịp chậm lạ tai',
+          genre: 'synth',
           icon: '🌊',
           bpm: 66,
           swing: 0.04,
@@ -4053,7 +4000,8 @@
         },
         {
           name: 'Quán Trà Đêm Khuya',
-          desc: 'Asian Lo-Fi • Đàn tranh gảy ngân, sáo trúc & gõ phách lofi',
+          desc: 'Asian Lo-Fi • Đàn tranh gảy ngân, sáo trúc & gõ phách êm',
+          genre: 'lofi',
           icon: '🍵',
           bpm: 70,
           swing: 0.032,
@@ -4075,6 +4023,7 @@
         {
           name: 'Trạm Vũ Trụ Trôi Nổi',
           desc: 'Space Ambient • Pad vũ trụ đa tầng & chuông thủy tinh vọng âm',
+          genre: 'synth',
           icon: '🪐',
           bpm: 62,
           swing: 0.01,
@@ -4096,6 +4045,7 @@
         {
           name: 'Bossa Góc Phố Mưa',
           desc: 'Midnight Jazz • Piano đảo phách, Walking Bass & chổi trống',
+          genre: 'acoustic',
           icon: '☕',
           bpm: 88,
           swing: 0.022,
@@ -4117,6 +4067,7 @@
         {
           name: 'Sương Mù Đồi Thông',
           desc: 'Indie Acoustic • Guitar thùng rải dây, cello trầm & sáo gỗ',
+          genre: 'acoustic',
           icon: '🌲',
           bpm: 78,
           swing: 0.015,
@@ -4138,6 +4089,7 @@
         {
           name: 'Đèn Bàn 2 Giờ Sáng',
           desc: 'Deep Focus • Felt Piano mềm tĩnh lặng, nhiều khoảng thở học sâu',
+          genre: 'focus',
           icon: '📖',
           bpm: 60,
           swing: 0.018,
@@ -4156,26 +4108,168 @@
             [[N.E3, N.B3, N.Fs4], [N.C3, N.G3, N.D4], [N.A2, N.E3, N.B3], [N.B2, N.Fs3, N.A3]],
           ],
         },
+        {
+          name: 'Đại Lộ Hoàng Hôn 1988',
+          desc: 'Dreamy Synthwave • Analog Brass ấm, arpeggio 80s & trống retro êm',
+          genre: 'synth',
+          icon: '🌆',
+          bpm: 92,
+          swing: 0.012,
+          chordVoice: 'synthBrass',
+          melVoice: 'arpPluck',
+          candyVoice: 'glass',
+          bassVoice: 'sub',
+          drumStyle: 'synthwave',
+          wobble: 4.5,
+          scale: [N.A4, N.B4, N.C5, N.D5, N.E5, N.G5, N.A5, N.B5],
+          blueNotes: [N.F5],
+          progs: [
+            [[N.A2, N.E3, N.A3, N.C4, N.E4], [N.F2, N.C3, N.F3, N.A3, N.E4], [N.C3, N.G3, N.B3, N.D4, N.E4], [N.G2, N.D3, N.G3, N.B3, N.D4]],
+            [[N.F2, N.C3, N.A3, N.C4, N.E4], [N.G2, N.D3, N.B3, N.D4], [N.E2, N.B2, N.G3, N.B3, N.D4], [N.A2, N.E3, N.C4, N.E4]],
+            [[N.D3, N.A3, N.C4, N.F4], [N.E3, N.B3, N.D4, N.G4], [N.F3, N.C4, N.E4, N.A4], [N.G2, N.D3, N.B3, N.D4]],
+            [[N.A2, N.E3, N.C4], [N.G2, N.D3, N.B3], [N.F2, N.C3, N.A3], [N.E2, N.B2, N.G3]],
+          ],
+        },
+        {
+          name: 'Thung Lũng Đàn Hạc',
+          desc: 'Celtic & Fantasy Folk • Đàn hạc rải dây ngân nga, sáo gỗ & cello dịu',
+          genre: 'acoustic',
+          icon: '🪕',
+          bpm: 72,
+          swing: 0.014,
+          chordVoice: 'harp',
+          melVoice: 'flute',
+          candyVoice: 'harp',
+          bassVoice: 'cello',
+          drumStyle: 'none',
+          wobble: 1.6,
+          scale: [N.D4, N.E4, N.Fs4, N.A4, N.B4, N.D5, N.E5, N.Fs5, N.A5],
+          blueNotes: [N.G4, N.C5],
+          progs: [
+            [[N.D3, N.A3, N.D4, N.Fs4, N.A4], [N.B2, N.Fs3, N.B3, N.D4, N.Fs4], [N.G2, N.D3, N.G3, N.B3, N.D4], [N.A2, N.E3, N.A3, N.Cs4, N.E4]],
+            [[N.G2, N.D3, N.B3, N.D4, N.Fs4], [N.A2, N.E3, N.A3, N.D4, N.E4], [N.B2, N.Fs3, N.D4, N.Fs4], [N.D3, N.A3, N.E4, N.Fs4]],
+            [[N.E3, N.B3, N.D4, N.G4], [N.G2, N.D3, N.A3, N.B3], [N.D3, N.A3, N.Fs4, N.A4], [N.A2, N.E3, N.A3, N.E4]],
+            [[N.D3, N.A3, N.Fs4], [N.G2, N.D3, N.B3], [N.A2, N.E3, N.A3], [N.D3, N.A3, N.D4]],
+          ],
+        },
+        {
+          name: 'Sân Hiên Nhiệt Đới',
+          desc: 'Tropical Lounge • Marimba gỗ ấm, kalimba trong trẻo & shaker nhịp biển',
+          genre: 'lofi',
+          icon: '🌴',
+          bpm: 94,
+          swing: 0.024,
+          chordVoice: 'marimba',
+          melVoice: 'kalimba',
+          candyVoice: 'marimba',
+          bassVoice: 'sub',
+          drumStyle: 'tropical',
+          wobble: 1.8,
+          scale: [N.C4, N.D4, N.E4, N.G4, N.A4, N.C5, N.D5, N.E5, N.G5],
+          blueNotes: [N.F4, N.B4],
+          progs: [
+            [[N.C3, N.G3, N.B3, N.E4], [N.A2, N.E3, N.G3, N.C4], [N.F2, N.C3, N.E3, N.A3], [N.G2, N.D3, N.F3, N.B3]],
+            [[N.F2, N.C3, N.A3, N.E4], [N.G2, N.D3, N.B3, N.E4], [N.E2, N.B2, N.G3, N.D4], [N.A2, N.E3, N.C4, N.G4]],
+            [[N.D3, N.A3, N.C4, N.F4], [N.G2, N.D3, N.F3, N.B3], [N.C3, N.G3, N.E4, N.A4], [N.A2, N.E3, N.G3, N.C4]],
+            [[N.F2, N.C3, N.A3], [N.G2, N.D3, N.B3], [N.C3, N.G3, N.E4], [N.C3, N.E3, N.G3]],
+          ],
+        },
+        {
+          name: 'Khúc Mưa Cổ Điển',
+          desc: 'Neo-Classical • Dàn dây chamber êm mượt hòa quyện Felt Piano sâu lắng',
+          genre: 'focus',
+          icon: '🎻',
+          bpm: 64,
+          swing: 0.01,
+          chordVoice: 'strings',
+          melVoice: 'felt',
+          candyVoice: 'celesta',
+          bassVoice: 'cello',
+          drumStyle: 'none',
+          wobble: 1.2,
+          scale: [N.C4, N.D4, N.Eb4, N.F4, N.G4, N.Ab4, N.Bb4, N.C5, N.D5, N.Eb5],
+          blueNotes: [N.B4],
+          progs: [
+            [[N.C3, N.G3, N.Eb4, N.G4], [N.Ab2, N.Eb3, N.C4, N.G4], [N.Eb3, N.Bb3, N.G4, N.Bb4], [N.Bb2, N.F3, N.D4, N.F4]],
+            [[N.F2, N.C3, N.Ab3, N.Eb4], [N.C3, N.G3, N.Eb4, N.G4], [N.Ab2, N.Eb3, N.C4, N.F4], [N.G2, N.D3, N.B3, N.F4]],
+            [[N.Ab2, N.Eb3, N.C4, N.G4], [N.Bb2, N.F3, N.D4, N.G4], [N.C3, N.G3, N.Eb4, N.Bb4], [N.F2, N.C3, N.Ab3, N.C4]],
+            [[N.C3, N.G3, N.Eb4], [N.F2, N.C3, N.Ab3], [N.G2, N.D3, N.B3], [N.C3, N.G3, N.C4]],
+          ],
+        },
+        {
+          name: 'Sóng Đêm Liquid Chill',
+          desc: 'Liquid Ambient • Sub-bass êm, pad không gian & nhịp breakbeat mượt',
+          genre: 'synth',
+          icon: '🌌',
+          bpm: 86,
+          swing: 0.016,
+          chordVoice: 'spacePad',
+          melVoice: 'fmEp',
+          candyVoice: 'glass',
+          bassVoice: 'sub',
+          drumStyle: 'liquid',
+          wobble: 3.2,
+          scale: [N.E4, N.Fs4, N.G4, N.B4, N.D5, N.E5, N.Fs5, N.G5, N.B5],
+          blueNotes: [N.A4, N.C5],
+          progs: [
+            [[N.E3, N.B3, N.D4, N.Fs4, N.G4], [N.C3, N.G3, N.B3, N.D4, N.E4], [N.A2, N.E3, N.G3, N.B3, N.D4], [N.B2, N.Fs3, N.A3, N.D4]],
+            [[N.C3, N.G3, N.D4, N.E4], [N.D3, N.A3, N.E4, N.Fs4], [N.E3, N.B3, N.Fs4, N.G4], [N.G2, N.D3, N.B3, N.Fs4]],
+            [[N.A2, N.E3, N.C4, N.G4], [N.B2, N.Fs3, N.D4, N.A4], [N.C3, N.G3, N.E4, N.B4], [N.D3, N.A3, N.Fs4, N.A4]],
+            [[N.E3, N.B3, N.G4], [N.C3, N.G3, N.E4], [N.A2, N.E3, N.C4], [N.B2, N.Fs3, N.D4]],
+          ],
+        },
+        {
+          name: 'Chuông Xoay Tĩnh Tâm',
+          desc: 'Zen Meditation • Chuông xoay Tây Tạng ngân dài & hòa âm tĩnh lặng',
+          genre: 'focus',
+          icon: '🪷',
+          bpm: 54,
+          swing: 0.006,
+          chordVoice: 'singingBowl',
+          melVoice: 'singingBowl',
+          candyVoice: 'glass',
+          bassVoice: 'sub',
+          drumStyle: 'none',
+          wobble: 1.0,
+          scale: [N.C4, N.D4, N.G4, N.A4, N.C5, N.D5, N.E5, N.G5],
+          blueNotes: [],
+          progs: [
+            [[N.C3, N.G3, N.D4], [N.F2, N.C3, N.G3], [N.G2, N.D3, N.A3], [N.C3, N.G3, N.E4]],
+            [[N.A2, N.E3, N.C4], [N.F2, N.C3, N.A3], [N.G2, N.D3, N.G3], [N.C3, N.G3, N.D4]],
+            [[N.D3, N.A3, N.E4], [N.G2, N.D3, N.A3], [N.C3, N.G3, N.D4], [N.F2, N.C3, N.G3]],
+            [[N.C3, N.G3, N.C4], [N.G2, N.D3, N.G3], [N.A2, N.E3, N.A3], [N.C3, N.G3, N.D4]],
+          ],
+        },
       ];
 
+      // 10 lớp âm thanh môi trường (giữ nguyên 6 key đầu để tương thích lưu trữ cũ)
       const ambient = {
-        rain:     { active: false, vol: 0.45, src: null, gain: null, modGain: null, lfo: null },
-        vinyl:    { active: false, vol: 0.30, src: null, gain: null, modGain: null, lfo: null },
-        fire:     { active: false, vol: 0.45, src: null, gain: null, modGain: null, lfo: null },
-        ocean:    { active: false, vol: 0.40, src: null, gain: null, modGain: null, lfo: null },
-        wind:     { active: false, vol: 0.35, src: null, gain: null, modGain: null, lfo: null },
-        crickets: { active: false, vol: 0.30, src: null, gain: null, modGain: null, lfo: null },
+        rain:     { active: false, vol: 0.45, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        vinyl:    { active: false, vol: 0.30, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        fire:     { active: false, vol: 0.45, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        ocean:    { active: false, vol: 0.40, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        wind:     { active: false, vol: 0.35, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        crickets: { active: false, vol: 0.30, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        brook:    { active: false, vol: 0.38, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        cafe:     { active: false, vol: 0.36, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        thunder:  { active: false, vol: 0.42, src: null, gain: null, modGain: null, lfo: null, filter: null },
+        brown:    { active: false, vol: 0.36, src: null, gain: null, modGain: null, lfo: null, filter: null },
       };
       const ambientBuffers = {};
 
       const AMBIENT_DEFS = [
-        { k: 'rain',     icon: '🌧️', name: 'Mưa rơi nhẹ' },
-        { k: 'vinyl',    icon: '📼', name: 'Đĩa than lách tách' },
-        { k: 'fire',     icon: '🔥', name: 'Lửa trại ấm' },
-        { k: 'ocean',    icon: '🌊', name: 'Sóng biển xa' },
-        { k: 'wind',     icon: '🍃', name: 'Gió rừng chiều' },
-        { k: 'crickets', icon: '🌙', name: 'Tiếng dế đêm hè' },
+        { k: 'rain',     icon: '🌧️', name: 'Mưa rơi nhẹ',           scale: 0.28 },
+        { k: 'vinyl',    icon: '📼', name: 'Đĩa than lách tách',    scale: 0.20 },
+        { k: 'fire',     icon: '🔥', name: 'Lửa trại ấm',           scale: 0.28 },
+        { k: 'ocean',    icon: '🌊', name: 'Sóng biển xa',          scale: 0.28 },
+        { k: 'wind',     icon: '🍃', name: 'Gió rừng chiều',        scale: 0.26 },
+        { k: 'crickets', icon: '🌙', name: 'Tiếng dế đêm hè',       scale: 0.16 },
+        { k: 'brook',    icon: '🏞️', name: 'Suối chảy róc rách',    scale: 0.25 },
+        { k: 'cafe',     icon: '☕', name: 'Góc quán cà phê',       scale: 0.24 },
+        { k: 'thunder',  icon: '⛈️', name: 'Mưa sấm xa dịu',        scale: 0.30 },
+        { k: 'brown',    icon: '🤎', name: 'Tiếng ồn nâu tập trung', scale: 0.24 },
       ];
+      const AMBIENT_SCALE_MAP = Object.fromEntries(AMBIENT_DEFS.map((d) => [d.k, d.scale]));
       const AUDIO_PREFERENCES_KEY = 'tcx_audio_preferences_v1';
       let audioPreferencesSaveTimer = null;
 
@@ -4257,7 +4351,7 @@
         return true;
       }
 
-      function createReverbIR(c, sec = 2.9, decay = 2.6) {
+      function createReverbIR(c, sec = 2.8, decay = 2.55) {
         const len = Math.floor(c.sampleRate * sec);
         const buf = c.createBuffer(2, len, c.sampleRate);
         for (let ch = 0; ch < 2; ch++) {
@@ -4288,11 +4382,41 @@
         return null;
       }
 
+      function buildDrumBuffers(c) {
+        const makeDecayNoise = (dur, pow) => {
+          const len = Math.max(64, Math.floor(c.sampleRate * dur));
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, pow);
+          return buf;
+        };
+        drumBuffers = {
+          snare: makeDecayNoise(0.125, 1.8),
+          rim: makeDecayNoise(0.048, 2.2),
+          clap: makeDecayNoise(0.14, 1.5),
+          hatClosed: makeDecayNoise(0.044, 2.6),
+          hatOpen: makeDecayNoise(0.17, 1.5),
+          shaker: makeDecayNoise(0.065, 1.9),
+        };
+      }
+
+      function resetAudioGraphRefs() {
+        ctx = null; masterGain = null; musicGain = null; ambientGain = null; sfxBus = null;
+        musicBus = null; chordBus = null; tapeLP = null; tapeShaper = null; reverbSend = null; delaySend = null;
+        drumBuffers = null; burnFireBuffer = null;
+        Object.keys(ambientBuffers).forEach((k) => { delete ambientBuffers[k]; });
+        Object.keys(ambient).forEach((k) => {
+          ambient[k].src = null; ambient[k].gain = null; ambient[k].modGain = null; ambient[k].lfo = null; ambient[k].filter = null;
+        });
+      }
+
       function initCtx() {
+        if (ctx && ctx.state === 'closed') resetAudioGraphRefs();
         if (!ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return null;
           ctx = new AC();
+          buildDrumBuffers(ctx);
 
           const comp = ctx.createDynamicsCompressor();
           comp.threshold.value = -15; comp.knee.value = 18; comp.ratio.value = 3.2;
@@ -4316,7 +4440,6 @@
           chordBus.gain.value = 1.0;
           chordBus.connect(musicBus);
 
-          // Tape Warmth Filter + Gentle Saturation
           tapeLP = ctx.createBiquadFilter();
           tapeLP.type = 'lowpass';
           tapeLP.frequency.value = tapeMode ? 2750 : 9000;
@@ -4326,15 +4449,13 @@
           tapeShaper.curve = tapeMode ? makeSoftClipCurve(6) : null;
           tapeShaper.oversample = '2x';
 
-          // Lush Reverb Send
           const conv = ctx.createConvolver();
-          conv.buffer = createReverbIR(ctx, 2.9, 2.55);
+          conv.buffer = createReverbIR(ctx, 2.8, 2.55);
           const wetLP = ctx.createBiquadFilter();
           wetLP.type = 'lowpass'; wetLP.frequency.value = 1850;
           reverbSend = ctx.createGain();
           reverbSend.gain.value = 0.44;
 
-          // Stereo Ping-Pong Delay Send (for dreamy lo-fi & space echoes)
           delaySend = ctx.createGain();
           delaySend.gain.value = 0.24;
           const dL = ctx.createDelay(1.5); dL.delayTime.value = 0.36;
@@ -4357,7 +4478,6 @@
             dR.connect(tapeLP);
           }
 
-          // Music chain
           musicBus.connect(tapeLP);
           musicBus.connect(reverbSend);
           reverbSend.connect(conv);
@@ -4368,42 +4488,133 @@
           tapeShaper.connect(musicGain);
           musicGain.connect(comp);
 
-          // Ambient & SFX chains stay independent of musicGain!
           ambientGain.connect(comp);
           sfxBus.connect(comp);
 
           comp.connect(masterGain);
           masterGain.connect(ctx.destination);
+
+          ctx.onstatechange = () => {
+            if (!ctx) return;
+            if (ctx.state === 'running') {
+              const now = ctx.currentTime;
+              if (musicBus && !isCrossfading) {
+                musicBus.gain.cancelScheduledValues(now);
+                musicBus.gain.setTargetAtTime(0.9, now, 0.05);
+              }
+              if (chordBus) {
+                chordBus.gain.cancelScheduledValues(now);
+                chordBus.gain.setTargetAtTime(1.0, now, 0.05);
+              }
+              if (isPlaying) {
+                nextNoteTime = now + 0.05;
+                startSchedulerClock();
+                scheduler();
+              }
+              restoreActiveAmbients();
+            } else if ((ctx.state === 'suspended' || ctx.state === 'interrupted') && hasActiveAudio() && !document.hidden) {
+              ctx.resume().catch(() => {});
+            }
+          };
+
+          bindMediaSessionHandlers();
         }
-        if (ctx.state === 'suspended') ctx.resume();
+        if (ctx.state !== 'running') {
+          ctx.resume().catch(() => {});
+        }
         return ctx;
       }
 
-      // Soft Lo-Fi sidechain ducking when kick hits
-      function duckChords(time, depth = 0.62) {
-        if (!ctx || !chordBus) return;
-        const g = chordBus.gain;
-        g.cancelScheduledValues(time);
-        g.setValueAtTime(1.0, time);
-        g.linearRampToValueAtTime(depth, time + 0.025);
-        g.exponentialRampToValueAtTime(1.0, time + 0.28);
+      // Khôi phục lại mọi lớp ambient đang bật nếu AudioContext từng bị đóng/tạo mới
+      function restoreActiveAmbients() {
+        if (!ctx) return;
+        Object.keys(ambient).forEach((k) => {
+          const tr = ambient[k];
+          if (tr.active && !tr.src) {
+            startAmbientGraph(k);
+          } else if (tr.active && tr.gain) {
+            const scaleFactor = AMBIENT_SCALE_MAP[k] || 0.26;
+            tr.gain.gain.setTargetAtTime(tr.vol * scaleFactor, ctx.currentTime, 0.08);
+          }
+        });
       }
 
-      function playInstrument(type, freq, time, dur = 1.8, vel = 0.085, opts = {}) {
-        const c = initCtx(); if (!c || !freq || !isFinite(freq)) return;
+      // Tự động đánh thức AudioContext + Worker + Keepalive sau khi chuyển tab hoặc mở khoá điện thoại
+      function ensureAudioAlive(fromGesture = false) {
+        if (!hasActiveAudio()) return;
+        const c = initCtx();
+        if (!c) return;
+        if (c.state !== 'running') {
+          c.resume().then(() => {
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            if (musicBus && !isCrossfading) {
+              musicBus.gain.cancelScheduledValues(now);
+              musicBus.gain.setTargetAtTime(0.9, now, 0.06);
+            }
+            if (chordBus) {
+              chordBus.gain.cancelScheduledValues(now);
+              chordBus.gain.setTargetAtTime(1.0, now, 0.05);
+            }
+            if (isPlaying) {
+              nextNoteTime = now + 0.05;
+              disposeSchedulerWorker();
+              startSchedulerClock();
+              scheduler();
+            }
+            restoreActiveAmbients();
+          }).catch(() => {});
+        } else {
+          const now = c.currentTime;
+          if (musicBus && !isCrossfading) {
+            musicBus.gain.setTargetAtTime(0.9, now, 0.06);
+          }
+          if (isPlaying) {
+            if (nextNoteTime < now - 0.1 || nextNoteTime > now + 1.5) nextNoteTime = now + 0.05;
+            if (!schedulerWorkerActive && schedulerFallbackId === null) startSchedulerClock();
+            else if (performance.now() - lastSchedulerTickAt > 1200) {
+              disposeSchedulerWorker();
+              startSchedulerClock();
+            }
+            scheduler();
+          }
+          restoreActiveAmbients();
+        }
+        if (fromGesture || !document.hidden) syncKeepalivePlayback();
+      }
+
+      function duckChords(rawTime, depth = 0.65) {
+        if (!ctx || !chordBus) return;
+        const t = Math.max(ctx.currentTime + 0.004, rawTime);
+        const g = chordBus.gain;
+        try {
+          g.cancelScheduledValues(t);
+          g.setValueAtTime(1.0, t);
+          g.linearRampToValueAtTime(Math.max(0.25, depth), t + 0.025);
+          g.exponentialRampToValueAtTime(1.0, t + 0.28);
+        } catch (e) {
+          g.setValueAtTime(1.0, ctx.currentTime);
+        }
+      }
+
+      function playInstrument(type, freq, rawTime, dur = 1.8, vel = 0.085, opts = {}) {
+        const c = initCtx(); if (!c || !freq || !isFinite(freq) || freq <= 0) return;
+        const time = Math.max(c.currentTime + 0.005, rawTime);
+        const safeDur = Math.max(0.12, dur);
         const dest = opts.toSfx ? sfxBus : (opts.toChord ? chordBus : musicBus);
+        if (!dest) return;
         const pan = opts.pan ?? 0;
         const wobbleCents = (tapeMode ? (opts.wobble ?? 3) : 0.8);
 
         const osc1 = c.createOscillator(), osc2 = c.createOscillator();
         const filter = c.createBiquadFilter(), env = c.createGain(), subG = c.createGain();
+        let extraNode = null;
 
-        // Subtle Tape Pitch Drift (Wow / Flutter)
         const drift = (Math.random() - 0.5) * wobbleCents;
         osc1.detune.setValueAtTime(drift, time);
         osc2.detune.setValueAtTime(-drift * 0.7, time);
         if (tapeMode && wobbleCents > 4) {
-          osc1.detune.linearRampToValueAtTime(drift + (Math.random() - 0.5) * wobbleCents * 1.4, time + dur);
+          osc1.detune.linearRampToValueAtTime(drift + (Math.random() - 0.5) * wobbleCents * 1.4, time + safeDur);
         }
 
         if (type === 'celesta') {
@@ -4414,7 +4625,7 @@
           filter.type = 'lowpass'; filter.frequency.setValueAtTime(3000, time);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.015);
-          env.gain.exponentialRampToValueAtTime(0.0005, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
         } else if (type === 'rhodes' || type === 'jazz') {
           osc1.type = 'sine'; osc2.type = 'triangle';
           osc1.frequency.setValueAtTime(freq, time);
@@ -4422,23 +4633,24 @@
           subG.gain.value = type === 'jazz' ? 0.14 : 0.24;
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(type === 'jazz' ? 1550 : 1180, time);
-          filter.frequency.exponentialRampToValueAtTime(420, time + dur);
+          filter.frequency.exponentialRampToValueAtTime(420, time + safeDur);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.022);
-          env.gain.exponentialRampToValueAtTime(0.0006, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0006, time + safeDur);
         } else if (type === 'fmEp') {
           osc1.type = 'sine'; osc2.type = 'sine';
           osc1.frequency.setValueAtTime(freq, time);
           osc2.frequency.setValueAtTime(freq * 3.0, time);
           const fmG = c.createGain();
           fmG.gain.setValueAtTime(freq * 0.85, time);
-          fmG.gain.exponentialRampToValueAtTime(freq * 0.05, time + Math.min(0.6, dur));
+          fmG.gain.exponentialRampToValueAtTime(freq * 0.05, time + Math.min(0.6, safeDur));
           osc2.connect(fmG); fmG.connect(osc1.frequency);
+          extraNode = fmG;
           subG.gain.value = 0.0;
           filter.type = 'lowpass'; filter.frequency.setValueAtTime(2200, time);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.012);
-          env.gain.exponentialRampToValueAtTime(0.0005, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
         } else if (type === 'vhsPad' || type === 'spacePad') {
           osc1.type = type === 'vhsPad' ? 'sawtooth' : 'triangle';
           osc2.type = 'triangle';
@@ -4448,20 +4660,84 @@
           filter.type = 'lowpass';
           filter.Q.value = type === 'vhsPad' ? 1.8 : 0.9;
           filter.frequency.setValueAtTime(type === 'vhsPad' ? 420 : 540, time);
-          filter.frequency.linearRampToValueAtTime(type === 'vhsPad' ? 1050 : 1350, time + dur * 0.45);
-          filter.frequency.exponentialRampToValueAtTime(380, time + dur);
+          filter.frequency.linearRampToValueAtTime(type === 'vhsPad' ? 1050 : 1350, time + safeDur * 0.45);
+          filter.frequency.exponentialRampToValueAtTime(380, time + safeDur);
           env.gain.setValueAtTime(0.0001, time);
-          env.gain.linearRampToValueAtTime(vel * 0.72, time + Math.min(0.55, dur * 0.3));
-          env.gain.exponentialRampToValueAtTime(0.0005, time + dur);
+          env.gain.linearRampToValueAtTime(vel * 0.72, time + Math.min(0.55, safeDur * 0.3));
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
+        } else if (type === 'synthBrass') {
+          osc1.type = 'sawtooth'; osc2.type = 'sawtooth';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 1.0055, time);
+          subG.gain.value = 0.48;
+          filter.type = 'lowpass'; filter.Q.value = 1.4;
+          filter.frequency.setValueAtTime(380, time);
+          filter.frequency.linearRampToValueAtTime(1750, time + Math.min(0.28, safeDur * 0.25));
+          filter.frequency.exponentialRampToValueAtTime(520, time + safeDur);
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(vel * 0.62, time + 0.09);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
+        } else if (type === 'arpPluck') {
+          osc1.type = 'sawtooth'; osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 2, time);
+          subG.gain.value = 0.22;
+          filter.type = 'lowpass'; filter.Q.value = 2.0;
+          filter.frequency.setValueAtTime(2800, time);
+          filter.frequency.exponentialRampToValueAtTime(420, time + Math.min(0.55, safeDur));
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(vel * 0.85, time + 0.008);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
+        } else if (type === 'harp') {
+          osc1.type = 'triangle'; osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 2.0, time);
+          subG.gain.value = 0.2;
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2700, time);
+          filter.frequency.exponentialRampToValueAtTime(620, time + safeDur);
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(vel * 0.95, time + 0.01);
+          env.gain.exponentialRampToValueAtTime(0.0004, time + safeDur);
+        } else if (type === 'marimba') {
+          osc1.type = 'sine'; osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 4.0, time);
+          subG.gain.value = 0.14;
+          filter.type = 'lowpass'; filter.frequency.setValueAtTime(2200, time);
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(vel * 1.05, time + 0.007);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + Math.min(0.85, safeDur));
+        } else if (type === 'strings') {
+          osc1.type = 'sawtooth'; osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 1.0045, time);
+          subG.gain.value = 0.62;
+          filter.type = 'lowpass'; filter.Q.value = 0.7;
+          filter.frequency.setValueAtTime(920, time);
+          filter.frequency.linearRampToValueAtTime(1480, time + safeDur * 0.45);
+          filter.frequency.exponentialRampToValueAtTime(640, time + safeDur);
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(vel * 0.56, time + Math.min(0.65, safeDur * 0.35));
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
+        } else if (type === 'singingBowl') {
+          osc1.type = 'sine'; osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, time);
+          osc2.frequency.setValueAtTime(freq * 2.76, time);
+          subG.gain.value = 0.16;
+          filter.type = 'lowpass'; filter.frequency.setValueAtTime(2100, time);
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(vel * 0.85, time + 0.14);
+          env.gain.exponentialRampToValueAtTime(0.0004, time + safeDur);
         } else if (type === 'glass') {
           osc1.type = 'sine'; osc2.type = 'triangle';
           osc1.frequency.setValueAtTime(freq, time);
-          osc2.frequency.setValueAtTime(freq * 2.756, time); // glassy harmonic
+          osc2.frequency.setValueAtTime(freq * 2.756, time);
           subG.gain.value = 0.11;
           filter.type = 'lowpass'; filter.frequency.setValueAtTime(2600, time);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.01);
-          env.gain.exponentialRampToValueAtTime(0.0004, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0004, time + safeDur);
         } else if (type === 'koto') {
           osc1.type = 'triangle'; osc2.type = 'sawtooth';
           osc1.frequency.setValueAtTime(freq * 1.018, time);
@@ -4470,10 +4746,10 @@
           subG.gain.value = 0.09;
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(2100, time);
-          filter.frequency.exponentialRampToValueAtTime(480, time + dur);
+          filter.frequency.exponentialRampToValueAtTime(480, time + safeDur);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.008);
-          env.gain.exponentialRampToValueAtTime(0.0005, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
         } else if (type === 'guitar') {
           osc1.type = 'triangle'; osc2.type = 'sine';
           osc1.frequency.setValueAtTime(freq, time);
@@ -4481,10 +4757,10 @@
           subG.gain.value = 0.14;
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(1600, time);
-          filter.frequency.exponentialRampToValueAtTime(450, time + dur);
+          filter.frequency.exponentialRampToValueAtTime(450, time + safeDur);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.014);
-          env.gain.exponentialRampToValueAtTime(0.0006, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0006, time + safeDur);
         } else if (type === 'flute') {
           osc1.type = 'sine'; osc2.type = 'triangle';
           osc1.frequency.setValueAtTime(freq * 0.992, time);
@@ -4494,7 +4770,7 @@
           filter.type = 'lowpass'; filter.frequency.setValueAtTime(1700, time);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.11);
-          env.gain.exponentialRampToValueAtTime(0.0006, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0006, time + safeDur);
         } else if (type === 'felt') {
           osc1.type = 'sine'; osc2.type = 'triangle';
           osc1.frequency.setValueAtTime(freq, time);
@@ -4502,10 +4778,10 @@
           subG.gain.value = 0.09;
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(980, time);
-          filter.frequency.exponentialRampToValueAtTime(340, time + dur);
+          filter.frequency.exponentialRampToValueAtTime(340, time + safeDur);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.036);
-          env.gain.exponentialRampToValueAtTime(0.0005, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
         } else if (type === 'kalimba') {
           osc1.type = 'sine'; osc2.type = 'sine';
           osc1.frequency.setValueAtTime(freq, time);
@@ -4514,9 +4790,8 @@
           filter.type = 'lowpass'; filter.frequency.setValueAtTime(2400, time);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + 0.01);
-          env.gain.exponentialRampToValueAtTime(0.0005, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0005, time + safeDur);
         } else {
-          // sub / walkBass / cello
           osc1.type = type === 'sub' ? 'sine' : 'triangle';
           osc2.type = 'sine';
           osc1.frequency.setValueAtTime(freq, time);
@@ -4526,7 +4801,7 @@
           filter.frequency.setValueAtTime(type === 'sub' ? 320 : 620, time);
           env.gain.setValueAtTime(0.0001, time);
           env.gain.linearRampToValueAtTime(vel, time + (type === 'cello' ? 0.35 : 0.03));
-          env.gain.exponentialRampToValueAtTime(0.0006, time + dur);
+          env.gain.exponentialRampToValueAtTime(0.0006, time + safeDur);
         }
 
         osc1.connect(filter);
@@ -4545,12 +4820,23 @@
           env.connect(delaySend);
         }
 
+        osc1.onended = () => {
+          try { osc1.disconnect(); } catch (e) {}
+          try { osc2.disconnect(); } catch (e) {}
+          try { subG.disconnect(); } catch (e) {}
+          try { filter.disconnect(); } catch (e) {}
+          try { env.disconnect(); } catch (e) {}
+          if (panner) try { panner.disconnect(); } catch (e) {}
+          if (extraNode) try { extraNode.disconnect(); } catch (e) {}
+        };
+
         osc1.start(time); osc2.start(time);
-        osc1.stop(time + dur + 0.08); osc2.stop(time + dur + 0.08);
+        osc1.stop(time + safeDur + 0.06); osc2.stop(time + safeDur + 0.06);
       }
 
-      function playKick(time, heavy = false) {
-        const c = initCtx(); if (!c) return;
+      function playKick(rawTime, heavy = false) {
+        const c = initCtx(); if (!c || !musicBus) return;
+        const time = Math.max(c.currentTime + 0.005, rawTime);
         const osc = c.createOscillator(), g = c.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(heavy ? 105 : 88, time);
@@ -4558,56 +4844,55 @@
         g.gain.setValueAtTime(heavy ? 0.18 : 0.13, time);
         g.gain.exponentialRampToValueAtTime(0.0008, time + 0.18);
         osc.connect(g); g.connect(musicBus);
+        osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (e) {} };
         osc.start(time); osc.stop(time + 0.2);
-        duckChords(time, heavy ? 0.56 : 0.72);
+        duckChords(time, heavy ? 0.58 : 0.72);
       }
 
-      function playSnare(time, style = 'lofi', vel = 0.075) {
-        const c = initCtx(); if (!c) return;
-        // Noise burst
-        const dur = style === 'rim' ? 0.045 : 0.12;
-        const len = Math.floor(c.sampleRate * dur);
-        const buf = c.createBuffer(1, len, c.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.8);
-        const src = c.createBufferSource(); src.buffer = buf;
+      function playSnare(rawTime, style = 'lofi', vel = 0.075) {
+        const c = initCtx(); if (!c || !musicBus) return;
+        if (!drumBuffers) buildDrumBuffers(c);
+        const time = Math.max(c.currentTime + 0.005, rawTime);
+        const src = c.createBufferSource();
+        src.buffer = style === 'rim' ? drumBuffers.rim : (style === 'clap' ? drumBuffers.clap : drumBuffers.snare);
         const f = c.createBiquadFilter();
         f.type = 'bandpass';
-        f.frequency.value = style === 'rim' ? 1950 : 1250;
+        f.frequency.value = style === 'rim' ? 1950 : (style === 'clap' ? 1600 : 1250);
         f.Q.value = style === 'rim' ? 2.4 : 0.9;
         const ng = c.createGain(); ng.gain.value = vel;
         src.connect(f); f.connect(ng); ng.connect(musicBus);
+        src.onended = () => { try { src.disconnect(); f.disconnect(); ng.disconnect(); } catch (e) {} };
         src.start(time);
 
-        // Warm woody/snare body
-        const body = c.createOscillator(), bg = c.createGain();
-        body.type = 'triangle';
-        body.frequency.setValueAtTime(style === 'rim' ? 420 : 185, time);
-        body.frequency.exponentialRampToValueAtTime(style === 'rim' ? 260 : 95, time + 0.06);
-        bg.gain.setValueAtTime(vel * 0.65, time);
-        bg.gain.exponentialRampToValueAtTime(0.0008, time + 0.07);
-        body.connect(bg); bg.connect(musicBus);
-        body.start(time); body.stop(time + 0.08);
+        if (style !== 'clap') {
+          const body = c.createOscillator(), bg = c.createGain();
+          body.type = 'triangle';
+          body.frequency.setValueAtTime(style === 'rim' ? 420 : 185, time);
+          body.frequency.exponentialRampToValueAtTime(style === 'rim' ? 260 : 95, time + 0.06);
+          bg.gain.setValueAtTime(vel * 0.65, time);
+          bg.gain.exponentialRampToValueAtTime(0.0008, time + 0.07);
+          body.connect(bg); bg.connect(musicBus);
+          body.onended = () => { try { body.disconnect(); bg.disconnect(); } catch (e) {} };
+          body.start(time); body.stop(time + 0.08);
+        }
       }
 
-      function playHat(time, open = false, vel = 0.028, pan = 0.18) {
-        const c = initCtx(); if (!c) return;
-        const dur = open ? 0.16 : 0.042;
-        const len = Math.floor(c.sampleRate * dur);
-        const buf = c.createBuffer(1, len, c.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, open ? 1.5 : 2.6);
-        const src = c.createBufferSource(); src.buffer = buf;
-        const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5200;
-        const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 9200;
+      function playHat(rawTime, open = false, vel = 0.028, pan = 0.18, shaker = false) {
+        const c = initCtx(); if (!c || !musicBus) return;
+        if (!drumBuffers) buildDrumBuffers(c);
+        const time = Math.max(c.currentTime + 0.005, rawTime);
+        const src = c.createBufferSource();
+        src.buffer = shaker ? drumBuffers.shaker : (open ? drumBuffers.hatOpen : drumBuffers.hatClosed);
+        const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = shaker ? 3800 : 5200;
+        const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = shaker ? 7800 : 9200;
         const g = c.createGain(); g.gain.value = vel;
         src.connect(hp); hp.connect(lp); lp.connect(g);
         const p = createPanner(c, pan);
         if (p) { g.connect(p); p.connect(musicBus); } else { g.connect(musicBus); }
+        src.onended = () => { try { src.disconnect(); hp.disconnect(); lp.disconnect(); g.disconnect(); if (p) p.disconnect(); } catch (e) {} };
         src.start(time);
       }
 
-      // Build a fresh Call & Response motif (16 eighth-note slots = 2 bars)
       function regenerateMotif(tr, density = 0.65) {
         const len = tr.scale.length;
         let deg = Math.floor(len * 0.35 + Math.random() * (len * 0.4));
@@ -4628,7 +4913,6 @@
             });
           }
         });
-        // Response mutates the call (inversion, shift, or peaceful ending resolution)
         const mode = Math.floor(Math.random() * 3);
         const response = call
           .filter(() => Math.random() < 0.85)
@@ -4659,13 +4943,12 @@
         if (!section.beat && !section.halfBeat) return;
 
         if (section.halfBeat) {
-          // Minimal atmospheric breakdown percussion
           if (beatInBar === 0) playKick(t, false);
           if (beatInBar === 6 && Math.random() < 0.6) playHat(t, false, 0.018, -0.2);
           return;
         }
 
-        const human = (Math.random() - 0.5) * 0.01;
+        const human = (Math.random() - 0.5) * 0.008;
         if (style === 'lofi') {
           if (beatInBar === 0 || (beatInBar === 5 && Math.random() < 0.85)) playKick(t + human, true);
           if (barInPhrase === 3 && beatInBar === 7 && Math.random() < 0.6) playKick(t + human, false);
@@ -4690,6 +4973,19 @@
           if (beatInBar === 0 || beatInBar === 3 || beatInBar === 4) playKick(t + human, false);
           if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) playSnare(t + human, 'rim', 0.038);
           playHat(t + human, false, beatInBar % 2 === 0 ? 0.022 : 0.014, -0.2);
+        } else if (style === 'synthwave') {
+          if (beatInBar === 0 || beatInBar === 4) playKick(t + human, true);
+          if (beatInBar === 2 || beatInBar === 6) playSnare(t + human, 'clap', 0.064);
+          playHat(t + human, beatInBar === 7 && barInPhrase % 2 === 1, beatInBar % 2 === 0 ? 0.024 : 0.014, beatInBar % 2 === 0 ? -0.2 : 0.2);
+        } else if (style === 'tropical') {
+          if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) playKick(t + human, false);
+          if (beatInBar === 2 || beatInBar === 6) playSnare(t + human, 'rim', 0.036);
+          playHat(t + human, false, beatInBar % 2 === 0 ? 0.024 : 0.014, beatInBar % 2 === 0 ? 0.26 : -0.26, true);
+        } else if (style === 'liquid') {
+          if (beatInBar === 0 || (beatInBar === 5 && Math.random() < 0.8)) playKick(t + human, true);
+          if (beatInBar === 2 || beatInBar === 6) playSnare(t + human, 'lofi', 0.056);
+          if (beatInBar === 3 || beatInBar === 7) playHat(t + human, beatInBar === 7, 0.022, 0.22);
+          else playHat(t + human, false, 0.014, -0.22);
         }
       }
 
@@ -4702,12 +4998,10 @@
         const secIdx = Math.floor(barNumber / 8) % SECTIONS.length;
         const section = SECTIONS[secIdx];
 
-        // Humanize & apply J-Dilla micro-swing to off-beat 8th notes
         const swingOffset = (beatInBar % 2 === 1) ? tr.swing : 0;
         const jitter = (Math.random() - 0.5) * 0.008;
-        const time = rawTime + swingOffset + jitter;
+        const time = Math.max(ctx.currentTime + 0.006, rawTime + swingOffset + jitter);
 
-        // When entering a new 8-bar section, morph filter & generate a fresh motif
         if (secIdx !== motifState.sectionIdx) {
           motifState.sectionIdx = secIdx;
           regenerateMotif(tr, section.density);
@@ -4725,11 +5019,24 @@
         // 1. Drums / Groove
         scheduleDrums(tr.drumStyle, beatInBar, barInPhrase, time, section);
 
-        // 2. Harmony / Chords with varied voicings & strummed human feel
-        if (tr.chordVoice === 'guitar') {
+        // 2. Harmony / Chords
+        if (tr.chordVoice === 'guitar' || tr.chordVoice === 'harp') {
           const arpIdx = (beatInBar + barInPhrase) % chord.length;
-          if (beatInBar % 2 === 0 || section.density > 0.6) {
-            playInstrument('guitar', chord[arpIdx], time, 1.5, 0.056, { toChord: true, pan: -0.18 + (arpIdx * 0.1), wobble: tr.wobble });
+          if (beatInBar % 2 === 0 || section.density > 0.55) {
+            playInstrument(tr.chordVoice, chord[arpIdx], time, tr.chordVoice === 'harp' ? 2.4 : 1.5, 0.056, {
+              toChord: true,
+              pan: -0.22 + (arpIdx * 0.11),
+              echo: tr.chordVoice === 'harp',
+              wobble: tr.wobble,
+            });
+          }
+        } else if (tr.chordVoice === 'marimba') {
+          if (beatInBar === 0 || beatInBar === 3 || beatInBar === 5) {
+            chord.slice(0, 3).forEach((f, i) => playInstrument('marimba', f, time + i * 0.02, 0.85, 0.048, { toChord: true, pan: -0.24 + i * 0.24, wobble: tr.wobble }));
+          }
+        } else if (tr.chordVoice === 'singingBowl') {
+          if (beatInBar === 0 && barInPhrase % 2 === 0) {
+            chord.forEach((f, i) => playInstrument('singingBowl', f, time + i * 0.16, 6.2, 0.046, { toChord: true, pan: -0.25 + i * 0.25, echo: true, wobble: tr.wobble }));
           }
         } else if (tr.chordVoice === 'koto') {
           if (beatInBar === 0 || (beatInBar === 5 && Math.random() < 0.55)) {
@@ -4746,11 +5053,11 @@
             chord.forEach((f, i) => playInstrument('jazz', f, time + i * 0.018, 1.35, 0.044, { toChord: true, pan: -0.2, wobble: tr.wobble }));
           }
         } else {
-          // Rhodes, FM EP, VHS Pad, Space Pad
+          // Rhodes, FM EP, VHS Pad, Space Pad, SynthBrass, Strings
           const isStab = (beatInBar === 0) || (tr.drumStyle === 'citypop' && beatInBar === 5 && Math.random() < 0.5);
           if (isStab) {
-            const strum = tr.chordVoice === 'vhsPad' || tr.chordVoice === 'spacePad' ? 0.05 : 0.026;
-            const dur = tr.chordVoice === 'spacePad' ? 4.8 : tr.chordVoice === 'vhsPad' ? 3.8 : 2.9;
+            const strum = (tr.chordVoice === 'vhsPad' || tr.chordVoice === 'spacePad' || tr.chordVoice === 'strings') ? 0.05 : 0.026;
+            const dur = tr.chordVoice === 'spacePad' || tr.chordVoice === 'strings' ? 4.6 : (tr.chordVoice === 'vhsPad' || tr.chordVoice === 'synthBrass' ? 3.5 : 2.9);
             chord.forEach((f, i) => {
               playInstrument(tr.chordVoice, f, time + i * strum, dur, 0.048, {
                 toChord: true,
@@ -4758,6 +5065,11 @@
                 wobble: tr.wobble,
               });
             });
+          }
+          // Synthwave 80s pulsing arpeggio layer
+          if (tr.chordVoice === 'synthBrass' && section.density >= 0.5) {
+            const arpFreq = chord[beatInBar % chord.length] * (beatInBar % 4 === 3 ? 2 : 1);
+            playInstrument('arpPluck', arpFreq, time, 0.42, 0.036, { toChord: true, pan: (beatInBar % 2 === 0 ? -0.32 : 0.32), echo: true, wobble: 1.5 });
           }
         }
 
@@ -4769,7 +5081,7 @@
           }
         } else if (beatInBar === 0) {
           const rootLow = chord[0] > 125 ? chord[0] * 0.5 : chord[0];
-          playInstrument(tr.bassVoice, rootLow, time, 3.1, 0.095, { pan: 0, wobble: 1.5 });
+          playInstrument(tr.bassVoice, rootLow, time, tr.chordVoice === 'singingBowl' ? 4.5 : 3.1, 0.095, { pan: 0, wobble: 1.5 });
         } else if (beatInBar === 5 && section.beat && Math.random() < 0.45) {
           const fifthLow = (chord[1] || chord[0]) * 0.5;
           playInstrument(tr.bassVoice, fifthLow, time, 1.1, 0.068, { pan: 0, wobble: 1.5 });
@@ -4782,12 +5094,13 @@
           let freq = melEvent.blue || tr.scale[melEvent.deg % tr.scale.length];
           if (section.octShift === 2 && freq < 540 && Math.random() < 0.6) freq *= 2;
           const melPan = (Math.random() - 0.5) * 0.45;
-          playInstrument(tr.melVoice, freq, time, melEvent.dur, melEvent.vel, {
+          const melDur = tr.melVoice === 'singingBowl' ? 4.2 : melEvent.dur;
+          playInstrument(tr.melVoice, freq, time, melDur, melEvent.vel, {
             pan: melPan,
             echo: true,
             wobble: tr.wobble,
           });
-          if (melEvent.grace && section.density > 0.55) {
+          if (melEvent.grace && section.density > 0.55 && tr.melVoice !== 'singingBowl') {
             const nextDeg = Math.min(tr.scale.length - 1, melEvent.deg + 1);
             playInstrument(tr.melVoice, tr.scale[nextDeg], time + 0.17, 1.1, melEvent.vel * 0.65, {
               pan: -melPan,
@@ -4797,7 +5110,7 @@
           }
         }
 
-        // 5. Stereo Ear-Candy / Ambient Sparkles (occasional unexpected textures)
+        // 5. Stereo Ear-Candy / Ambient Sparkles
         if ((beatInBar === 3 || beatInBar === 7) && Math.random() < section.candy * 0.28) {
           const topNote = tr.scale[Math.floor(tr.scale.length * 0.5 + Math.random() * (tr.scale.length * 0.5))];
           const candyFreq = topNote < 600 ? topNote * 2 : topNote;
@@ -4810,22 +5123,29 @@
       }
 
       function scheduler() {
+        lastSchedulerTickAt = performance.now();
         if (!isPlaying || !ctx) return;
+        if (ctx.state !== 'running') {
+          if (!document.hidden) ctx.resume().catch(() => {});
+          return;
+        }
         const tr = TRACKS[currentTrack];
         const stepDur = (60 / tr.bpm) / 2;
         const now = ctx.currentTime;
 
-        // A background tab can pause/throttle timers. Skip already-expired steps
-        // instead of scheduling a burst of notes when the page becomes active again.
-        if (nextNoteTime < now - stepDur) {
-          const missedSteps = Math.floor((now - nextNoteTime) / stepDur) + 1;
-          nextNoteTime += missedSteps * stepDur;
-          stepIdx += missedSteps;
+        // Kẹp cả hai chiều (quá khứ & tương lai) phòng trường hợp đồng hồ AudioContext di động bị tạm dừng hoặc nhảy mốc
+        if (!Number.isFinite(nextNoteTime) || nextNoteTime < now - stepDur || nextNoteTime > now + 1.5) {
+          nextNoteTime = now + 0.04;
         }
-        while (nextNoteTime < now + 0.14) {
-          scheduleNote(stepIdx, nextNoteTime);
+        let guard = 0;
+        while (nextNoteTime < now + 0.16 && guard < 4) {
+          const s = stepIdx;
+          const t = nextNoteTime;
+          // Tăng bộ đếm TRƯỚC khi phát để không bao giờ bị kẹt vĩnh viễn nếu một nốt gặp ngoại lệ
           nextNoteTime += stepDur;
           stepIdx++;
+          guard++;
+          try { scheduleNote(s, t); } catch (e) {}
         }
       }
 
@@ -4854,16 +5174,23 @@
 
       function startSchedulerClock() {
         if (schedulerWorkerActive || schedulerFallbackId !== null) return;
+        lastSchedulerTickAt = performance.now();
         try {
           if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
             if (!schedulerWorker) {
               const workerSource = [
                 'let timer = null;',
                 'let pending = false;',
-                'function tick() { if (!pending) { pending = true; self.postMessage("tick"); } }',
+                'let pendingAt = 0;',
+                'function tick() {',
+                '  const now = Date.now();',
+                '  if (pending && (now - pendingAt) < 450) return;',
+                '  pending = true; pendingAt = now;',
+                '  self.postMessage("tick");',
+                '}',
                 'self.onmessage = (event) => {',
-                '  if (event.data === "start" && timer === null) timer = setInterval(tick, 40);',
-                '  else if (event.data === "ack") pending = false;',
+                '  if (event.data === "start") { if (timer === null) timer = setInterval(tick, 45); }',
+                '  else if (event.data === "ack") { pending = false; }',
                 '  else if (event.data === "stop") { if (timer !== null) clearInterval(timer); timer = null; pending = false; }',
                 '};'
               ].join('\n');
@@ -4878,7 +5205,7 @@
               schedulerWorker.onerror = () => {
                 const shouldResume = isPlaying;
                 disposeSchedulerWorker();
-                if (shouldResume) schedulerFallbackId = window.setInterval(scheduler, 40);
+                if (shouldResume) schedulerFallbackId = window.setInterval(scheduler, 50);
               };
             }
             schedulerWorker.postMessage('start');
@@ -4888,7 +5215,7 @@
         } catch (e) {
           disposeSchedulerWorker();
         }
-        schedulerFallbackId = window.setInterval(scheduler, 40);
+        schedulerFallbackId = window.setInterval(scheduler, 50);
       }
 
       function fmtElapsed(s) {
@@ -4913,6 +5240,15 @@
         elapsedLastTickAt = Date.now();
         elapsedTimerId = setInterval(() => {
           if (!isPlaying) return;
+          // Watchdog: nếu Worker từng bị đóng băng hoặc AudioContext bị suspended khi nghe lâu, tự khôi phục ngay
+          if (ctx && ctx.state !== 'running' && !document.hidden) {
+            ctx.resume().catch(() => {});
+          }
+          if (!document.hidden && performance.now() - lastSchedulerTickAt > 1200) {
+            disposeSchedulerWorker();
+            startSchedulerClock();
+            scheduler();
+          }
           const now = Date.now();
           const elapsedWholeSeconds = Math.max(0, Math.floor((now - elapsedLastTickAt) / 1000));
           if (!elapsedWholeSeconds) return;
@@ -4926,11 +5262,14 @@
 
       function smoothTransitionNext() {
         if (!isPlaying || !autoNext || trackTransitionTimerId !== null) return;
-        if (!ctx || !musicBus) { nextTrack(); return; }
+        if (!ctx || !musicBus || ctx.state !== 'running') { nextTrack(); return; }
+        isCrossfading = true;
         const now = ctx.currentTime;
-        musicBus.gain.setTargetAtTime(0.02, now, 0.65);
+        musicBus.gain.cancelScheduledValues(now);
+        musicBus.gain.setTargetAtTime(0.03, now, 0.5);
         trackTransitionTimerId = setTimeout(() => {
           trackTransitionTimerId = null;
+          isCrossfading = false;
           if (!isPlaying || !autoNext) {
             cancelPendingTrackTransition(true);
             return;
@@ -4938,12 +5277,15 @@
           currentTrack = (currentTrack + 1) % TRACKS.length;
           stepIdx = 0; trackElapsedSec = 0; motifState.sectionIdx = -1; motifState.progOffset = 0;
           if (ctx && musicBus) {
-            musicBus.gain.cancelScheduledValues(ctx.currentTime);
-            musicBus.gain.setTargetAtTime(0.9, ctx.currentTime, 0.65);
+            const tNow = ctx.currentTime;
+            musicBus.gain.cancelScheduledValues(tNow);
+            musicBus.gain.setTargetAtTime(0.9, tNow, 0.45);
+            nextNoteTime = tNow + 0.05;
           }
           syncUI();
+          updateMediaSession();
           showToast(`🎶 Chuyển sang: ${TRACKS[currentTrack].name}`);
-        }, 1700);
+        }, 1450);
       }
 
       function togglePlay() {
@@ -4956,9 +5298,15 @@
         } else {
           isPlaying = true;
           nextNoteTime = c.currentTime + 0.05;
+          if (musicBus) {
+            musicBus.gain.cancelScheduledValues(c.currentTime);
+            musicBus.gain.setTargetAtTime(0.9, c.currentTime, 0.05);
+          }
           startSchedulerClock();
           startElapsedClock();
+          scheduler();
         }
+        syncKeepalivePlayback();
         syncUI();
       }
 
@@ -4968,12 +5316,31 @@
         persistAudioPreferences();
         stepIdx = 0; trackElapsedSec = 0; motifState.sectionIdx = -1; motifState.progOffset = 0;
         if (autoPlay && !isPlaying) togglePlay();
-        else if (isPlaying && ctx) { nextNoteTime = ctx.currentTime + 0.05; syncUI(); }
-        else syncUI();
+        else if (isPlaying && ctx) {
+          ensureAudioAlive(true);
+          nextNoteTime = ctx.currentTime + 0.05;
+          scheduler();
+          syncUI();
+          updateMediaSession();
+        } else {
+          syncUI();
+          updateMediaSession();
+        }
       }
 
       function nextTrack() { selectTrack(currentTrack + 1, true); }
       function prevTrack() { selectTrack(currentTrack - 1, true); }
+
+      function setGenreFilter(genre) {
+        activeGenreFilter = genre || 'all';
+        document.querySelectorAll('.studio-genre-btn').forEach((btn) => {
+          const act = btn.dataset.genre === activeGenreFilter;
+          btn.className = `studio-genre-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold min-h-[32px] ${act ? 'accent-pill' : 'surface-soft text-sec'}`;
+          btn.setAttribute('aria-pressed', String(act));
+        });
+        renderStudioTracks(true);
+        softTap(250);
+      }
 
       function toggleAutoNext() {
         autoNext = !autoNext;
@@ -4998,7 +5365,6 @@
           tapeLP.frequency.setTargetAtTime(tapeMode ? 2650 : 9000, ctx.currentTime, 0.25);
         }
         if (tapeShaper) {
-          // In clear mode, bypass saturation completely instead of only brightening the filter.
           tapeShaper.curve = tapeMode ? makeSoftClipCurve(6) : null;
         }
         persistAudioPreferences();
@@ -5022,17 +5388,17 @@
       }
 
       function makeNoiseBuffer(c, kind) {
-        const durSec = kind === 'vinyl' ? 6 : 4;
+        const durSec = (kind === 'vinyl' || kind === 'thunder') ? 6 : 4;
         const len = c.sampleRate * durSec;
         const buf = c.createBuffer(2, len, c.sampleRate);
         for (let ch = 0; ch < 2; ch++) {
           const d = buf.getChannelData(ch);
-          let last = 0;
+          let last = 0, b0 = 0, b1 = 0, b2 = 0;
           for (let i = 0; i < len; i++) {
             const w = Math.random() * 2 - 1;
             last = (last + 0.02 * w) / 1.02;
+            const t = i / c.sampleRate;
             if (kind === 'vinyl') {
-              // Sparse, quiet vinyl ticks: the former probabilities created hundreds of clicks per second.
               const dust = Math.random() > 0.999985 ? (Math.random() * 2 - 1) * 0.24 : 0;
               const micro = Math.random() > 0.9999 ? (Math.random() * 2 - 1) * 0.045 : 0;
               d[i] = last * 0.28 + w * 0.004 + dust + micro;
@@ -5042,12 +5408,31 @@
             } else if (kind === 'wind') {
               d[i] = last * 3.0;
             } else if (kind === 'crickets') {
-              // Soft rhythmic nocturnal cricket shimmer
-              const t = i / c.sampleRate;
               const chirpGate = Math.sin(t * 2 * Math.PI * 2.1 + ch * 0.6) > 0.25 ? 1 : 0.05;
               const pulse = Math.sin(t * 2 * Math.PI * 28) * 0.5 + 0.5;
               const carrier = Math.sin(t * 2 * Math.PI * (ch === 0 ? 4280 : 4410));
               d[i] = carrier * chirpGate * pulse * 0.18 + last * 0.25;
+            } else if (kind === 'brook') {
+              // Suối chảy róc rách mềm mại bằng sóng điều biến tần số thấp
+              const ripple = 0.55 + 0.45 * Math.sin(t * 2 * Math.PI * (1.7 + ch * 0.4) + Math.sin(t * 5.2));
+              b0 = 0.99 * b0 + w * 0.06;
+              d[i] = (last * 1.8 + b0 * 1.4 + w * 0.05) * ripple;
+            } else if (kind === 'cafe') {
+              // Không gian quán cà phê êm ái (pink noise ấm + nhịp xôn xao rất nhẹ)
+              b0 = 0.997 * b0 + w * 0.029;
+              b1 = 0.985 * b1 + w * 0.032;
+              b2 = 0.950 * b2 + w * 0.048;
+              const murmur = 0.72 + 0.28 * Math.sin(t * 2 * Math.PI * 0.55 + ch * 1.2);
+              const clink = Math.random() > 0.99996 ? Math.sin(t * 2 * Math.PI * 2250) * 0.22 : 0;
+              d[i] = (b0 + b1 + b2) * 1.35 * murmur + clink;
+            } else if (kind === 'thunder') {
+              // Mưa kèm tiếng sấm xa trầm ấm ở cuối chu kỳ
+              const swell = Math.exp(-Math.pow((t - (3.6 + ch * 0.15)) / 0.85, 2));
+              const rumble = last * 4.4 * swell * (0.7 + 0.3 * Math.sin(t * 2 * Math.PI * 3.4));
+              d[i] = last * 2.1 + w * 0.055 + rumble;
+            } else if (kind === 'brown') {
+              // Tiếng ồn nâu sâu êm dịu cho học tập tập trung
+              d[i] = last * 3.4;
             } else {
               d[i] = last * 2.5 + w * 0.07;
             }
@@ -5056,65 +5441,71 @@
         return buf;
       }
 
+      function stopAmbientNodes(tr) {
+        if (tr.src) { try { tr.src.stop(); } catch (e) {} try { tr.src.disconnect(); } catch (e) {} tr.src = null; }
+        if (tr.filter) { try { tr.filter.disconnect(); } catch (e) {} tr.filter = null; }
+        if (tr.modGain) { try { tr.modGain.disconnect(); } catch (e) {} tr.modGain = null; }
+        if (tr.gain) { try { tr.gain.disconnect(); } catch (e) {} tr.gain = null; }
+        if (tr.lfo) { try { tr.lfo.stop(); } catch (e) {} try { tr.lfo.disconnect(); } catch (e) {} tr.lfo = null; }
+      }
+
+      function startAmbientGraph(key) {
+        const c = initCtx(); if (!c || !ambientGain) return;
+        const tr = ambient[key]; if (!tr) return;
+        stopAmbientNodes(tr);
+        if (!ambientBuffers[key]) ambientBuffers[key] = makeNoiseBuffer(c, key);
+        const src = c.createBufferSource();
+        src.buffer = ambientBuffers[key]; src.loop = true;
+        const f = c.createBiquadFilter();
+        if (key === 'rain') { f.type = 'bandpass'; f.frequency.value = 920; f.Q.value = 0.65; }
+        else if (key === 'vinyl') { f.type = 'highpass'; f.frequency.value = 520; f.Q.value = 0.5; }
+        else if (key === 'crickets') { f.type = 'bandpass'; f.frequency.value = 4350; f.Q.value = 2.4; }
+        else if (key === 'fire') { f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.7; }
+        else if (key === 'ocean') { f.type = 'lowpass'; f.frequency.value = 340; f.Q.value = 0.65; }
+        else if (key === 'brook') { f.type = 'bandpass'; f.frequency.value = 1150; f.Q.value = 0.75; }
+        else if (key === 'cafe') { f.type = 'bandpass'; f.frequency.value = 620; f.Q.value = 0.6; }
+        else if (key === 'thunder') { f.type = 'lowpass'; f.frequency.value = 740; f.Q.value = 0.55; }
+        else if (key === 'brown') { f.type = 'lowpass'; f.frequency.value = 260; f.Q.value = 0.6; }
+        else { f.type = 'lowpass'; f.frequency.value = 440; f.Q.value = 0.65; }
+
+        const modGain = c.createGain();
+        modGain.gain.value = 1.0;
+        const g = c.createGain();
+        const scaleFactor = AMBIENT_SCALE_MAP[key] || 0.26;
+        g.gain.setValueAtTime(0.001, c.currentTime);
+        g.gain.linearRampToValueAtTime(tr.vol * scaleFactor, c.currentTime + 0.35);
+
+        if (key === 'ocean' || key === 'wind' || key === 'brook') {
+          const lfo = c.createOscillator(), lfoG = c.createGain();
+          lfo.frequency.value = key === 'ocean' ? 0.11 : (key === 'wind' ? 0.17 : 0.34);
+          lfoG.gain.value = key === 'brook' ? 0.16 : 0.22;
+          lfo.connect(lfoG); lfoG.connect(modGain.gain); lfo.start(); tr.lfo = lfo;
+        }
+        src.connect(f); f.connect(modGain); modGain.connect(g); g.connect(ambientGain);
+        src.start();
+        tr.src = src; tr.filter = f; tr.modGain = modGain; tr.gain = g;
+      }
+
       function toggleAmbient(key, forceOn = false) {
         const c = initCtx(); if (!c) return;
         const tr = ambient[key]; if (!tr) return;
         if (tr.active && !forceOn) {
           tr.active = false;
-          if (tr.src) {
-            try { tr.src.stop(); } catch (e) {}
-            try { tr.src.disconnect(); } catch (e) {}
-            tr.src = null;
-          }
-          if (tr.modGain) {
-            try { tr.modGain.disconnect(); } catch (e) {}
-            tr.modGain = null;
-          }
-          if (tr.gain) {
-            try { tr.gain.disconnect(); } catch (e) {}
-            tr.gain = null;
-          }
-          if (tr.lfo) {
-            try { tr.lfo.stop(); } catch (e) {}
-            try { tr.lfo.disconnect(); } catch (e) {}
-            tr.lfo = null;
-          }
+          stopAmbientNodes(tr);
         } else if (!tr.active) {
           tr.active = true;
-          if (!ambientBuffers[key]) ambientBuffers[key] = makeNoiseBuffer(c, key);
-          const src = c.createBufferSource();
-          src.buffer = ambientBuffers[key]; src.loop = true;
-          const f = c.createBiquadFilter();
-          if (key === 'rain') { f.type = 'bandpass'; f.frequency.value = 920; f.Q.value = 0.65; }
-          else if (key === 'vinyl') { f.type = 'highpass'; f.frequency.value = 520; f.Q.value = 0.5; }
-          else if (key === 'crickets') { f.type = 'bandpass'; f.frequency.value = 4350; f.Q.value = 2.4; }
-          else if (key === 'fire') { f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.7; }
-          else if (key === 'ocean') { f.type = 'lowpass'; f.frequency.value = 340; f.Q.value = 0.65; }
-          else { f.type = 'lowpass'; f.frequency.value = 440; f.Q.value = 0.65; }
-
-          const modGain = c.createGain();
-          modGain.gain.value = 1.0;
-          const g = c.createGain();
-          const scaleFactor = key === 'crickets' ? 0.16 : key === 'vinyl' ? 0.20 : 0.28;
-          g.gain.setValueAtTime(0.001, c.currentTime);
-          g.gain.linearRampToValueAtTime(tr.vol * scaleFactor, c.currentTime + 0.4);
-
-          if (key === 'ocean' || key === 'wind') {
-            const lfo = c.createOscillator(), lfoG = c.createGain();
-            lfo.frequency.value = key === 'ocean' ? 0.11 : 0.17; lfoG.gain.value = 0.22;
-            lfo.connect(lfoG); lfoG.connect(modGain.gain); lfo.start(); tr.lfo = lfo;
-          }
-          src.connect(f); f.connect(modGain); modGain.connect(g); g.connect(ambientGain);
-          src.start(); tr.src = src; tr.modGain = modGain; tr.gain = g;
+          startAmbientGraph(key);
+        } else {
+          ensureAudioAlive(true);
         }
+        syncKeepalivePlayback();
         syncAmbientButtonsUI();
       }
 
-      // Smooth volume adjustment WITHOUT rebuilding DOM (fixes slider jank!)
       function setAmbientVol(key, v) {
         const tr = ambient[key]; if (!tr) return;
         tr.vol = parseFloat(v);
-        const scaleFactor = key === 'crickets' ? 0.16 : key === 'vinyl' ? 0.20 : 0.28;
+        const scaleFactor = AMBIENT_SCALE_MAP[key] || 0.26;
         if (tr.gain && ctx) tr.gain.gain.setTargetAtTime(tr.vol * scaleFactor, ctx.currentTime, 0.04);
         const pct = `${Math.round(tr.vol * 100)}%`;
         document.querySelectorAll(`[data-amb-slider="${key}"]`).forEach((el) => {
@@ -5132,34 +5523,40 @@
 
       function softTap(freq = 220) {
         if (!uiSfxEnabled) return;
-        const c = initCtx(); if (!c) return;
+        const c = initCtx(); if (!c || !sfxBus) return;
         const t = c.currentTime, osc = c.createOscillator(), g = c.createGain();
         osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t);
         osc.frequency.exponentialRampToValueAtTime(freq * 0.5, t + 0.035);
         g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.04);
-        osc.connect(g); g.connect(sfxBus); osc.start(t); osc.stop(t + 0.045);
+        osc.connect(g); g.connect(sfxBus);
+        osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (e) {} };
+        osc.start(t); osc.stop(t + 0.045);
       }
 
       function softPop(freq = 320) {
-        const c = initCtx(); if (!c) return;
+        const c = initCtx(); if (!c || !sfxBus) return;
         const t = c.currentTime, osc = c.createOscillator(), g = c.createGain();
         osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t);
         osc.frequency.exponentialRampToValueAtTime(freq * 1.38, t + 0.045);
         g.gain.setValueAtTime(0.075, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.052);
-        osc.connect(g); g.connect(sfxBus); osc.start(t); osc.stop(t + 0.055);
+        osc.connect(g); g.connect(sfxBus);
+        osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (e) {} };
+        osc.start(t); osc.stop(t + 0.055);
       }
 
       function playBurnSound(mode) {
-        const c = initCtx(); if (!c) return;
+        const c = initCtx(); if (!c || !sfxBus) return;
         if (mode === 'fire') {
+          if (!burnFireBuffer) burnFireBuffer = makeNoiseBuffer(c, 'fire');
           const src = c.createBufferSource();
-          src.buffer = makeNoiseBuffer(c, 'fire');
+          src.buffer = burnFireBuffer;
           const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 650;
           const g = c.createGain();
           g.gain.setValueAtTime(0.001, c.currentTime);
           g.gain.linearRampToValueAtTime(0.24, c.currentTime + 0.2);
           g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 2.1);
           src.connect(f); f.connect(g); g.connect(sfxBus);
+          src.onended = () => { try { src.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
           src.start(); src.stop(c.currentTime + 2.2);
         } else {
           [N.E5, N.G5, N.B5, N.D6].forEach((fr, i) => playInstrument('celesta', fr, c.currentTime + i * 0.14, 1.8, 0.075, { toSfx: true }));
@@ -5182,13 +5579,14 @@
         const collapsedBtn = document.getElementById('mini-collapsed-btn');
         if (collapsedBtn) collapsedBtn.classList.toggle('is-playing', isPlaying);
         syncAudioPreferenceControls();
-        renderStudioTracks();
+        renderStudioTracks(false);
       }
 
-      function renderStudioTracks() {
+      function renderStudioTracks(forceRebuild = false) {
         const grid = document.getElementById('studio-tracks-grid'); if (!grid) return;
-        if (!grid.children.length) {
-          grid.innerHTML = TRACKS.map((tr, i) => `
+        if (forceRebuild || !grid.children.length) {
+          const list = TRACKS.map((tr, i) => ({ tr, i })).filter(({ tr }) => activeGenreFilter === 'all' || tr.genre === activeGenreFilter);
+          grid.innerHTML = list.map(({ tr, i }) => `
             <button type="button" data-track-idx="${i}" onclick="AudioStudio.selectTrack(${i}, true)" class="p-3.5 rounded-2xl text-left flex items-start gap-3 transition-all">
               <span class="text-2xl shrink-0">${tr.icon}</span>
               <div class="min-w-0">
@@ -5216,7 +5614,7 @@
       function renderAllAmbientPanels() {
         const html = AMBIENT_DEFS.map((d) => `
           <div class="surface-soft rounded-2xl p-3 flex items-center gap-3">
-            <button data-amb-btn="${d.k}" aria-label="Bật hoặc tắt ${d.name}" onclick="AudioStudio.toggleAmbient('${d.k}')" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 transition-all ${ambient[d.k].active ? 'accent-btn' : 'surface-soft'}" title="Bật/tắt ${d.name}">${d.icon}</button>
+            <button type="button" data-amb-btn="${d.k}" aria-label="Bật hoặc tắt ${d.name}" onclick="AudioStudio.toggleAmbient('${d.k}')" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 transition-all ${ambient[d.k].active ? 'accent-btn' : 'surface-soft'}" title="Bật/tắt ${d.name}">${d.icon}</button>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 text-xs font-bold">
                 <span class="truncate">${d.name}</span>
@@ -5231,22 +5629,41 @@
         });
       }
 
-      // Flush volume preferences and clean up Worker when leaving the page (preserve for bfcache).
+      // Tự động phục hồi âm thanh khi quay lại tab, mở khoá màn hình, hoặc chạm màn hình trên điện thoại
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && hasActiveAudio()) {
+          ensureAudioAlive(false);
+        }
+      });
+      window.addEventListener('focus', () => {
+        if (hasActiveAudio()) ensureAudioAlive(false);
+      });
+      ['pointerdown', 'keydown'].forEach((evtName) => {
+        window.addEventListener(evtName, () => {
+          if (!hasActiveAudio()) return;
+          if (!ctx || ctx.state !== 'running' || (keepaliveAudio && keepaliveAudio.paused)) {
+            ensureAudioAlive(true);
+          }
+        }, { passive: true, capture: true });
+      });
+
       window.addEventListener('pagehide', (event) => {
         flushAudioPreferences();
-        if (!event.persisted) disposeSchedulerWorker();
+        if (!event.persisted) {
+          disposeSchedulerWorker();
+          if (keepaliveUrl) { try { URL.revokeObjectURL(keepaliveUrl); } catch (e) {} keepaliveUrl = null; }
+        }
       });
       window.addEventListener('pageshow', (event) => {
-        if (!event.persisted || !isPlaying) return;
-        disposeSchedulerWorker();
-        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-        startSchedulerClock();
+        if (!hasActiveAudio()) return;
+        if (event.persisted) disposeSchedulerWorker();
+        ensureAudioAlive(false);
       });
 
       return {
-        togglePlay, selectTrack, nextTrack, prevTrack, mutateNow,
+        togglePlay, selectTrack, nextTrack, prevTrack, mutateNow, setGenreFilter,
         toggleAutoNext, toggleTapeMode, setMusicVolume, setMasterVolume,
-        toggleAmbient, setAmbientVol, stopAllAmbient,
+        toggleAmbient, setAmbientVol, stopAllAmbient, ensureAudioAlive,
         softTap, softPop, chimeBell, playBurnSound, playInstrument,
         initCtx, syncUI, renderAllAmbientPanels,
         loadPreferences, getPreferences: getAudioPreferences, applyPreferences,
@@ -7564,9 +7981,9 @@
       AudioStudio.chimeBell(); launchConfetti(42);
     }
 
-    function renderFoodUI() {
+    function renderFoodUI(redrawWheel = true) {
       // Any explicit list edit invalidates the 20-slice snapshot from the previous spin.
-      if (!isSpinning) wheelDisplayItems = null;
+      if (redrawWheel && !isSpinning) wheelDisplayItems = null;
       const kw = (document.getElementById('food-filter-input').value || '').trim().toLowerCase();
       const box = document.getElementById('food-list');
       const filtered = wheelItems.map((it, idx) => ({ it, idx })).filter(({ it }) => !kw || it.name.toLowerCase().includes(kw));
@@ -7583,7 +8000,7 @@
           </span>
         `).join('');
       }
-      drawWheel();
+      if (redrawWheel) drawWheel();
     }
 
     function addFoodItem(e) {
@@ -7872,13 +8289,15 @@
     }
 
     function switchToolsTab(tab) {
-      const tabs = ['red', 'converter', 'excuse'];
+      const tabs = ['red', 'converter'];
       if (!tabs.includes(tab)) tab = 'red';
       tabs.forEach((name) => {
         const panel = document.getElementById(`tools-panel-${name}`);
         const button = document.getElementById(`tools-tab-${name}`);
-        panel.classList.toggle('hidden', name !== tab);
-        button.className = `tools-tab px-4 py-2.5 rounded-xl text-xs font-bold min-h-[42px] ${name === tab ? 'accent-pill' : 'surface-soft text-sec'}`;
+        const active = name === tab;
+        panel.classList.toggle('hidden', !active);
+        button.className = `tools-tab px-4 py-2.5 rounded-xl text-xs font-bold min-h-[42px] ${active ? 'accent-pill' : 'surface-soft text-sec'}`;
+        button.setAttribute('aria-pressed', String(active));
       });
       AudioStudio.softTap();
     }
@@ -8054,375 +8473,6 @@
     [convPrice, convWage].forEach((inp) => inp.addEventListener('input', () => { const v = parseVND(inp.value); inp.value = v ? fmtVND(v) : ''; updateConverter(); }));
     document.getElementById('conv-name').addEventListener('input', updateConverter);
 
-    // Văn Mẫu Hủy Kèo / Xin Nghỉ (đúng vai vế theo từng người nhận, tự nhiên & gửi thật được ngay)
-    const excuseState = { recipient: 'friends', situation: 'cancel', level: 5 };
-    const EXCUSE_TEMPLATES = {
-      friends: {
-        cancel: {
-          low: [
-            'Mọi người ơi, hôm nay mình có việc đột xuất ở nhà nên không qua kịp rồi. Thật sự xin lỗi cả nhà, để hôm tới mình mời nước bù lại nhé!',
-            'Nay người mình hơi đuối với đau đầu nhẹ nên xin phép ở nhà nghỉ sớm nha. Chúc cả nhà đi chơi vui vẻ, lần sau mình đi bù nhiệt tình!',
-            'Ui nay mình bị kẹt việc phát sinh đến tối muộn nên đành lỡ hẹn hôm nay rồi. Xin lỗi mọi người nhiều, có gì chụp ảnh gửi vào nhóm cho mình xem ké với nha.',
-            'Hôm nay lịch gia đình mình thay đổi đột ngột nên không đi cùng mọi người được. Hẹn cả nhà cuối tuần sau mình bao kèo cà phê chuộc lỗi nhé!',
-          ],
-          mid: [
-            'Cả nhà ơi, nay mình cạn sạch pin từ chiều tới giờ, sợ ra ngoài ngồi lại làm tụt mood mọi người mất. Cho mình khất kèo hôm nay để sạc pin, tuần sau gặp bù nha!',
-            'Định thay đồ đi rồi mà trời với công việc hôm nay hợp sức giữ chân mình ở nhà luôn. Thôi cho mình xin phép vắng mặt một bữa, lần sau mình có mặt sớm nhất đội!',
-            'Xin lỗi mọi người nha, nay mình bị dí việc phút chót không kịp trở tay. Cả nhà cứ triển trước đi, bữa tới mình chủ động đặt bàn bù lại cho!',
-            'Nay ví với sức khỏe mình đều đang báo đèn vàng rồi, cho mình xin phép ở nhà dưỡng sức một hôm nha. Hẹn kèo trà đá hoặc cà phê tuần tới nhé!',
-          ],
-          high: [
-            'Mọi người ơi, hôm nay pin xã hội của mình tụt nhanh hơn pin điện thoại cũ nữa rồi. Cho mình xin phép nạp lại năng lượng tối nay, hẹn bữa sau trở lại lợi hại gấp đôi nha!',
-            'Tình hình là mình đã lên đồ sẵn sàng trong tâm trí, còn ngoài đời thì việc nhà giữ lại mất rồi. Cả nhà cứ ăn ngon chơi vui, phần kèo bù cứ ghi sổ cho mình!',
-            'Nay lịch trình của mình bị xoay như chong chóng, chắc phải xin khất kèo tối nay thật rồi. Mọi người đi chơi vui nha, nhớ đừng nói xấu đứa vắng mặt là được!',
-            'Hôm nay mình xin phép dùng thẻ miễn trừ một buổi vì cơ thể đang đòi đi ngủ sớm bất thường. Hẹn lần sau mình có mặt đúng giờ và mời nước tạ lỗi cả hội!',
-          ],
-        },
-        leave: {
-          low: [
-            'Mọi người ơi, hôm nay mình hơi mệt nên xin phép vắng buổi gặp/nhóm hôm nay nhé. Phần việc của mình mình sẽ hoàn thành và gửi lại đúng hạn.',
-            'Nay nhà mình có việc bận đột xuất nên mình không tham gia buổi hôm nay được. Có thông tin gì quan trọng mọi người nhắn lại giúp mình với nha, cảm ơn nhiều!',
-            'Xin phép cả nhóm cho mình nghỉ buổi hôm nay vì lịch cá nhân bị trùng giờ. Mình sẽ xem lại biên bản và cập nhật phần việc ngay tối nay.',
-            'Hôm nay sức khỏe mình không ổn lắm nên xin nghỉ một buổi để hồi phục. Mọi người cứ trao đổi nhé, cần gì cứ tag mình trả lời ngay khi xem được.',
-          ],
-          mid: [
-            'Cả nhà ơi, nay mình xin phép vắng mặt một buổi để xử lý nốt việc nhà nhé. Phần việc của mình đã ghi chú rõ rồi, mai mình quay lại chạy tiếp cùng mọi người!',
-            'Hôm nay mình hơi quá tải từ mấy hôm trước nên xin nghỉ một buổi lấy lại tinh thần. Cảm ơn mọi người nhiều, có gì cần hỗ trợ gấp cứ nhắn mình nha.',
-            'Nay lịch mình bị kẹt cứng vào đúng khung giờ họp/tụ tập nên đành xin vắng một hôm. Mình sẽ đọc kỹ tin nhắn nhóm để không bị lỡ nhịp nhé!',
-            'Cho mình xin phép nghỉ buổi hôm nay nha mọi người, tối nay mình xử lý xong việc sẽ gửi cập nhật đầy đủ vào nhóm.',
-          ],
-          high: [
-            'Hôm nay não mình đang chạy chế độ tiết kiệm năng lượng, xin phép cả nhóm cho nghỉ một buổi để khởi động lại cho mượt nha. Phần việc mình vẫn lo đủ!',
-            'Mình xin phép vắng buổi hôm nay để bảo trì sức khỏe định kỳ một chút. Mọi người cứ họp vui vẻ, phần mình làm xong sẽ gửi lên gọn gàng!',
-            'Nay thời tiết với khối lượng việc làm mình tụt mood nhẹ, cho mình xin nghỉ một buổi lấy lại phong độ nhé. Hôm sau quay lại chiến gấp đôi!',
-            'Xin phép vắng mặt một buổi hôm nay nhé cả nhà — vắng người chứ không vắng trách nhiệm đâu, deadline mình vẫn bám sát!',
-          ],
-        },
-        reply: {
-          low: [
-            'Xin lỗi nha, nãy giờ mình bận xử lý việc nên không cầm điện thoại, giờ mới thấy tin nhắn của bạn nè!',
-            'Ôi mình xin lỗi rep trễ quá, nãy giờ mình tập trung làm việc nên để máy im lặng. Giờ mình rảnh rồi, có chuyện gì kể mình nghe đi!',
-            'Sorry bạn nha, chiều nay mình di chuyển liên tục nên chưa kịp mở máy. Vừa về tới nơi là nhắn lại ngay nè!',
-            'Mình mới xong việc nên giờ mới đọc được tin nhắn. Xin lỗi để bạn đợi lâu nha, mình xử lý/trả lời ngay đây!',
-          ],
-          mid: [
-            'Xin lỗi rep muộn nha! Nãy mình thấy thông báo rồi định làm nốt 2 phút là trả lời, ai ngờ cuốn một mạch tới tận giờ luôn.',
-            'Úi sorry bạn nhiều, nãy mình gõ sẵn câu trả lời trong đầu kỹ lắm rồi mà quên mất chưa bấm gửi ngoài đời thật!',
-            'Nay máy mình để chế độ tập trung nên ẩn hết thông báo, giờ mở lên mới thấy tin nhắn của bạn. Đừng giận mình nha!',
-            'Vừa dứt tay khỏi mớ việc là mình mở tin nhắn trả lời liền nè. Xin lỗi để bạn chờ nhé, mời bạn một ly nước lần tới bù lại!',
-          ],
-          high: [
-            'Xin lỗi rep trễ nha! Mình vừa trải qua một buổi bận rộn tới mức điện thoại nằm ngay trước mặt mà nhìn không thấy luôn.',
-            'Sorry bạn nha, nãy mình tưởng đã rep rồi, mở lên xem lại mới thấy tin nhắn vẫn nằm yên trong ô nháp. Đúng là trí nhớ cá vàng!',
-            'Thông báo của bạn vừa kịp giải cứu mình khỏi đống việc ngập đầu nè. Xin lỗi để chờ lâu, giờ mình toàn tâm toàn ý nghe bạn đây!',
-            'Mình đây mình đây! Nãy giờ tắt thông báo học/làm bài nghiêm túc quá nên hơi mất kết nối với thế giới một xíu, đừng dỗi nha!',
-          ],
-        },
-        party: {
-          low: [
-            'Cảm ơn mọi người đã rủ nhé! Tiếc là tối nay mình có việc phải dậy sớm mai nên xin phép khất kèo này, chúc cả nhà liên hoan thật vui!',
-            'Nay dạ dày mình hơi yếu nên không ăn uống khuya cùng mọi người được rồi. Hẹn bữa khác khỏe hơn mình tham gia đầy đủ nhé!',
-            'Tối nay mình có lịch hẹn từ trước nên đành lỡ cuộc vui với cả nhà rồi. Mọi người cứ chơi hết mình nha!',
-            'Cảm ơn cả nhà nhớ tới mình, nhưng tuần này mình hơi bận nên xin hẹn lại dịp tới nhé. Chúc mọi người tối nay thật vui vẻ!',
-          ],
-          mid: [
-            'Mọi người cứ đi vui vẻ nha, tuần này mình đang siết lại giờ ngủ với ví tiền một chút nên xin phép khất kèo này. Hẹn bữa cà phê cuối tuần nhé!',
-            'Thấy kèo hấp dẫn lắm nhưng tối nay mình cần ở nhà nghỉ ngơi để mai còn tỉnh táo. Mọi người đi nhớ giữ sức nha, lần sau mình bù!',
-            'Hôm nay mình xin phép làm khán giả từ xa nhé cả nhà, nay đi làm về hơi oải nên chỉ muốn ăn nhẹ rồi ngủ sớm thôi.',
-            'Cảm ơn mọi người rủ rê, nhưng tháng này mình đã dùng hết hạn mức đi chơi rồi. Hẹn kèo trà đá vỉa hè gọn nhẹ bữa khác nha!',
-          ],
-          high: [
-            'Nghe kèo là muốn đi liền mà chiếc ví với cái lưng mình đồng loạt giơ tay phản đối rồi. Chúc mọi người quẩy vui, mình xin hẹn kèo sau nhẹ nhàng hơn nhé!',
-            'Hôm nay mình đang theo lối sống lành mạnh ăn sạch ngủ sớm được hẳn… nửa ngày rồi, mọi người đừng rủ rê kẻo hỏng kế hoạch nha!',
-            'Xin phép khất kèo tối nay nhé cả nhà — tối nay mình đã có lịch hẹn quan trọng với cái chăn ấm và giấc ngủ 8 tiếng rồi!',
-            'Cả nhà cứ vui hết mình đi nhé, mình ở nhà giữ sức để tuần sau còn đủ tỉnh táo nghe mọi người kể lại chiến tích tối nay!',
-          ],
-        },
-      },
-      boss: {
-        cancel: {
-          low: [
-            'Dạ anh/chị ơi, hôm nay em có việc gia đình đột xuất cần xử lý ngay nên em xin phép dời lịch hẹn hôm nay sang thời điểm thuận tiện hơn cho anh/chị ạ. Em rất xin lỗi vì sự bất tiện này và sẽ chủ động gửi lại cập nhật công việc trước cuối ngày ạ.',
-            'Dạ em chào anh/chị ạ. Hôm nay sức khỏe em không được tốt nên em xin phép hủy lịch gặp chiều nay để nghỉ ngơi ạ. Mọi nội dung cần trao đổi em xin phép gửi qua email/tin nhắn chi tiết để không ảnh hưởng tiến độ ạ.',
-            'Dạ anh/chị ơi, lịch cá nhân của em hôm nay phát sinh việc gấp không thể sắp xếp kịp giờ hẹn. Em thành thật xin lỗi anh/chị và mong anh/chị cho em xin dời sang sáng mai hoặc khung giờ phù hợp với anh/chị ạ.',
-            'Dạ em xin lỗi anh/chị vì báo hơi gấp ạ, hôm nay em có việc riêng đột xuất nên chưa thể tham dự đúng hẹn. Em đã chuẩn bị sẵn tài liệu cần thiết và xin gửi trước để anh/chị tiện xem ạ.',
-          ],
-          mid: [
-            'Dạ anh/chị ơi, hôm nay em hơi bị dồn lịch cá nhân ngoài dự kiến nên xin phép anh/chị cho em dời buổi hẹn hôm nay sang ngày mai ạ. Em sẽ sắp xếp gọn gàng các đầu việc để trao đổi nhanh gọn nhất ạ.',
-            'Dạ anh/chị ơi, chiều nay thời tiết và sức khỏe không ủng hộ em lắm nên em xin phép chuyển lịch gặp sang buổi khác hoặc trao đổi nhanh online nếu anh/chị tiện ạ. Em cảm ơn anh/chị nhiều ạ!',
-            'Dạ em xin phép anh/chị cho em khất lịch hẹn hôm nay nhé ạ, em có chút việc đột xuất cần xử lý trong chiều nay. Em sẽ chủ động cập nhật tiến độ công việc đầy đủ qua tin nhắn ạ.',
-            'Dạ anh/chị ơi, em rất tiếc nhưng hôm nay em không kịp thu xếp qua đúng giờ được ạ. Anh/chị cho em xin phép hẹn lại vào khung giờ anh/chị rảnh gần nhất nhé ạ.',
-          ],
-          high: [
-            'Dạ anh/chị ơi, hôm nay mọi thứ đột nhiên dồn vào cùng một khung giờ khiến em xoay không kịp tay ạ. Anh/chị cho em xin phép dời lịch hẹn sang hôm sau nhé, em hứa hôm đó chuẩn bị thật chu đáo và mời anh/chị ly cà phê tạ lỗi ạ!',
-            'Dạ báo cáo anh/chị, hôm nay năng lượng của em hơi sụt nhẹ nên em xin phép lùi lịch gặp lại một hôm để nạp pin cho tỉnh táo nhất khi trao đổi với anh/chị ạ. Em vẫn bám sát công việc đầy đủ ạ!',
-            'Dạ anh/chị ơi, nay việc cá nhân bất ngờ “gõ cửa” đúng phút 89 nên em đành xin phép dời buổi hẹn hôm nay ạ. Em cảm ơn anh/chị đã thông cảm, mai em sẽ cập nhật gọn gàng ngay ạ!',
-            'Dạ anh/chị cho em xin sử dụng quyền “dời lịch một nhịp” hôm nay nhé ạ, em có việc gấp cần giải quyết trong chiều nay. Mọi đầu việc cần gấp em vẫn online hỗ trợ ngay ạ!',
-          ],
-        },
-        leave: {
-          low: [
-            'Dạ em chào anh/chị ạ. Hôm nay sức khỏe em không đảm bảo (bị mệt/sốt nhẹ) nên em xin phép nghỉ một ngày để nghỉ ngơi ạ. Các đầu việc gấp trong ngày em đã bàn giao và có thể hỗ trợ qua tin nhắn nếu thực sự cần thiết ạ. Em cảm ơn anh/chị!',
-            'Dạ anh/chị ơi, gia đình em có việc đột xuất cần giải quyết trong hôm nay nên em xin phép nghỉ phép một buổi/một ngày ạ. Em sẽ chủ động làm bù và đảm bảo tiến độ công việc tuần này không bị ảnh hưởng ạ.',
-            'Dạ em xin phép anh/chị cho em nghỉ buổi sáng/chiều hôm nay để đi khám sức khỏe định kỳ ạ. Em đã sắp xếp trước các đầu việc ưu tiên và sẽ quay lại xử lý đầy đủ ngay khi xong ạ.',
-            'Dạ anh/chị ơi, em xin phép nghỉ ngày hôm nay vì lý do cá nhân đột xuất ạ. Em đã cập nhật tiến độ hiện tại trên file chung để mọi người tiện theo dõi, rất mong anh/chị thông cảm ạ.',
-          ],
-          mid: [
-            'Dạ anh/chị ơi, hôm nay người em hơi mệt nhẹ, em xin phép anh/chị cho em làm việc tại nhà (hoặc nghỉ buổi chiều) để hồi sức ạ. Em vẫn giữ liên lạc đầy đủ và hoàn thành các đầu việc đúng hạn ạ.',
-            'Dạ sáng nay mưa lớn/đường ngập quá mà em cũng hơi cảm nhẹ, anh/chị cho em xin phép làm việc từ xa hôm nay nhé ạ. Em sẽ online đúng giờ và cập nhật tiến độ đầy đủ ạ!',
-            'Dạ anh/chị ơi, hôm nay em có việc cá nhân cần có mặt ở nhà nên xin phép nghỉ phép một buổi ạ. Em đã xử lý xong phần gấp từ sáng và sẽ hoàn thiện phần còn lại ngay khi quay lại ạ.',
-            'Dạ em chào anh/chị, mấy hôm nay em hơi thiếu ngủ nên sáng nay người hơi uể oải. Anh/chị cho em xin phép nghỉ hôm nay để hồi phục sức khỏe, mai em quay lại làm việc thật hiệu quả ạ.',
-          ],
-          high: [
-            'Dạ báo cáo anh/chị, hôm nay sức khỏe em đang báo “pin yếu cần sạc gấp” nên em xin phép nghỉ một ngày để hồi phục phong độ ạ. Mọi việc gấp em đã chuẩn bị sẵn, mai em quay lại chạy hết công suất ạ!',
-            'Dạ anh/chị ơi, sáng nay trời mưa làm con xe em cũng có dấu hiệu muốn nghỉ phép theo ạ. Anh/chị cho em xin phép làm việc online hôm nay để đảm bảo cả an toàn lẫn tiến độ nhé ạ!',
-            'Dạ anh/chị ơi, hôm nay em xin phép nghỉ một buổi để “bảo trì” sức khỏe một chút ạ. Các đầu việc ưu tiên em đã xử lý gọn gàng trước khi xin phép rồi ạ, em cảm ơn anh/chị nhiều!',
-            'Dạ em xin phép anh/chị nghỉ hôm nay để giải quyết việc nhà đột xuất ạ. Em hứa mai quay lại tinh thần sảng khoái và làm việc gấp đôi để không phụ lòng anh/chị thông cảm ạ!',
-          ],
-        },
-        reply: {
-          low: [
-            'Dạ em xin lỗi anh/chị vì phản hồi muộn ạ. Nãy giờ em đang tập trung xử lý công việc (hoặc đang trên đường di chuyển) nên chưa kịp xem tin nhắn. Em đã nắm thông tin và sẽ triển khai ngay ạ.',
-            'Dạ em chào anh/chị, em thành thật xin lỗi vì trả lời chậm ạ. Em vừa xem được tin nhắn của anh/chị, em xin phép kiểm tra lại chi tiết và phản hồi đầy đủ trong ít phút nữa ạ.',
-            'Dạ em xin lỗi để anh/chị chờ ạ, lúc nãy điện thoại em để chế độ im lặng khi đang họp/làm việc. Em đã nhận yêu cầu và sẽ ưu tiên xử lý ngay bây giờ ạ.',
-            'Dạ em cảm ơn anh/chị đã nhắn ạ, em xin lỗi vì phản hồi hơi trễ. Em đã xem kỹ nội dung và gửi lại cập nhật chi tiết ngay dưới đây ạ.',
-          ],
-          mid: [
-            'Dạ em xin lỗi anh/chị vì rep hơi trễ ạ, nãy giờ em mải tập trung chốt nốt phần việc nên không để ý thông báo điện thoại. Em nhận thông tin ngay và xử lý liền đây ạ!',
-            'Dạ anh/chị ơi, em vừa xong việc cầm máy lên là thấy tin nhắn của anh/chị liền ạ. Em xin lỗi để anh/chị đợi một lát, em phản hồi ngay dưới đây nhé ạ.',
-            'Dạ em xin lỗi phản hồi muộn ạ, lúc nãy em đang di chuyển ngoài đường nên chưa tiện trả lời ngay. Giờ em đã về bàn làm việc và sẽ gửi kết quả sớm nhất cho anh/chị ạ.',
-            'Dạ anh/chị thông cảm cho em trả lời hơi chậm một chút ạ. Em đã đọc kỹ yêu cầu và đang triển khai ngay để kịp tiến độ ạ!',
-          ],
-          high: [
-            'Dạ em xin lỗi anh/chị vì rep chậm ạ, nãy em tập trung làm việc sâu quá nên tắt luôn thông báo cho khỏi xao nhãng. Giờ em đã có mặt và xử lý ngay yêu cầu của anh/chị đây ạ!',
-            'Dạ em thành thật xin lỗi để anh/chị chờ ạ — em vừa hoàn thành xong một đầu việc khác thì thấy tin nhắn của anh/chị ngay. Em ưu tiên xử lý việc này trước tiên luôn ạ!',
-            'Dạ em đây anh/chị ơi! Nãy điện thoại em để chế độ yên lặng mà nó yên lặng nhiệt tình quá nên giờ mới thấy tin. Em vào việc xử lý ngay lập tức ạ!',
-            'Dạ em xin lỗi anh/chị rep hơi muộn một nhịp ạ. Em đã tiếp nhận đủ thông tin và bắt tay làm ngay để gửi anh/chị sớm nhất nhé ạ!',
-          ],
-        },
-        party: {
-          low: [
-            'Dạ em cảm ơn anh/chị và mọi người đã rủ ạ! Tiếc là tối nay em có việc gia đình đã hẹn trước nên chưa thể tham gia cùng team được. Em chúc anh/chị và cả nhà buổi liên hoan thật vui vẻ ạ!',
-            'Dạ em rất cảm ơn lời mời của anh/chị ạ. Tối nay sức khỏe em không được ổn lắm nên em xin phép vắng mặt buổi liên hoan hôm nay. Hẹn dịp tới em sẽ tham gia đầy đủ cùng team ạ!',
-            'Dạ anh/chị ơi, tối nay em có lịch cá nhân khá gấp nên đành xin phép khất buổi gặp mặt hôm nay ạ. Em chúc mọi người có một buổi tối thật vui và gắn kết ạ!',
-            'Dạ em cảm ơn anh/chị đã mời ạ. Mai em có lịch dậy rất sớm nên tối nay em xin phép về nghỉ sớm ạ, rất mong dịp sau được tham gia trọn vẹn cùng mọi người ạ.',
-          ],
-          mid: [
-            'Dạ em cảm ơn anh/chị đã rủ ạ, tiếc quá tối nay em lại vướng chút việc nhà nên đành xin phép vắng mặt một bữa. Chúc anh/chị và team liên hoan thật vui nhé ạ!',
-            'Dạ nay dạ dày em hơi yếu nên em xin phép khất kèo ăn uống tối nay cùng mọi người ạ. Hẹn bữa tới khỏe khoắn hơn em sẽ có mặt đầy đủ cùng team ạ!',
-            'Dạ cảm ơn anh/chị nhiều ạ! Tối nay em hơi mệt sau cả tuần làm việc nên xin phép về sớm nạp lại năng lượng, chúc cả nhà mình ăn ngon chơi vui nhé ạ!',
-            'Dạ em tiếc lắm nhưng tối nay có hẹn trước với gia đình mất rồi ạ. Em xin phép hẹn lại team vào buổi tụ tập gần nhất nhé ạ!',
-          ],
-          high: [
-            'Dạ em cảm ơn anh/chị rủ rê ạ, nghe menu là thấy hấp dẫn rồi mà tối nay việc nhà giữ chân em mất tiêu. Chúc anh/chị và team liên hoan thật vui, nhớ chụp ảnh cho em xem ké với ạ!',
-            'Dạ tối nay em xin phép làm “cổ động viên từ xa” cho buổi liên hoan của team nhé anh/chị, mai em có lịch sớm nên cần sạc pin sớm một hôm ạ. Hẹn kèo sau em góp mặt đủ ạ!',
-            'Dạ nay cơ thể em phát tín hiệu cần ăn nhẹ ngủ sớm nên em đành xin phép khất tiệc tối nay ạ. Chúc anh/chị và mọi người có buổi tối thật vui và nhiều tiếng cười ạ!',
-            'Dạ tiếc quá tối nay em có việc riêng nên không kịp chung vui cùng cả nhà. Hẹn dịp tới em sẽ tham gia sớm nhất để bù lại buổi hôm nay ạ!',
-          ],
-        },
-      },
-      teacher: {
-        cancel: {
-          low: [
-            'Dạ em chào thầy/cô ạ. Hôm nay em có việc gia đình đột xuất nên em xin phép thầy/cô cho em dời lịch hẹn trao đổi hôm nay sang buổi khác thuận tiện cho thầy/cô ạ. Em rất xin lỗi vì làm ảnh hưởng đến thời gian của thầy/cô ạ.',
-            'Dạ thưa thầy/cô, hôm nay sức khỏe em không đảm bảo nên em xin phép không thể đến gặp theo lịch hẹn được ạ. Em xin phép gửi nội dung cần hỏi qua email trước và hẹn gặp thầy/cô vào buổi tới ạ.',
-            'Dạ em chào thầy/cô ạ. Vì lịch cá nhân hôm nay phát sinh việc gấp ngoài ý muốn nên em xin phép hủy lịch hẹn hôm nay ạ. Em thành thật xin lỗi thầy/cô và rất mong được thầy/cô sắp xếp lại một buổi khác ạ.',
-            'Dạ thưa thầy/cô, hôm nay em bị trùng lịch đột xuất không thể thu xếp kịp giờ gặp. Em xin lỗi thầy/cô rất nhiều và sẽ chủ động liên hệ lại để xin lịch hẹn mới ạ.',
-          ],
-          mid: [
-            'Dạ thưa thầy/cô, hôm nay em có chút việc bận đột xuất ở nhà nên chưa kịp lên gặp thầy/cô đúng giờ hẹn ạ. Em xin phép thầy/cô cho em hẹn lại vào buổi học tới hoặc khung giờ thầy/cô rảnh ạ. Em cảm ơn thầy/cô nhiều ạ!',
-            'Dạ em chào thầy/cô ạ, nay người em hơi mệt nhẹ nên em xin phép lùi buổi trao đổi hôm nay lại nhé ạ. Em sẽ chuẩn bị kỹ câu hỏi và tài liệu để buổi sau trao đổi thật gọn gàng ạ.',
-            'Dạ thầy/cô ơi, chiều nay đường xa/thời tiết hơi bất tiện và em có việc gấp ở nhà nên em xin phép chuyển lịch hẹn hôm nay sang hôm khác ạ. Em cảm ơn thầy/cô đã thông cảm ạ.',
-            'Dạ em xin lỗi thầy/cô vì báo hơi sát giờ ạ, hôm nay em không kịp thu xếp qua trường. Nếu tiện em xin phép gửi bài/câu hỏi qua tin nhắn hoặc email trước để thầy/cô xem qua giúp em ạ.',
-          ],
-          high: [
-            'Dạ thưa thầy/cô, hôm nay mọi việc bất ngờ dồn lại cùng lúc khiến em không kịp qua đúng hẹn ạ. Em rất mong thầy/cô thông cảm cho em dời lịch sang buổi gần nhất, em hứa sẽ chuẩn bị bài thật chỉn chu để bù lại ạ!',
-            'Dạ thầy/cô ơi, hôm nay sức khỏe em hơi “đình công” nhẹ nên em xin phép hẹn lại thầy/cô buổi sau để lên gặp với tinh thần tỉnh táo nhất ạ. Em cảm ơn thầy/cô nhiều ạ!',
-            'Dạ em xin lỗi thầy/cô ạ, hôm nay việc cá nhân đột xuất làm em lỡ mất lịch hẹn quý giá này. Thầy/cô cho em xin phép hẹn lại vào buổi tới, em sẽ có mặt sớm trước giờ ạ!',
-            'Dạ thưa thầy/cô, hôm nay em có sự cố nhỏ trên đường nên không kịp tới gặp thầy/cô. Em xin phép gửi trước phần chuẩn bị của em và hẹn gặp trực tiếp thầy/cô vào buổi học kế tiếp ạ.',
-          ],
-        },
-        leave: {
-          low: [
-            'Dạ em chào thầy/cô ạ. Em tên là [Tên của bạn], lớp [Tên lớp]. Hôm nay sức khỏe em không đảm bảo nên em xin phép thầy/cô cho em nghỉ học buổi hôm nay ạ. Em sẽ chủ động chép bài và hoàn thành đầy đủ bài tập được giao ạ. Em cảm ơn thầy/cô!',
-            'Dạ thưa thầy/cô, gia đình em hôm nay có việc đột xuất cần giải quyết nên em xin phép vắng mặt buổi học hôm nay ạ. Em sẽ hỏi lại bạn bè nội dung bài giảng và nộp bài đầy đủ theo yêu cầu của thầy/cô ạ.',
-            'Dạ em chào thầy/cô ạ. Hôm nay em có lịch khám sức khỏe trùng với giờ học nên em xin phép nghỉ một buổi ạ. Em sẽ xem lại tài liệu và chuẩn bị bài đầy đủ cho buổi học tiếp theo ạ.',
-            'Dạ thưa thầy/cô, em xin phép nghỉ học buổi hôm nay vì lý do cá nhân đột xuất ạ. Em cam kết tự ôn lại bài giảng hôm nay và hoàn thành bài tập đúng hạn ạ. Em rất mong thầy/cô thông cảm ạ.',
-          ],
-          mid: [
-            'Dạ thưa thầy/cô, sáng nay em hơi mệt và đau đầu nhẹ nên sợ lên lớp không tập trung học tốt được ạ. Em xin phép thầy/cô cho em nghỉ buổi hôm nay, em sẽ mượn vở các bạn chép bài và làm bài tập đầy đủ ạ.',
-            'Dạ thầy/cô ơi, hôm nay nhà em có việc riêng cần em hỗ trợ nên em xin phép nghỉ một buổi ạ. Em sẽ chủ động cập nhật nội dung buổi học và hoàn thiện bài tập trước buổi tới ạ.',
-            'Dạ em chào thầy/cô, hôm nay trời mưa to/sức khỏe em hơi cảm lạnh nên em xin phép vắng mặt buổi học hôm nay để giữ sức ạ. Em sẽ tự đọc kỹ bài giảng và làm bài đầy đủ ạ.',
-            'Dạ thưa thầy/cô, em xin phép vắng buổi học hôm nay vì lịch cá nhân phát sinh đột xuất ạ. Em sẽ nhờ bạn ghi chú lại các dặn dò của thầy/cô để không bị bỏ lỡ nội dung nào ạ.',
-          ],
-          high: [
-            'Dạ thưa thầy/cô, hôm nay sức khỏe em hơi xuống pin nên em xin phép nghỉ một buổi để hồi sức cho buổi sau học thật tập trung ạ. Em hứa sẽ chép bài và làm bài tập đầy đủ không thiếu câu nào ạ!',
-            'Dạ thầy/cô ơi, sáng nay xe em bất ngờ giở chứng giữa đường nên em không kịp đến lớp đúng giờ ạ. Em xin phép thầy/cô cho em nghỉ buổi hôm nay và em sẽ tự ôn kỹ bài giảng hôm nay ạ.',
-            'Dạ em chào thầy/cô ạ, hôm nay em hơi bị cảm nhẹ nên xin phép ở nhà dưỡng sức một buổi để tránh lây sang các bạn cùng lớp ạ. Bài vở hôm nay em sẽ nhờ bạn gửi và hoàn thành đầy đủ ạ!',
-            'Dạ thưa thầy/cô, hôm nay em xin phép vắng mặt một buổi vì lý do sức khỏe ạ. Em sẽ chủ động xem lại slide bài học và chuẩn bị thật tốt cho buổi học tới ạ!',
-          ],
-        },
-        reply: {
-          low: [
-            'Dạ em chào thầy/cô ạ. Em rất xin lỗi vì trả lời tin nhắn của thầy/cô muộn ạ, nãy giờ em đang trong giờ học/làm việc nên không sử dụng điện thoại. Em đã đọc kỹ hướng dẫn của thầy/cô và sẽ thực hiện ngay ạ.',
-            'Dạ thưa thầy/cô, em thành thật xin lỗi vì phản hồi chậm ạ. Em vừa mới mở máy và thấy thông báo của thầy/cô. Em xin phép tiếp nhận và gửi lại kết quả sớm nhất ạ.',
-            'Dạ em xin lỗi thầy/cô vì giờ em mới trả lời ạ, lúc nãy em để điện thoại chế độ im lặng nên không thấy tin nhắn. Em cảm ơn thầy/cô đã nhắn và em sẽ làm theo đúng yêu cầu ạ.',
-            'Dạ em chào thầy/cô ạ, em xin lỗi để thầy/cô đợi phản hồi ạ. Em đã nắm rõ thông tin thầy/cô gửi và sẽ hoàn thiện đúng hạn ạ.',
-          ],
-          mid: [
-            'Dạ em xin lỗi thầy/cô vì trả lời hơi trễ ạ, lúc nãy em đang trên đường về nên chưa kịp xem tin nhắn. Em đã nhận được thông tin và sẽ làm ngay bây giờ ạ!',
-            'Dạ thầy/cô ơi, em vừa xong việc cầm máy lên là thấy tin của thầy/cô liền ạ. Em xin lỗi vì phản hồi chậm một chút, em cảm ơn thầy/cô nhiều ạ!',
-            'Dạ em xin lỗi thầy/cô rep muộn ạ, lúc nãy em tắt thông báo để tập trung làm bài nên chưa thấy tin nhắn ngay. Em đã nắm rõ và sẽ thực hiện đầy đủ ạ.',
-            'Dạ em cảm ơn thầy/cô đã nhắc ạ, em xin lỗi vì giờ mới phản hồi. Em sẽ kiểm tra lại và gửi thầy/cô sớm nhất trong hôm nay ạ.',
-          ],
-          high: [
-            'Dạ em xin lỗi thầy/cô vì rep hơi chậm một nhịp ạ! Nãy em tập trung ôn bài nên cất điện thoại ra xa, giờ mở lên mới thấy tin nhắn của thầy/cô. Em thực hiện ngay bây giờ ạ!',
-            'Dạ em chào thầy/cô, em xin lỗi để thầy/cô chờ ạ — điện thoại em để im lặng kỹ quá nên giờ em mới đọc được tin. Em đã nhận đủ thông tin và làm ngay ạ!',
-            'Dạ thầy/cô ơi, em vừa xong tiết/việc là vội mở máy trả lời thầy/cô ngay đây ạ. Em xin lỗi vì phản hồi trễ và cảm ơn thầy/cô rất nhiều ạ!',
-            'Dạ em thành thật xin lỗi thầy/cô vì trả lời muộn ạ. Em đã đọc kỹ dặn dò của thầy/cô và sẽ hoàn thành thật cẩn thận ạ!',
-          ],
-        },
-        party: {
-          low: [
-            'Dạ em cảm ơn thầy/cô và tập thể lớp đã mời ạ! Tiếc là tối nay em có việc gia đình đã sắp xếp trước nên không thể tham dự buổi gặp mặt được. Em kính chúc thầy/cô và mọi người có buổi tối thật ấm áp và vui vẻ ạ!',
-            'Dạ thưa thầy/cô, hôm nay sức khỏe em không được tốt nên em xin phép vắng mặt buổi liên hoan của lớp ạ. Em chúc thầy/cô nhiều sức khỏe và chúc cả lớp có nhiều kỷ niệm đẹp ạ!',
-            'Dạ em rất cảm ơn lời mời của thầy/cô ạ, nhưng tối nay em bị trùng lịch cá nhân không thể dời được. Em xin phép hẹn dịp khác sẽ tham gia đầy đủ cùng thầy/cô và các bạn ạ.',
-            'Dạ thưa thầy/cô, mai em có lịch đi sớm nên tối nay em xin phép không thể ở lại dự tiệc cùng lớp ạ. Em chúc thầy/cô và tập thể lớp buổi gặp mặt thật vui vẻ ạ!',
-          ],
-          mid: [
-            'Dạ em cảm ơn thầy/cô đã rủ ạ! Tiếc quá tối nay em vướng chút việc nhà nên đành xin phép khất buổi liên hoan này ạ. Chúc thầy/cô và các bạn có một buổi tối thật nhiều niềm vui nhé ạ!',
-            'Dạ thầy/cô ơi, nay sức khỏe em hơi mệt nhẹ nên em xin phép về nghỉ sớm ạ. Hẹn buổi gặp mặt lần sau em sẽ tham gia nhiệt tình cùng thầy/cô và lớp mình ạ!',
-            'Dạ em tiếc lắm nhưng tối nay em có hẹn trước với gia đình mất rồi ạ. Em chúc thầy/cô và mọi người ăn ngon, trò chuyện thật vui vẻ ạ!',
-            'Dạ em cảm ơn lời mời của thầy/cô ạ, tối nay em hơi kẹt lịch riêng nên xin phép vắng mặt một buổi. Em sẽ xem ảnh kỷ niệm của lớp mình sau ạ!',
-          ],
-          high: [
-            'Dạ em cảm ơn thầy/cô và lớp mình đã rủ ạ, nghe là thấy vui rồi nhưng tối nay việc nhà giữ chân em mất ạ. Em chúc thầy/cô và mọi người buổi tiệc thật vui, nhớ giữ lại ảnh đẹp cho em xem ké với ạ!',
-            'Dạ tối nay em xin phép cổ vũ tinh thần cho lớp mình từ xa ạ, vì nhà em có lịch riêng không trốn được. Hẹn dịp sau em sẽ có mặt sớm nhất cùng thầy/cô và mọi người ạ!',
-            'Dạ nay sức khỏe em hơi cần nghỉ sớm nên em xin phép khất buổi liên hoan tối nay ạ. Kính chúc thầy/cô và các bạn có một buổi tối thật vui và đáng nhớ ạ!',
-            'Dạ tiếc quá tối nay em lỡ mất kèo vui cùng thầy/cô và cả lớp. Hẹn lần tới em nhất định tham gia trọn vẹn để bù lại ạ!',
-          ],
-        },
-      },
-      lover: {
-        cancel: {
-          low: [
-            'Người thương ơi, hôm nay mình có việc đột xuất ở nhà nên chưa qua gặp nhau được rồi. Thật sự xin lỗi nhiều lắm, để hôm tới mình bù lại một buổi đi ăn món bạn thích thật trọn vẹn nhé!',
-            'Nay người mình hơi mệt nhẹ nên chắc mình ở nhà nghỉ sớm một hôm nha. Xin lỗi làm lỡ hẹn hôm nay, tối rảnh gọi điện nói chuyện một lát cho đỡ nhớ nhé!',
-            'Xin lỗi nhiều lắm, hôm nay công việc phát sinh sát giờ nên mình không kịp qua đúng hẹn rồi. Đừng buồn nha, cuối tuần này mình dành trọn thời gian bù lại cho!',
-            'Hôm nay lịch gia đình mình thay đổi bất ngờ nên đành lỡ cuộc hẹn của hai đứa mất rồi. Mình áy náy lắm, hẹn sớm gặp lại để mời món ngon chuộc lỗi nha!',
-          ],
-          mid: [
-            'Ơi, nay công việc dí sát nút quá nên chắc mình phải xin khất kèo hôm nay rồi. Thương lắm đừng giận nha, hẹn bữa tới mình đưa đi ăn đúng quán bạn đang thèm!',
-            'Hôm nay mình hơi đuối sau cả ngày dài, sợ gặp nhau lại lờ đờ không chăm sóc bạn chu đáo được. Cho mình nghỉ tối nay nạp đầy năng lượng, mai gặp nhau thật tươi tỉnh nha!',
-            'Xin lỗi người thương nhiều lắm, nay trời với lịch việc đều không chiều lòng hai đứa rồi. Tối nay mình gọi video trò chuyện bù, rồi cuối tuần đi chơi bù gấp đôi nhé!',
-            'Đang háo hức gặp nhau lắm mà việc đột xuất lại kéo chân mất rồi. Cho mình ghi sổ một buổi hẹn thật xịn bù lại ngay khi rảnh nha!',
-          ],
-          high: [
-            'Người thương ơi, cho mình xin phép dùng quyền “khất hẹn một hôm” vì hôm nay bận xoay như chong chóng mất rồi. Đừng giận nha, lần sau gặp mình bao trọn từ bữa chính tới trà sữa luôn!',
-            'Hôm nay pin năng lượng của mình tụt còn có 5%, sợ ra gặp lại chỉ biết ngồi dựa vai ngủ gật mất thôi. Cho mình sạc pin tối nay để hôm sau gặp nhau thật sung sức nha!',
-            'Thật lòng là muốn chạy qua gặp lắm luôn, chỉ tiếc việc đột xuất không chịu buông tha. Tối nay gọi điện nghe giọng nhau một xíu cho bớt nhớ, rồi cuối tuần mình đền kèo xịn nhé!',
-            'Xin lỗi vì lỡ hẹn hôm nay nha! Mình đã tự phạt bản thân bằng cách lên sẵn kế hoạch ăn ngon cho buổi hẹn bù rồi, chỉ chờ bạn duyệt thôi đấy!',
-          ],
-        },
-        leave: {
-          low: [
-            'Người thương ơi, hôm nay mình hơi mệt nên xin phép nghỉ ngơi sớm một chút nha. Có gì mình sẽ nhắn ngay khi khỏe hơn, bạn cũng nhớ giữ gìn sức khỏe nhé!',
-            'Nay mình có việc gia đình cần tập trung xử lý nên có thể sẽ ít cầm điện thoại một buổi. Xong việc mình nhắn liền cho bạn yên tâm nha!',
-            'Hôm nay đầu óc mình hơi căng nên xin phép nghỉ một nhịp ngắn cho đỡ mệt nhé. Cảm ơn bạn lúc nào cũng hiểu và nhẹ nhàng với mình!',
-            'Mình xin phép ngủ sớm hôm nay để hồi lại sức nha. Chúc bạn buổi tối thật dịu dàng, sáng mai dậy mình nhắn liền!',
-          ],
-          mid: [
-            'Nay mình hơi hết pin nên xin phép “nghỉ giải lao” một buổi tối để nạp năng lượng nha. Tối nay ngủ sớm mai khỏe lại liền để còn đi chơi với bạn!',
-            'Hôm nay lịch việc dày quá nên cho mình xin vài tiếng tập trung xử lý cho xong hẳn nhé. Xong xuôi mình quay lại toàn tâm toàn ý với bạn ngay!',
-            'Nay người hơi uể oải nhẹ nên mình xin phép nghỉ sớm một hôm nha. Đừng lo nhé, chỉ cần ngủ một giấc sâu là mai lại tươi ngay thôi!',
-            'Cho mình xin phép nghỉ ngơi sớm hôm nay một chút nhé người thương. Nhớ ăn uống đầy đủ và đừng thức khuya quá nha!',
-          ],
-          high: [
-            'Báo cáo người thương, hôm nay mình xin phép nghỉ sớm để bảo dưỡng nhan sắc và sức khỏe, mai còn đủ tươi tắn gặp bạn nữa chứ!',
-            'Nay mình xin nghỉ phép một buổi tối để sạc đầy 100% năng lượng, hứa mai quay lại nhắn tin nhiệt tình bù lại hết luôn!',
-            'Cho mình xin “tạm ẩn” vài tiếng để xử lý gọn mớ việc tồn đọng nha. Xong việc mình tự động xuất hiện đòi thưởng ngay!',
-            'Hôm nay cho mình xin phép nghỉ sớm một chút nhé, nhưng trước khi ngủ vẫn phải nhắn chúc người thương ngủ thật ngon đã!',
-          ],
-        },
-        reply: {
-          low: [
-            'Xin lỗi người thương nhiều nha, nãy giờ mình bận việc không cầm điện thoại nên giờ mới thấy tin nhắn. Mình về rồi đây, hôm nay của bạn thế nào?',
-            'Vừa xong việc mở máy lên là mình nhắn lại liền nè! Xin lỗi để bạn chờ lâu nha, kể mình nghe hôm nay có gì vui không?',
-            'Nãy giờ mình di chuyển ngoài đường nên chưa kịp trả lời ngay. Xin lỗi nhiều nha, giờ mình rảnh hẳn rồi đây!',
-            'Xin lỗi rep trễ quá, nãy mình tập trung làm việc nên để máy im lặng. Đừng buồn nha, giờ mình nghe bạn kể chuyện nè!',
-          ],
-          mid: [
-            'Xin lỗi để người thương đợi lâu nha! Nãy mình thấy tin nhắn rồi định làm nốt một xíu là rep dài cho tử tế, ai ngờ cuốn mất luôn. Thương đừng giận nha!',
-            'Mình vừa dứt tay khỏi việc là chạy ngay vào khung chat đây nè. Xin lỗi rep muộn một chút, để lần tới gặp mình bù bằng cái ôm thật chặt nhé!',
-            'Úi nay điện thoại để im lặng nên không thấy thông báo của bạn, lỗi tại mình hết. Giờ mình rảnh rồi, muốn đi ăn hay nói chuyện gì mình chiều hết!',
-            'Xin lỗi rep chậm nha! Nãy giờ đầu óc cứ nghĩ lát xong việc sẽ nhắn cho bạn liền mà loay hoay mãi giờ mới xong thật nè.',
-          ],
-          high: [
-            'Người thương ơi đừng dỗi nha! Nãy mình rep trong đầu dài cả trang rồi mà quên mất tay chưa kịp bấm gửi. Giờ mình trả lời đàng hoàng đầy đủ đây!',
-            'Xin lỗi để bạn chờ lâu quá! Mình vừa thoát khỏi đống việc ngập đầu là việc đầu tiên làm ngay là mở tin nhắn tìm bạn nè!',
-            'Mình có mặt ngay đây! Nãy tắt thông báo làm việc chăm chỉ một xíu để cuối tuần rảnh đi chơi với bạn đó, đừng giận người chăm chỉ nha!',
-            'Xin lỗi rep trễ một nhịp nha — phạt mình một ly nước món bạn thích vào lần gặp tới nhé, đồng ý không nào?',
-          ],
-        },
-        party: {
-          low: [
-            'Người thương ơi, tối nay mình hơi mệt với mai có lịch sớm nên mình không đi tụ tập cùng mọi người được rồi. Bạn cứ đi chơi vui vẻ nhé, về muộn nhớ nhắn mình biết cho yên tâm!',
-            'Tối nay mình có việc nhà cần ở lại nên không đi cùng bạn được. Chúc bạn và mọi người có buổi tối thật vui, ăn ngon nhớ giữ sức nha!',
-            'Nay dạ dày mình hơi yếu nên mình xin phép ở nhà ăn nhẹ nghỉ sớm nhé. Bạn cứ đi chung vui với mọi người đi, đừng ngại nhé!',
-            'Tối nay mình bận hoàn thiện nốt việc cho kịp mai nên đành lỡ buổi tụ tập cùng bạn. Bạn đi chơi vui vẻ rồi về kể mình nghe nhé!',
-          ],
-          mid: [
-            'Tối nay mình hơi hết pin xã hội nên xin phép ở nhà nghỉ ngơi một hôm nhé. Bạn cứ đi chơi vui với mọi người, xong sớm thì ghé qua gặp nhau một lát nha!',
-            'Nay mình chỉ muốn ăn nhẹ rồi nằm nghỉ sớm thôi nên xin khất buổi tiệc tối nay nhé. Bạn đi vui vẻ, nhớ uống vừa phải và về an toàn nha!',
-            'Tối nay cho mình ở nhà sạc pin nhé người thương, tuần này mình đi nhiều hơi đuối rồi. Để cuối tuần hai đứa đi ăn riêng thoải mái hơn nha!',
-            'Mình xin phép vắng buổi tụ tập tối nay nhé, ở nhà lo xong việc cho thảnh thơi rồi mai hai đứa hẹn hò bù nha!',
-          ],
-          high: [
-            'Tối nay mình xin phép ở nhà làm “hậu phương” đợi bạn đi chơi về kể chuyện nhé, vì hôm nay năng lượng hơi cạn rồi. Bạn đi vui vẻ, nhớ về sớm với mình là được!',
-            'Nay đông người quá mình hơi ngại ồn, cho mình khất buổi tiệc tối nay nhé — hẹn đổi sang buổi hẹn hai đứa yên tĩnh hơn nha!',
-            'Tối nay mình xin phép hẹn hò với chiếc giường sớm một bữa để mai đủ sức chiều bạn cả ngày luôn. Bạn đi chơi thật vui và nhớ nhắn lúc về tới nhà nhé!',
-            'Mình ở nhà nghỉ ngơi nạp pin tối nay nha, bạn cứ đi vui với bạn bè đi — có món gì ngon nhớ chụp khoe mình thèm chơi nhé!',
-          ],
-        },
-      },
-    };
-
-    function updateExcuseGuidance() {
-      const hint = document.getElementById('excuse-guidance');
-      if (!hint) return;
-      hint.textContent = (['boss', 'teacher'].includes(excuseState.recipient) && excuseState.level >= 8)
-        ? 'Mức “Hóm hỉnh, có duyên” phù hợp khi bạn đã khá thân thiết với Sếp/Thầy cô; nếu cần thật trang trọng, hãy chọn mức 1–3.'
-        : 'Mẹo nhỏ: Lời nhắn đã tự điều chỉnh cách xưng hô theo người nhận — bạn có thể sao chép và sửa tên/giờ cho khớp tình huống thực tế.';
-    }
-    function setExcuseOption(type, val) {
-      AudioStudio.softTap(); excuseState[type] = val;
-      document.querySelectorAll(`.excuse-opt-${type}`).forEach((b) => {
-        const act = b.getAttribute('data-val') === val;
-        b.className = `excuse-opt-${type} px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px] ${act ? 'accent-pill' : 'surface-soft text-sec'}`;
-        b.setAttribute('aria-pressed', String(act));
-      });
-      updateExcuseGuidance();
-      generateExcuse(false);
-    }
-    function updateExcuseSlider(v) {
-      excuseState.level = parseInt(v, 10);
-      document.getElementById('excuse-level-label').textContent = v <= 3 ? 'Chân thành, lịch sự' : v <= 7 ? 'Khéo léo, tự nhiên' : 'Hóm hỉnh, có duyên';
-      updateExcuseGuidance();
-      generateExcuse(false);
-    }
-    function generateExcuse(sfx = false) {
-      const tier = excuseState.level <= 3 ? 'low' : excuseState.level <= 7 ? 'mid' : 'high';
-      const byRecipient = EXCUSE_TEMPLATES[excuseState.recipient] || EXCUSE_TEMPLATES.friends;
-      const bySituation = byRecipient[excuseState.situation] || byRecipient.cancel;
-      const list = bySituation[tier] || bySituation.low;
-      const outEl = document.getElementById('excuse-output');
-      const cur = outEl.textContent;
-      const candidates = list.length > 1 ? list.filter((x) => x !== cur) : list;
-      const picked = candidates[Math.floor(Math.random() * candidates.length)] || list[0];
-      outEl.textContent = picked;
-      outEl.classList.remove('soft-pop'); void outEl.offsetWidth; outEl.classList.add('soft-pop');
-      if (sfx) AudioStudio.softTap();
-    }
 
     /* =========================================================================
        10. GÓC XẢ STRESS — BURN / BUBBLES / KALIMBA
@@ -8433,8 +8483,11 @@
       if (!tabs.includes(tab)) tab = 'burn';
       currentStressTab = tab;
       tabs.forEach((name) => {
-        document.getElementById(`stress-panel-${name}`).classList.toggle('hidden', name !== tab);
-        document.getElementById(`stab-${name}`).className = `stress-tab px-4 py-2.5 rounded-xl text-xs font-bold min-h-[42px] ${name === tab ? 'accent-pill' : 'surface-soft text-sec'}`;
+        const active = name === tab;
+        document.getElementById(`stress-panel-${name}`).classList.toggle('hidden', !active);
+        const btn = document.getElementById(`stab-${name}`);
+        btn.className = `stress-tab px-4 py-2.5 rounded-xl text-xs font-bold min-h-[42px] ${active ? 'accent-pill' : 'surface-soft text-sec'}`;
+        btn.setAttribute('aria-pressed', String(active));
       });
       if (tab !== 'kalimba') stopKalimbaAuto();
       AudioStudio.softTap();
@@ -8660,7 +8713,7 @@
       }, 480);
     }
     window.addEventListener('keydown', (event) => {
-      if (currentView !== 'stress' || currentStressTab !== 'kalimba') return;
+      if (event.repeat || currentView !== 'stress' || currentStressTab !== 'kalimba') return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) || event.ctrlKey || event.metaKey || event.altKey) return;
       const key = event.key === 'Enter' ? '↵' : (event.key.length === 1 ? event.key.toUpperCase() : event.key);
       const idx = KALIMBA_NOTES.findIndex((note) => note.key === key);
@@ -8797,6 +8850,11 @@
             foodListsByCategory = importedLists;
           }
           if (FOOD_CATEGORIES.includes(d.activeFoodCat)) activeFoodCat = d.activeFoodCat;
+          document.querySelectorAll('.food-cat-btn').forEach((b) => {
+            const act = b.getAttribute('data-cat') === activeFoodCat;
+            b.className = `food-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px] ${act ? 'accent-pill' : 'surface-soft text-sec'}`;
+            b.setAttribute('aria-pressed', String(act));
+          });
           if (Array.isArray(d.wheelItems)) {
             wheelItems = normalizeWheelItems(d.wheelItems);
             foodCategoryInitialized = true;
@@ -8852,8 +8910,6 @@
 
       switchToolsTab('red');
       updateConverter();
-      setExcuseOption('recipient', 'friends');
-      setExcuseOption('situation', 'cancel');
 
       switchStressTab('burn');
       refillBubbles();

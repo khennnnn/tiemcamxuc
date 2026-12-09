@@ -1,6 +1,6 @@
-/* Tiệm Cảm Xúc — resilient offline shell + runtime font cache + safe updates (v11). */
-const SHELL_CACHE = 'tiem-cam-xuc-shell-v11';
-const RUNTIME_CACHE = 'tiem-cam-xuc-runtime-v11';
+/* Tiệm Cảm Xúc — resilient offline shell + runtime font cache + safe updates (v13). */
+const SHELL_CACHE = 'tiem-cam-xuc-shell-v13';
+const RUNTIME_CACHE = 'tiem-cam-xuc-runtime-v13';
 const FONT_CACHE = 'tiem-cam-xuc-fonts-v1';
 const CACHE_PREFIX = 'tiem-cam-xuc-';
 
@@ -25,7 +25,13 @@ const SHELL_URL_SET = new Set(
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    await cache.addAll(CORE_SHELL);
+    await Promise.all(
+      CORE_SHELL.map(async (asset) => {
+        const response = await fetch(asset, { cache: 'no-cache' });
+        if (!response || !response.ok) throw new Error(`Failed to cache ${asset}`);
+        await cache.put(asset, response);
+      })
+    );
     await Promise.allSettled(
       OPTIONAL_SHELL.map(async (asset) => {
         const response = await fetch(asset, { cache: 'no-cache' });
@@ -91,7 +97,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
+        if (response && response.ok && !url.pathname.endsWith('/offline.html')) {
           try {
             const cache = await caches.open(SHELL_CACHE);
             await cache.put('./index.html', response.clone());
