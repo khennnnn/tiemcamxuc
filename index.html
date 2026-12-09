@@ -4332,6 +4332,7 @@
       }
       function applyPreferences(value) {
         if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+        const prevTrack = currentTrack;
         const track = Number(value.currentTrack);
         if (Number.isInteger(track) && track >= 0 && track < TRACKS.length) currentTrack = track;
         if (Number.isFinite(Number(value.masterVol))) masterVol = Math.min(1, Math.max(0, Number(value.masterVol)));
@@ -4344,9 +4345,31 @@
             if (Number.isFinite(volume)) ambient[k].vol = Math.min(1, Math.max(0, volume));
           });
         }
+        if (!autoNext) cancelPendingTrackTransition(true);
+        if (ctx) {
+          const now = ctx.currentTime;
+          if (masterGain) masterGain.gain.setTargetAtTime(masterVol, now, 0.04);
+          if (musicGain) musicGain.gain.setTargetAtTime(musicVol, now, 0.04);
+          if (tapeLP) tapeLP.frequency.setTargetAtTime(tapeMode ? 2650 : 9000, now, 0.25);
+          if (tapeShaper) tapeShaper.curve = tapeMode ? makeSoftClipCurve(6) : null;
+          AMBIENT_DEFS.forEach(({ k }) => {
+            const tr = ambient[k];
+            if (tr && tr.active && tr.gain) {
+              const scaleFactor = AMBIENT_SCALE_MAP[k] || 0.26;
+              tr.gain.gain.setTargetAtTime(tr.vol * scaleFactor, now, 0.04);
+            }
+          });
+          if (currentTrack !== prevTrack && isPlaying) {
+            cancelPendingTrackTransition(true);
+            stepIdx = 0; trackElapsedSec = 0; motifState.sectionIdx = -1; motifState.progOffset = 0;
+            nextNoteTime = now + 0.05;
+            scheduler();
+          }
+        }
         syncAudioPreferenceControls();
         renderAllAmbientPanels();
         syncUI();
+        updateMediaSession();
         persistAudioPreferences();
         return true;
       }
@@ -6615,6 +6638,7 @@
 
     function ensureAtmosphereRunning() {
       if (document.hidden || fxLevel === 'off' || (prefersReducedMotion && !fxUserOverride)) {
+        if (atmRaf) { cancelAnimationFrame(atmRaf); atmRaf = null; }
         if (!document.hidden) renderAtmosphereFrame(0, true);
         return;
       }
@@ -8810,13 +8834,20 @@
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid backup');
           const d = parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data) ? parsed.data : parsed;
+          let fxChanged = false;
           if (d.fxLevel && VALID_FX_LEVELS.includes(d.fxLevel)) {
+            fxChanged = fxLevel !== d.fxLevel;
             fxLevel = d.fxLevel;
             fxUserOverride = true;
             safeStorageWrite(FX_STORAGE_KEY, fxLevel);
             applyFxLevelUI();
           }
+          const prevTheme = currentTheme;
           if (d.theme && VALID_THEMES.includes(d.theme)) setTheme(d.theme, false);
+          if (fxChanged && currentTheme === prevTheme) {
+            initAtmScene();
+            ensureAtmosphereRunning();
+          }
           if (d.pomoSettings && typeof d.pomoSettings === 'object' && !Array.isArray(d.pomoSettings)) {
             safeStorageWrite('tcx_pomo_settings_v1', JSON.stringify(d.pomoSettings));
             loadPomoSettings();

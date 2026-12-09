@@ -42,5 +42,5 @@
 - Sửa lỗi cú pháp xuống dòng trong Web Worker của bộ lập lịch nhạc (`startSchedulerClock()`).
 - Vá các lớp CSS bị thiếu (`p-2`, `opacity-25`, sửa `-top-3.5` → `-top-3`, `pb-0.5` → `pb-1`) và dọn sạch các lớp utility dư thừa không sử dụng.
 - Bỏ `filter: blur(28px)` trên lớp nền cố định `body::after` để giảm tải GPU trên thiết bị di động.
-- Tối ưu vòng quay không vẽ lại canvas khi gõ ô tìm món, chống dội phím khi nhấn giữ trên Đàn Chill, chống gọi kép đánh thức âm thanh trên màn hình cảm ứng và đồng bộ trạng thái nút danh mục món khi khôi phục JSON.
+- Tối ưu vòng quay không vẽ lại canvas khi gõ ô tìm món, chống dội phím khi nhấn giữ trên Đàn Chill, chống gọi kép đánh thức âm thanh trên màn hình cảm ứng, đồng bộ trạng thái nút danh mục món, mức hiệu ứng nền (`fxLevel`) và tham số âm thanh đang phát ngay lập tức khi khôi phục JSON.
 - Nâng cấp `sw.js` lên `v13` với `cache: 'no-cache'` cho `CORE_SHELL` và chặn ghi đè nhầm `index.html` bằng `offline.html`.
