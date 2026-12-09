@@ -1,91 +1,60 @@
-# Tiệm Cảm Xúc 🌙
+# Tiệm Cảm Xúc — Bản tối ưu cho GitHub Pages
 
-Một không gian web nhỏ để học tập, thư giãn và nạp lại năng lượng. Ứng dụng chạy trực tiếp trên trình duyệt, không cần backend hay tài khoản.
+Gói này giữ kiến trúc một tệp HTML để GitHub Pages triển khai đơn giản, đồng thời bổ sung các tệp nhỏ phục vụ PWA và chia sẻ mạng xã hội.
 
-## Bắt đầu nhanh
-
-**GitHub Pages sử dụng trực tiếp `index.html` ở thư mục gốc.** Tệp này đã nhúng đầy đủ CSS và JavaScript, vì vậy trang vẫn hiển thị đúng ngay cả khi bạn chỉ tải riêng `index.html` lên GitHub. Để có đầy đủ tài liệu và ảnh xem trước, hãy tải toàn bộ repository.
-
-### Đăng lên GitHub Pages
-
-1. Tạo repository, ví dụ `tiem-cam-xuc`.
-2. Upload `index.html` và các tệp/thư mục còn lại vào **thư mục gốc** của nhánh `main` (không upload nguyên thư mục cha lồng thêm một cấp).
-3. Vào **Settings → Pages**.
-4. Trong **Build and deployment**, chọn **Deploy from a branch**.
-5. Chọn branch `main`, thư mục `/ (root)`, rồi nhấn **Save**.
-6. Mở trang Pages được cấp. Nếu trang vẫn hiện phiên bản cũ, thử tải lại cứng bằng `Ctrl + Shift + R` (Windows/Linux) hoặc `Cmd + Shift + R` (macOS).
-
-URL dự kiến: `https://YOUR-GITHUB-USERNAME.github.io/tiem-cam-xuc/`.
-
-Sau khi tạo repository, thay `YOUR-GITHUB-USERNAME` trong các thẻ `og:url` và `og:image` của `index.html` bằng username thật; nếu tên repository khác `tiem-cam-xuc`, sửa đường dẫn tương ứng.
-
-## Tính năng
-
-- **4 không gian giao diện:** Đêm Đom Đóm, Quán Cà Phê Giấy, Cửa Sổ Mưa và Gió Hoa Anh Đào.
-- **Góc học Pomodoro:** bộ đếm tập trung/nghỉ, tự động nối phiên và chế độ Zen.
-- **Phòng nhạc Lo-Fi:** 8 không gian nhạc tự tạo bằng Web Audio API; âm thanh môi trường và Kalimba.
-- **Vòng quay ăn gì:** danh sách món tùy chỉnh; nếu có trên 20 món, chỉ 20 lát được vẽ để dễ đọc nhưng kết quả vẫn được chọn từ toàn bộ danh sách.
-- **Góc chữa lành & giải trí:** câu nhắc dịu dàng, quẻ vui, lời vui, lọ biết ơn và tiện ích nhỏ.
-- **Sao lưu/khôi phục:** xuất dữ liệu cá nhân thành JSON và nhập lại khi cần.
-
-## Chỉnh sửa mã nguồn
-
-Các tệp dễ bảo trì nằm trong `source/`:
+## Cấu trúc cần có trong repository
 
 ```text
-source/
+/ (thư mục gốc của repository)
 ├── index.html
-├── css/styles.css
-└── js/app.js
+├── manifest.webmanifest
+├── sw.js
+└── assets/
+    ├── icon-192.png
+    ├── icon-512.png
+    ├── icon-512-maskable.png
+    └── social-preview.png
 ```
 
-Sau khi sửa các tệp trong `source/`, chạy lệnh sau ở thư mục gốc để cập nhật `index.html` dùng cho GitHub Pages:
+## Cách cập nhật website
 
-```bash
-python3 build.py
-```
+1. Tải và giải nén gói ZIP.
+2. Sao chép **toàn bộ nội dung bên trong thư mục `tiemcamxuc`** vào thư mục gốc repository GitHub đang dùng để xuất bản trang `khennnnn.github.io/tiemcamxuc/`.
+3. Cho phép ghi đè `index.html` cũ và thêm `manifest.webmanifest`, `sw.js` cùng thư mục `assets/`.
+4. Commit và push lên nhánh/thư mục mà GitHub Pages đang xuất bản (thường là `main` và `/root`).
+5. Sau khi GitHub Pages hoàn tất triển khai, mở lại `https://khennnnn.github.io/tiemcamxuc/` và tải lại trang.
 
-`build.py` chỉ dùng thư viện chuẩn của Python, không cần cài package. Nếu không chỉnh sửa mã nguồn, bạn không cần chạy lệnh build.
+**Lưu ý:** Không chỉ tải riêng `index.html` nếu muốn có cài đặt PWA, hoạt động ngoại tuyến và ảnh xem trước khi chia sẻ. Các tệp manifest, service worker và thư mục `assets/` cũng phải được tải lên đúng vị trí như sơ đồ.
 
-## Chạy thử trên máy
+## Những nội dung đã cải thiện
 
-Có thể mở trực tiếp `index.html`, hoặc chạy server tĩnh:
+- Sửa URL canonical, Open Graph và Twitter Card theo domain/repository thực tế; ảnh chia sẻ PNG 1200×630.
+- Sửa trạng thái bánh xe sau khi quay với danh sách nhiều hơn 20 món; giữ mẫu 20 lát có chứa kết quả và làm mới snapshot khi danh sách bị chỉnh sửa.
+- Cho phép `showToast()` nhận thời lượng hiển thị tùy chỉnh.
+- Giữ màu chữ trắng đậm của nút đỏ qua các màn chơi và khi đặt lại.
+- Tăng khả năng nhìn thấy hiệu ứng lửa trên hai giao diện sáng.
+- Đồng bộ điều hướng với URL hash để hỗ trợ liên kết trực tiếp và Back/Forward.
+- Bổ sung tên truy cập cho các nút biểu tượng, trạng thái thông báo trực tiếp cho kết quả vòng quay, và nhóm tính năng Trang chủ theo chủ đề.
+- Bộ lập lịch nhạc dùng Worker nội tuyến khi được hỗ trợ, có fallback và bỏ qua nốt đã trễ để tránh phát dồn khi quay lại tab.
+- Pomodoro có tùy chọn thông báo trình duyệt, chỉ kích hoạt sau khi người dùng chủ động cho phép.
+- Công cụ quy đổi xử lý đúng giá 0/ô trống và mức thu nhập không hợp lệ.
+- Làm rõ nguồn của các câu chiêm nghiệm do Tiệm tự viết và ghi chú câu danh ngôn thường được gán cho Maya Angelou là bản phỏng theo.
+- Bổ sung cảnh báo vui khi chọn mức hài hước cao cho Sếp/Thầy cô.
+- Thêm manifest, biểu tượng PWA và service worker để lưu bộ khung ứng dụng sau lần truy cập trực tuyến đầu tiên.
+- Gộp các khai báo CSS `body` và `.theme-heading` bị lặp mà vẫn giữ các ghi đè responsive/chủ đề cần thiết.
 
-```bash
-python3 -m http.server 8000
-```
+## Ghi chú về tính năng trình duyệt
 
-Sau đó truy cập `http://localhost:8000`.
+- Thông báo Pomodoro cần trang HTTPS và quyền thông báo do người dùng cấp. Thông báo được tạo khi trang vẫn đang mở và bộ đếm đang chạy; đây không phải thông báo đẩy máy chủ và không bảo đảm chạy sau khi đóng hoàn toàn tab/trình duyệt.
+- PWA/service worker chỉ hoạt động trên HTTPS (GitHub Pages đáp ứng điều kiện này). Bộ khung ứng dụng được cache sau lần tải trực tuyến thành công đầu tiên.
+- Google Fonts vẫn được tải khi có mạng; khi ngoại tuyến, giao diện dùng font dự phòng cài sẵn trên thiết bị.
+- Sau khi cập nhật, trình duyệt có thể còn cache cũ trong một lúc. Hãy tải lại trang; nếu vẫn thấy bản cũ, cập nhật/xóa cache service worker của site trong phần cài đặt trình duyệt.
+- Mạng xã hội có thể lưu cache ảnh xem trước. Nếu ảnh cũ vẫn hiện, cần yêu cầu nền tảng làm mới cache URL chia sẻ.
 
-## Phông chữ & phong cách chữ
+## Kiểm tra đã thực hiện
 
-Giao diện dùng ba họ font theo vai trò để tạo phân cấp thị giác nhất quán:
+- Kiểm tra cú pháp JavaScript bằng `node --check`.
+- Phân tích cú pháp CSS, kiểm tra cấu trúc HTML, ID trùng, `aria-controls` thiếu đích và tài nguyên cục bộ bị thiếu.
+- Kiểm tra JSON manifest và kích thước ảnh biểu tượng/ảnh chia sẻ.
 
-- **Be Vietnam Pro** cho nội dung, nút bấm và các đoạn văn cần đọc lâu; ưu tiên độ rõ của dấu tiếng Việt.
-- **Manrope** cho tiêu đề và tên thương hiệu; tạo nét hiện đại, gọn và nổi bật hơn.
-- **Lora** cho trích dẫn sách; giữ nét serif mềm, giàu cảm xúc và dễ phân biệt với phần giao diện.
-
-Google Fonts dùng `display=swap` và được khai báo `preconnect` để giảm độ trễ khi tải. Khi ngoại tuyến hoặc font không tải được, trình duyệt tự chuyển sang font dự phòng tương thích.
-
-## Quyền riêng tư & dữ liệu
-
-Ứng dụng không cần máy chủ, không yêu cầu đăng nhập và không gửi dữ liệu ứng dụng đến backend. Các tùy chỉnh và ghi chú được lưu bằng `localStorage` trên trình duyệt đang sử dụng. Dữ liệu không tự đồng bộ giữa các thiết bị/trình duyệt; hãy dùng **Sao lưu dữ liệu** trước khi đổi máy hoặc xóa dữ liệu trình duyệt.
-
-Google Fonts được tải từ Google khi có kết nối mạng để hiển thị đúng kiểu chữ. Khi ngoại tuyến, ứng dụng dùng font dự phòng. Các tính năng chính chạy phía trình duyệt.
-
-## Trợ năng & hiệu năng
-
-- Hỗ trợ `prefers-reduced-motion` và tạm dừng hiệu ứng nền khi tab không hiển thị.
-- Có nhãn ARIA cho các khu vực tương tác, thông báo trạng thái và hộp thoại.
-- Giao diện thích ứng với điện thoại; header được tinh chỉnh cho màn hình hẹp 320–360px.
-- Bản `index.html` phát hành đã nhúng CSS/JavaScript, không phụ thuộc đường dẫn tệp nội bộ hoặc CDN Tailwind.
-
-## Ghi chú về kho trích dẫn
-
-Bản đánh giá trước đó chỉ ra một số câu trong `BOOK_QUOTES` có thể là câu diễn giải hoặc bị gán nhầm nguồn. Bản này chuyển 4 mục được nêu đích danh (ID 70, 81, 82 và 92) về nhãn **Sổ Tay Chiêm Nghiệm • Tiệm Cảm Xúc**, tránh tiếp tục khẳng định nguồn sách chưa được xác minh. Những mục còn lại vẫn cần được đối chiếu với đúng ấn bản/bản dịch trước khi giới thiệu là trích dẫn nguyên văn đã kiểm chứng.
-
-Quẻ vui và lời vui được mở rộng thành 24 và 32 mục; nội dung chỉ nhằm giải trí, không phải dự báo hay lời khuyên chuyên môn.
-
-## Giấy phép
-
-Dự án phát hành theo giấy phép MIT. Xem [LICENSE](LICENSE).
+Các kiểm tra trên là kiểm tra tĩnh. Cần kiểm tra thao tác thực tế trên trình duyệt/điện thoại sau khi triển khai lên GitHub Pages.

@@ -8,15 +8,24 @@
   <meta property="og:title" content="Tiệm Cảm Xúc — Góc nhỏ chữa lành, học tập &amp; giải trí" />
   <meta property="og:description" content="Nơi dừng chân êm ái cho những ngày muốn tập trung học bài, lắng nghe giai điệu trong trẻo và tìm lại một nụ cười nhẹ." />
   <meta property="og:type" content="website" />
-  <!-- Sau khi tạo repository, thay YOUR-GITHUB-USERNAME nếu muốn dùng URL chia sẻ tuyệt đối. -->
-  <meta property="og:url" content="https://YOUR-GITHUB-USERNAME.github.io/tiem-cam-xuc/" />
-  <meta property="og:image" content="https://YOUR-GITHUB-USERNAME.github.io/tiem-cam-xuc/assets/social-preview.svg" />
-  <meta property="og:image:alt" content="Tiệm Cảm Xúc — góc nhỏ học tập và thư giãn" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Tiệm Cảm Xúc" />
+  <link rel="canonical" href="https://khennnnn.github.io/tiemcamxuc/" />
+  <meta property="og:url" content="https://khennnnn.github.io/tiemcamxuc/" />
+  <meta property="og:image" content="https://khennnnn.github.io/tiemcamxuc/assets/social-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tiệm Cảm Xúc — một góc nhỏ để tập trung, chữa lành và thư giãn" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tiệm Cảm Xúc — Góc nhỏ chữa lành, học tập &amp; giải trí" />
+  <meta name="twitter:description" content="Một góc nhỏ dịu dàng để học tập, nghe Lo-Fi, chăm sóc cảm xúc và đổi gió." />
+  <meta name="twitter:image" content="https://khennnnn.github.io/tiemcamxuc/assets/social-preview.png" />
   <meta name="theme-color" content="#0b1021" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M36 16a16 16 0 1 0 12 26 13 13 0 1 1-12-26Z' fill='%23fff'/%3E%3Ccircle cx='44' cy='20' r='3' fill='%23fef3c7'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: swap prevents invisible text while web fonts load; system fallbacks remain available offline. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -2268,6 +2277,10 @@
       overflow-x: hidden;
       transition: background-color 0.45s ease, color 0.35s ease;
       padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      font-synthesis: none;
+      font-kerning: normal;
+      text-rendering: optimizeLegibility;
+      letter-spacing: -0.012em;
     }
 
     body::before {
@@ -2282,7 +2295,12 @@
       transition: opacity 0.4s ease;
     }
 
-    .theme-heading { font-family: var(--heading-font); font-optical-sizing: auto; }
+    .theme-heading {
+      font-family: var(--heading-font);
+      font-optical-sizing: auto;
+      letter-spacing: -0.024em;
+      text-wrap: balance;
+    }
     /* Custom Thin Scrollbar for Long Lists & Horizontal Nav */
     .nice-scroll {
       scrollbar-width: thin;
@@ -2304,8 +2322,6 @@
     .hidden { display: none !important; }
     :root { color-scheme: dark; }
     [data-theme="paper"], [data-theme="sakura"] { color-scheme: light; }
-    body { letter-spacing: -0.012em; }
-    .theme-heading { font-family: var(--heading-font); font-optical-sizing: auto; letter-spacing: -0.024em; text-wrap: balance; }
     .text-sec { color: var(--text-secondary); }
     .text-mut { color: var(--text-muted); }
 
@@ -2518,12 +2534,6 @@
     #home-quote-card:hover { transform: translateY(-2px); border-color: var(--border-hover); box-shadow: 0 15px 34px -24px var(--accent); }
 
     /* Typography system: clear Vietnamese UI, expressive headings, literary quotes. */
-    body {
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      font-synthesis: none;
-      font-kerning: normal;
-      text-rendering: optimizeLegibility;
-    }
     .theme-heading, .brand-title {
       font-family: 'Manrope', 'Be Vietnam Pro', system-ui, sans-serif;
       font-weight: 700;
@@ -2549,6 +2559,8 @@
     #burn-stage { isolation: isolate; background: radial-gradient(ellipse at 50% 100%, rgba(249, 115, 22, 0.12), transparent 60%); }
     #burn-paper-card { transition: clip-path 0.08s linear, filter 0.3s ease; }
     #burn-canvas { mix-blend-mode: screen; }
+    [data-theme="paper"] #burn-canvas,
+    [data-theme="sakura"] #burn-canvas { mix-blend-mode: multiply; }
     .section-kicker { color: var(--accent-text); letter-spacing: 0.16em; }
 
     @media (max-width: 640px) {
@@ -2625,19 +2637,19 @@
 
         <!-- Right Controls: Quick Pomodoro + 4 Themes + Soft Tap Sound -->
         <div id="header-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button onclick="switchView('study')" class="hidden sm:flex items-center gap-1.5 surface-soft px-3 py-1.5 rounded-xl text-xs font-bold min-h-[40px] hover:opacity-90 transition-all" title="Mở Góc Học Pomodoro">
+          <button onclick="switchView('study')" aria-label="Mở Góc Học Pomodoro và xem thời gian còn lại" class="hidden sm:flex items-center gap-1.5 surface-soft px-3 py-1.5 rounded-xl text-xs font-bold min-h-[40px] hover:opacity-90 transition-all" title="Mở Góc Học Pomodoro">
             <span id="header-pomo-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="header-pomo-time" class="tabular-nums">25:00</span>
           </button>
 
           <div id="theme-switcher" class="flex items-center surface-soft rounded-xl p-1 gap-0.5" role="group" aria-label="Chọn không gian">
-            <button data-theme-btn="firefly" aria-pressed="true" onclick="setTheme('firefly')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Đêm Đom Đóm">✨<span class="hidden lg:inline ml-1">Đom Đóm</span></button>
-            <button data-theme-btn="paper" aria-pressed="false" onclick="setTheme('paper')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Quán Cà Phê Giấy">☕<span class="hidden lg:inline ml-1">Cà Phê Giấy</span></button>
-            <button data-theme-btn="rain" aria-pressed="false" onclick="setTheme('rain')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Cửa Sổ Mưa">🌧️<span class="hidden lg:inline ml-1">Cửa Sổ Mưa</span></button>
-            <button data-theme-btn="sakura" aria-pressed="false" onclick="setTheme('sakura')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Gió Hoa Anh Đào">🌸<span class="hidden lg:inline ml-1">Anh Đào</span></button>
+            <button data-theme-btn="firefly" aria-label="Chọn giao diện Đêm Đom Đóm" aria-pressed="true" onclick="setTheme('firefly')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Đêm Đom Đóm">✨<span class="hidden lg:inline ml-1">Đom Đóm</span></button>
+            <button data-theme-btn="paper" aria-label="Chọn giao diện Quán Cà Phê Giấy" aria-pressed="false" onclick="setTheme('paper')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Quán Cà Phê Giấy">☕<span class="hidden lg:inline ml-1">Cà Phê Giấy</span></button>
+            <button data-theme-btn="rain" aria-label="Chọn giao diện Cửa Sổ Mưa" aria-pressed="false" onclick="setTheme('rain')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Cửa Sổ Mưa">🌧️<span class="hidden lg:inline ml-1">Cửa Sổ Mưa</span></button>
+            <button data-theme-btn="sakura" aria-label="Chọn giao diện Gió Hoa Anh Đào" aria-pressed="false" onclick="setTheme('sakura')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Gió Hoa Anh Đào">🌸<span class="hidden lg:inline ml-1">Anh Đào</span></button>
           </div>
 
-          <button id="sfx-toggle-btn" onclick="toggleUISfx()" class="surface-soft min-w-[40px] min-h-[40px] px-2 rounded-xl flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition-all" title="Bật/Tắt tiếng chạm êm">
+          <button id="sfx-toggle-btn" aria-label="Bật hoặc tắt âm thanh chạm êm" onclick="toggleUISfx()" class="surface-soft min-w-[40px] min-h-[40px] px-2 rounded-xl flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition-all" title="Bật/Tắt tiếng chạm êm">
             <span id="sfx-icon">🔕</span>
           </button>
         </div>
@@ -2698,6 +2710,7 @@
 
       <!-- Bento Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <h2 class="col-span-full flex items-center gap-3 pt-1"><span class="text-xs font-extrabold uppercase tracking-wider text-mut">🎯 Tập trung &amp; âm thanh</span><span class="h-px flex-1" style="background: var(--border-subtle);"></span></h2>
         <button type="button" onclick="toggleMusicDrawer(true)" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3 sm:col-span-2 lg:col-span-1">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-orange-500/20 themed-accent-icon">🎧</div>
           <div>
@@ -2718,17 +2731,9 @@
           <div class="text-xs font-bold" style="color: var(--accent);">Vào giờ học →</div>
         </button>
 
-        <button type="button" onclick="switchView('wheel')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-rose-500/20 to-amber-500/20 themed-accent-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
-          </div>
-          <div>
-            <h2 class="theme-heading text-base font-bold">Hôm Nay Ăn Gì?</h2>
-            <p class="text-xs text-sec mt-1 leading-relaxed">Vòng quay món ngon Việt Nam, tự do thêm xóa món và nhận lời cà khịa siêu duyên.</p>
-          </div>
-          <div class="text-xs font-bold" style="color: var(--accent);">Quay chọn món →</div>
-        </button>
+        
 
+        <h2 class="col-span-full flex items-center gap-3 pt-2"><span class="text-xs font-extrabold uppercase tracking-wider text-mut">🌿 Chữa lành &amp; chăm sóc cảm xúc</span><span class="h-px flex-1" style="background: var(--border-subtle);"></span></h2>
         <button type="button" onclick="switchView('healing')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-teal-500/20 to-sky-500/20 themed-accent-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
@@ -2738,6 +2743,31 @@
             <p class="text-xs text-sec mt-1 leading-relaxed">Hít thở sâu dịu nhịp tim, phối âm thanh thiên nhiên và Lọ Biết Ơn ghi lại điều dịu dàng.</p>
           </div>
           <div class="text-xs font-bold" style="color: var(--accent);">Nghỉ một nhịp →</div>
+        </button>
+
+        <button type="button" onclick="switchView('stress')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:col-span-2 lg:col-span-3">
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-sky-500/20 to-violet-500/20 themed-accent-icon shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+            </div>
+            <div>
+              <h2 class="theme-heading text-base font-bold">Góc Xả Stress</h2>
+              <p class="text-xs sm:text-sm text-sec mt-0.5 leading-relaxed">Hóa tan nỗi buồn bằng hiệu ứng lửa, bóp bóng khí và chơi đàn Chill trong trẻo bằng tay hoặc bàn phím.</p>
+            </div>
+          </div>
+          <span class="accent-btn px-5 py-2.5 rounded-2xl text-xs font-bold self-start sm:self-center shrink-0">Thư giãn ngay →</span>
+        </button>
+
+        <h2 class="col-span-full flex items-center gap-3 pt-2"><span class="text-xs font-extrabold uppercase tracking-wider text-mut">🎲 Giải trí nhẹ &amp; đổi gió</span><span class="h-px flex-1" style="background: var(--border-subtle);"></span></h2>
+        <button type="button" onclick="switchView('wheel')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-rose-500/20 to-amber-500/20 themed-accent-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
+          </div>
+          <div>
+            <h2 class="theme-heading text-base font-bold">Hôm Nay Ăn Gì?</h2>
+            <p class="text-xs text-sec mt-1 leading-relaxed">Vòng quay món ngon Việt Nam, tự do thêm xóa món và nhận lời cà khịa siêu duyên.</p>
+          </div>
+          <div class="text-xs font-bold" style="color: var(--accent);">Quay chọn món →</div>
         </button>
 
         <button type="button" onclick="switchView('tarot')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
@@ -2762,18 +2792,7 @@
           <div class="text-xs font-bold" style="color: var(--accent);">Ghé tạp hóa →</div>
         </button>
 
-        <button type="button" onclick="switchView('stress')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:col-span-2 lg:col-span-3">
-          <div class="flex items-start gap-3.5">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-sky-500/20 to-violet-500/20 themed-accent-icon shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
-            </div>
-            <div>
-              <h2 class="theme-heading text-base font-bold">Góc Xả Stress</h2>
-              <p class="text-xs sm:text-sm text-sec mt-0.5 leading-relaxed">Hóa tan nỗi buồn bằng hiệu ứng lửa, bóp bóng khí và chơi đàn Chill trong trẻo bằng tay hoặc bàn phím.</p>
-            </div>
-          </div>
-          <span class="accent-btn px-5 py-2.5 rounded-2xl text-xs font-bold self-start sm:self-center shrink-0">Thư giãn ngay →</span>
-        </button>
+        
       </div>
     </section>
 
@@ -2855,6 +2874,11 @@
             <button id="pomo-start-btn" onclick="togglePomo()" class="accent-btn px-8 py-3 rounded-2xl text-sm font-extrabold min-h-[46px] shadow-lg">▶ Bắt đầu</button>
           </div>
 
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="pomo-notification-btn" type="button" onclick="togglePomoNotifications()" class="surface-soft px-4 py-2.5 rounded-xl text-xs font-bold min-h-[40px]" aria-pressed="false">🔔 Bật thông báo khi hết giờ</button>
+            <span id="pomo-notification-status" class="text-[11px] text-mut" role="status" aria-live="polite">Thông báo chỉ bật khi bạn cho phép.</span>
+          </div>
+
           <div id="pomo-cycle-status" class="surface-soft rounded-2xl px-4 py-3 text-center text-xs text-sec" aria-live="polite">
             Bật <strong>tự động nối phiên</strong> để đồng hồ chuyển tiếp giữa giờ học và giờ nghỉ.
           </div>
@@ -2908,7 +2932,7 @@
             <button onclick="spinWheel()" class="absolute z-20 w-20 h-20 rounded-full accent-btn font-extrabold text-sm border-4 border-white/90 shadow-xl">QUAY</button>
           </div>
 
-          <div id="wheel-result-box" class="w-full mt-6 rounded-2xl p-5 surface-soft hidden flex items-center gap-4">
+          <div id="wheel-result-box" role="status" aria-live="polite" aria-atomic="true" class="w-full mt-6 rounded-2xl p-5 surface-soft hidden flex items-center gap-4">
             <div id="wheel-res-emoji" class="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shrink-0" style="background: var(--accent-soft);">🍜</div>
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap gap-1.5">
@@ -3136,6 +3160,7 @@
           <button data-val="cancel" onclick="setExcuseOption('situation','cancel')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Hủy hẹn</button><button data-val="leave" onclick="setExcuseOption('situation','leave')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Xin nghỉ</button><button data-val="reply" onclick="setExcuseOption('situation','reply')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Trả lời muộn</button><button data-val="party" onclick="setExcuseOption('situation','party')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Từ chối cuộc vui</button>
         </div></div>
         <div class="space-y-2"><div class="flex justify-between text-xs font-bold"><label for="excuse-level">Mức độ hài hước</label><span id="excuse-level-label" class="text-mut">Vừa phải duyên dáng</span></div><input id="excuse-level" type="range" min="1" max="10" value="5" oninput="updateExcuseSlider(this.value)" class="chill-slider w-full" /></div>
+        <p class="text-[11px] text-mut" id="excuse-guidance">Mẹo nhỏ: Với Sếp hoặc Thầy cô, nên ưu tiên mức 1–7 để lời nhắn vẫn lịch sự nhé.</p>
         <div id="excuse-output" class="surface-soft rounded-2xl p-5 text-sm sm:text-base leading-relaxed" aria-live="polite"></div>
         <div class="flex flex-wrap gap-2"><button onclick="generateExcuse(true)" class="accent-btn flex-1 px-5 py-3 rounded-xl text-xs font-bold min-h-[44px]">🎲 Tạo lời nhắn khác</button><button onclick="copyTextValue(document.getElementById('excuse-output').textContent,'Đã sao chép lời nhắn!')" class="surface-soft px-5 py-3 rounded-xl text-xs font-bold min-h-[44px]">📋 Sao chép</button></div>
       </div>
@@ -3282,12 +3307,12 @@
   <!-- ==================== FLOATING MINI-PLAYER (COLLAPSIBLE ON MOBILE) ==================== -->
   <div class="fixed right-3 md:right-5 bottom-4 z-40 flex justify-end pointer-events-none">
     <!-- Collapsed Pill -->
-    <button id="mini-collapsed-btn" onclick="setMiniCollapsed(false)" class="hidden surface-card pointer-events-auto rounded-full w-12 h-12 flex items-center justify-center shadow-xl text-base" title="Mở trình phát nhạc">🎶</button>
+    <button id="mini-collapsed-btn" aria-label="Mở trình phát nhạc thu gọn" onclick="setMiniCollapsed(false)" class="hidden surface-card pointer-events-auto rounded-full w-12 h-12 flex items-center justify-center shadow-xl text-base" title="Mở trình phát nhạc">🎶</button>
 
     <!-- Expanded Pill -->
     <div id="mini-expanded-bar" class="surface-card pointer-events-auto rounded-full px-2.5 py-1.5 flex items-center gap-2 shadow-xl">
       <button id="mini-play-btn" onclick="AudioStudio.togglePlay()" class="w-10 h-10 rounded-full accent-btn flex items-center justify-center text-xs shrink-0" aria-label="Phát hoặc tạm dừng">▶</button>
-      <button onclick="toggleMusicDrawer(true)" class="flex items-center gap-2 text-left min-w-0 focus:outline-none">
+      <button onclick="toggleMusicDrawer(true)" aria-label="Mở phòng nhạc và bộ trộn âm thanh" class="flex items-center gap-2 text-left min-w-0 focus:outline-none">
         <div id="mini-eq" class="flex items-end gap-0.5 h-3.5 shrink-0">
           <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
         </div>
@@ -3297,10 +3322,10 @@
         </div>
       </button>
       <div class="flex items-center gap-1 shrink-0">
-        <button onclick="AudioStudio.prevTrack()" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bài trước">⏮</button>
-        <button onclick="AudioStudio.nextTrack()" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bài tiếp">⏭</button>
-        <button onclick="toggleMusicDrawer(true)" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bộ trộn nhạc">🎛️</button>
-        <button onclick="setMiniCollapsed(true)" class="md:hidden surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Thu gọn">▾</button>
+        <button aria-label="Phát bài trước" onclick="AudioStudio.prevTrack()" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bài trước">⏮</button>
+        <button aria-label="Phát bài tiếp theo" onclick="AudioStudio.nextTrack()" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bài tiếp">⏭</button>
+        <button aria-label="Mở bộ trộn nhạc" onclick="toggleMusicDrawer(true)" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bộ trộn nhạc">🎛️</button>
+        <button aria-label="Thu gọn trình phát nhạc" onclick="setMiniCollapsed(true)" class="md:hidden surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Thu gọn">▾</button>
       </div>
     </div>
   </div>
@@ -3340,8 +3365,8 @@
       let musicBus = null, chordBus = null, tapeLP = null, reverbSend = null, delaySend = null;
       let isPlaying = false, currentTrack = 0, masterVol = 0.8, musicVol = 0.78, uiSfxEnabled = false;
       let autoNext = true, tapeMode = true;
-      let stepIdx = 0, nextNoteTime = 0, schedulerId = null;
-      let elapsedSec = 0, trackElapsedSec = 0, elapsedTimerId = null;
+      let stepIdx = 0, nextNoteTime = 0, schedulerWorker = null, schedulerWorkerUrl = null, schedulerWorkerActive = false, schedulerFallbackId = null;
+      let elapsedSec = 0, trackElapsedSec = 0, elapsedTimerId = null, elapsedLastTickAt = 0;
       let trackTransitionTimerId = null;
       const AUTO_NEXT_SECONDS = 360;
 
@@ -4134,11 +4159,82 @@
         if (!isPlaying || !ctx) return;
         const tr = TRACKS[currentTrack];
         const stepDur = (60 / tr.bpm) / 2;
-        while (nextNoteTime < ctx.currentTime + 0.14) {
+        const now = ctx.currentTime;
+
+        // A background tab can pause/throttle timers. Skip already-expired steps
+        // instead of scheduling a burst of notes when the page becomes active again.
+        if (nextNoteTime < now - stepDur) {
+          const missedSteps = Math.floor((now - nextNoteTime) / stepDur) + 1;
+          nextNoteTime += missedSteps * stepDur;
+          stepIdx += missedSteps;
+        }
+        while (nextNoteTime < now + 0.14) {
           scheduleNote(stepIdx, nextNoteTime);
           nextNoteTime += stepDur;
           stepIdx++;
         }
+      }
+
+      function stopSchedulerClock() {
+        if (schedulerFallbackId !== null) {
+          clearInterval(schedulerFallbackId);
+          schedulerFallbackId = null;
+        }
+        if (schedulerWorker && schedulerWorkerActive) {
+          try { schedulerWorker.postMessage('stop'); } catch (e) {}
+        }
+        schedulerWorkerActive = false;
+      }
+
+      function disposeSchedulerWorker() {
+        stopSchedulerClock();
+        if (schedulerWorker) {
+          try { schedulerWorker.terminate(); } catch (e) {}
+          schedulerWorker = null;
+        }
+        if (schedulerWorkerUrl) {
+          try { URL.revokeObjectURL(schedulerWorkerUrl); } catch (e) {}
+          schedulerWorkerUrl = null;
+        }
+      }
+
+      function startSchedulerClock() {
+        if (schedulerWorkerActive || schedulerFallbackId !== null) return;
+        try {
+          if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
+            if (!schedulerWorker) {
+              const workerSource = [
+                'let timer = null;',
+                'let pending = false;',
+                'function tick() { if (!pending) { pending = true; self.postMessage("tick"); } }',
+                'self.onmessage = (event) => {',
+                '  if (event.data === "start" && timer === null) timer = setInterval(tick, 40);',
+                '  else if (event.data === "ack") pending = false;',
+                '  else if (event.data === "stop") { if (timer !== null) clearInterval(timer); timer = null; pending = false; }',
+                '};'
+              ].join('\n');
+              schedulerWorkerUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+              schedulerWorker = new Worker(schedulerWorkerUrl);
+              schedulerWorker.onmessage = (event) => {
+                if (event.data !== 'tick') return;
+                try { scheduler(); } finally {
+                  try { schedulerWorker && schedulerWorker.postMessage('ack'); } catch (e) {}
+                }
+              };
+              schedulerWorker.onerror = () => {
+                const shouldResume = isPlaying;
+                disposeSchedulerWorker();
+                if (shouldResume) schedulerFallbackId = window.setInterval(scheduler, 40);
+              };
+            }
+            schedulerWorker.postMessage('start');
+            schedulerWorkerActive = true;
+            return;
+          }
+        } catch (e) {
+          disposeSchedulerWorker();
+        }
+        schedulerFallbackId = window.setInterval(scheduler, 40);
       }
 
       function fmtElapsed(s) {
@@ -4160,14 +4256,17 @@
 
       function startElapsedClock() {
         clearInterval(elapsedTimerId);
+        elapsedLastTickAt = Date.now();
         elapsedTimerId = setInterval(() => {
           if (!isPlaying) return;
-          elapsedSec++;
-          trackElapsedSec++;
+          const now = Date.now();
+          const elapsedWholeSeconds = Math.max(0, Math.floor((now - elapsedLastTickAt) / 1000));
+          if (!elapsedWholeSeconds) return;
+          elapsedLastTickAt += elapsedWholeSeconds * 1000;
+          elapsedSec += elapsedWholeSeconds;
+          trackElapsedSec += elapsedWholeSeconds;
           updateElapsedUI();
-          if (autoNext && trackElapsedSec >= AUTO_NEXT_SECONDS) {
-            smoothTransitionNext();
-          }
+          if (autoNext && trackElapsedSec >= AUTO_NEXT_SECONDS) smoothTransitionNext();
         }, 1000);
       }
 
@@ -4198,12 +4297,12 @@
         if (isPlaying) {
           cancelPendingTrackTransition(true);
           isPlaying = false;
-          clearInterval(schedulerId);
+          stopSchedulerClock();
           clearInterval(elapsedTimerId);
         } else {
           isPlaying = true;
           nextNoteTime = c.currentTime + 0.05;
-          schedulerId = setInterval(scheduler, 40);
+          startSchedulerClock();
           startElapsedClock();
         }
         syncUI();
@@ -4435,7 +4534,7 @@
       function renderAllAmbientPanels() {
         const html = AMBIENT_DEFS.map((d) => `
           <div class="surface-soft rounded-2xl p-3 flex items-center gap-3">
-            <button data-amb-btn="${d.k}" onclick="AudioStudio.toggleAmbient('${d.k}')" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 transition-all ${ambient[d.k].active ? 'accent-btn' : 'surface-soft'}" title="Bật/tắt ${d.name}">${d.icon}</button>
+            <button data-amb-btn="${d.k}" aria-label="Bật hoặc tắt ${d.name}" onclick="AudioStudio.toggleAmbient('${d.k}')" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 transition-all ${ambient[d.k].active ? 'accent-btn' : 'surface-soft'}" title="Bật/tắt ${d.name}">${d.icon}</button>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 text-xs font-bold">
                 <span class="truncate">${d.name}</span>
@@ -4449,6 +4548,18 @@
           const el = document.getElementById(id); if (el) el.innerHTML = html;
         });
       }
+
+      // Preserve the audio scheduler when the page enters the back-forward cache.
+      // Rebuild it on restoration so a stale Worker tick cannot leave playback silent.
+      window.addEventListener('pagehide', (event) => {
+        if (!event.persisted) disposeSchedulerWorker();
+      });
+      window.addEventListener('pageshow', (event) => {
+        if (!event.persisted || !isPlaying) return;
+        disposeSchedulerWorker();
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        startSchedulerClock();
+      });
 
       return {
         togglePlay, selectTrack, nextTrack, prevTrack, mutateNow,
@@ -4614,11 +4725,16 @@
       setTimeout(updateNavArrows, 120);
     }
 
-    function switchView(viewId) {
+    function switchView(viewId, syncUrl = true, playFeedback = true) {
       if (!ALL_VIEWS.includes(viewId)) viewId = 'home';
+      if (syncUrl && window.location.hash !== `#${viewId}`) {
+        try { window.history.pushState({ view: viewId }, '', `#${viewId}`); } catch (e) {}
+      }
+      if (currentView === viewId) return;
       if (currentView === 'stress' && viewId !== 'stress') stopKalimbaAuto();
       if (currentView === 'healing' && viewId !== 'healing' && breathRunning) stopBreathing();
-      currentView = viewId; AudioStudio.softTap();
+      currentView = viewId;
+      if (playFeedback) AudioStudio.softTap();
       ALL_VIEWS.forEach((v) => {
         const el = document.getElementById(`view-${v}`);
         if (!el) return;
@@ -4636,13 +4752,21 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function showToast(msg) {
+    function syncViewFromLocation() {
+      const requestedView = String(window.location.hash || '').replace(/^#/, '');
+      switchView(ALL_VIEWS.includes(requestedView) ? requestedView : 'home', false, false);
+    }
+    window.addEventListener('popstate', syncViewFromLocation);
+    window.addEventListener('hashchange', syncViewFromLocation);
+
+    function showToast(msg, duration = 2500) {
       const box = document.getElementById('toast-container');
       const el = document.createElement('div');
       el.className = 'surface-card pointer-events-auto px-4 py-3 rounded-2xl text-xs font-semibold shadow-xl transition-all duration-300 translate-y-2 opacity-0';
       el.textContent = msg; box.appendChild(el);
       requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
-      setTimeout(() => { el.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => el.remove(), 300); }, 2500);
+      const visibleFor = Number.isFinite(Number(duration)) ? Math.min(10000, Math.max(800, Number(duration))) : 2500;
+      setTimeout(() => { el.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => el.remove(), 300); }, visibleFor);
     }
 
     function copyTextValue(text, msg = 'Đã sao chép!') {
@@ -4777,7 +4901,7 @@
       { id: 67, q: 'Nóng giận là bản năng, tĩnh lặng mới là bản lĩnh. Người làm chủ được cảm xúc là người làm chủ được cuộc đời.', book: 'Nóng Giận Là Bản Năng, Tĩnh Lặng Là Bản Lĩnh', author: 'Tống Mặc' },
       { id: 68, q: 'Học cách mỉm cười trước những chuyện không như ý, bạn sẽ thấy thế giới bỗng dịu dàng hơn rất nhiều.', book: 'Nóng Giận Là Bản Năng, Tĩnh Lặng Là Bản Lĩnh', author: 'Tống Mặc' },
       { id: 69, q: 'Thói quen nhỏ mỗi ngày tạo nên sự khác biệt khổng lồ sau một năm. Chỉ cần tốt hơn một chút mỗi ngày là đủ.', book: 'Thói Quen Nguyên Tử', author: 'James Clear' },
-      { id: 70, q: 'Đừng so sánh chương mở đầu của mình với chương rực rỡ nhất của người khác.', book: 'Sổ Tay Chiêm Nghiệm', author: 'Tiệm Cảm Xúc' },
+      { id: 70, q: 'Đừng so sánh chương mở đầu của mình với chương rực rỡ nhất của người khác.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
       { id: 71, q: 'Làm việc sâu không phải là làm nhiều giờ hơn, mà là dành trọn sự chú tâm cho điều thực sự quan trọng.', book: 'Làm Ra Làm, Chơi Ra Chơi', author: 'Cal Newport' },
       { id: 72, q: 'Lắng nghe ai đó mà không phán xét là món quà chữa lành quý giá nhất ta có thể trao cho nhau.', book: 'Đại Dương Đen', author: 'Đặng Hoàng Giang' },
       { id: 73, q: 'Bất cứ điều gì bạn làm với tất cả sự dịu dàng đều sẽ để lại một vệt sáng đẹp đẽ trong lòng người khác.', book: 'Nếu Biết Trăm Năm Là Hữu Hạn', author: 'Phạm Lữ Ân' },
@@ -4788,18 +4912,18 @@
       { id: 78, q: 'Hãy sống trọn vẹn trong từng ngăn kín của ngày hôm nay; quá khứ đã qua và tương lai chưa tới.', book: 'Quẳng Gánh Lo Đi Và Vui Sống', author: 'Dale Carnegie' },
       { id: 79, q: 'Một tâm hồn biết ơn luôn tìm thấy điều đẹp đẽ ngay cả trong những ngày tưởng chừng bình thường nhất.', book: 'Phép Màu', author: 'Rhonda Byrne' },
       { id: 80, q: 'Bạn không cần phải sáng chói như mặt trời, chỉ cần ấm áp như một ngọn đèn nhỏ trong đêm mưa cũng đủ làm ai đó thấy bình yên.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo' },
-      { id: 81, q: 'Người ta thường quên những gì bạn nói, nhưng sẽ nhớ mãi cảm giác ấm áp bạn mang lại cho họ.', book: 'Sổ Tay Chiêm Nghiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 82, q: 'Thất bại chỉ là một trạm nghỉ để bạn chỉnh lại dây giày trước khi chạy tiếp quãng đường đẹp nhất.', book: 'Sổ Tay Chiêm Nghiệm', author: 'Tiệm Cảm Xúc' },
+      { id: 81, q: 'Người ta thường quên những gì bạn nói, nhưng sẽ nhớ mãi cảm giác ấm áp bạn mang lại cho họ.', book: 'Phỏng theo danh ngôn phổ biến', author: 'Thường được gán cho Maya Angelou' },
+      { id: 82, q: 'Thất bại chỉ là một trạm nghỉ để bạn chỉnh lại dây giày trước khi chạy tiếp quãng đường đẹp nhất.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
       { id: 83, q: 'Bình yên không phải là nơi không có tiếng ồn, mà là nơi giữa bộn bề lòng bạn vẫn giữ được sự tĩnh lặng.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh' },
       { id: 84, q: 'Hãy cho phép mình được nghỉ ngơi khi mỏi mệt, nhưng đừng bao giờ nghi ngờ giá trị tốt đẹp bên trong bạn.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min' },
       { id: 85, q: 'Đôi khi điều dũng cảm nhất bạn có thể làm hôm nay là nói lời dịu dàng với chính mình.', book: 'Hành Tinh Của Một Kẻ Nghĩ Nhiều', author: 'Nguyễn Đoàn Minh Thư' },
       { id: 86, q: 'Nếu cuộc đời là một bản nhạc, những nốt lặng cũng quan trọng chẳng kém gì những nốt cao vút.', book: 'Rừng Na Uy', author: 'Haruki Murakami' },
       { id: 87, q: 'Cứ thong thả mà sống, điều tốt đẹp dành cho bạn đang trên đường tới rồi.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min' },
-      { id: 88, q: 'Học cách ở một mình mà không thấy cô đơn là một trong những kỹ năng dịu dàng nhất của tuổi trưởng thành.', book: 'Sổ Tay Chiêm Nghiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 89, q: 'Không sao đâu nếu hôm nay bạn chưa làm được gì to tát; chỉ cần bạn không bỏ cuộc với chính mình là đã đáng khen rồi.', book: 'Sổ Tay Chiêm Nghiệm', author: 'Tiệm Cảm Xúc' },
+      { id: 88, q: 'Học cách ở một mình mà không thấy cô đơn là một trong những kỹ năng dịu dàng nhất của tuổi trưởng thành.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
+      { id: 89, q: 'Không sao đâu nếu hôm nay bạn chưa làm được gì to tát; chỉ cần bạn không bỏ cuộc với chính mình là đã đáng khen rồi.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
       { id: 90, q: 'Sự hài hước là chiếc ô tốt nhất để bạn bước đi nhẹ tênh dưới những cơn mưa bất chợt của cuộc đời.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews' },
-      { id: 91, q: 'Đôi khi một giấc ngủ sâu và một ly nước ấm có thể giải quyết được một nửa nỗi buồn trên thế gian này.', book: 'Sổ Tay Chiêm Nghiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 92, q: 'Đừng tự trách mình vì những ngày năng lượng xuống thấp; ngay cả mặt trời cũng cần lặn xuống để ngày mai rực rỡ trở lại.', book: 'Sổ Tay Chiêm Nghiệm', author: 'Tiệm Cảm Xúc' },
+      { id: 91, q: 'Đôi khi một giấc ngủ sâu và một ly nước ấm có thể giải quyết được một nửa nỗi buồn trên thế gian này.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
+      { id: 92, q: 'Đừng tự trách mình vì những ngày năng lượng xuống thấp; ngay cả mặt trời cũng cần lặn xuống để ngày mai rực rỡ trở lại.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
       { id: 93, q: 'Mỗi cuốn sách hay là một người bạn im lặng, luôn kiên nhẫn đợi bạn quay về bất cứ khi nào bạn cần an ủi.', book: 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', author: 'Nguyễn Nhật Ánh' },
       { id: 94, q: 'Sự tử tế nhỏ bé hôm nay có thể trở thành ánh sáng nâng đỡ một ai đó suốt cả quãng đường dài.', book: 'Người Đua Diều', author: 'Khaled Hosseini' },
       { id: 95, q: 'Khi lòng bạn đủ rộng, những chuyện nhỏ nhặt sẽ tự nhiên rơi xuống như chiếc lá khẽ chạm mặt hồ.', book: 'Hiểu Về Trái Tim', author: 'Thiền sư Minh Niệm' },
@@ -4957,6 +5081,63 @@
       showToast('Đã lưu nhịp học của bạn ✨');
     }
 
+    const POMO_NOTIFICATION_KEY = 'tcx_pomo_notifications_v1';
+    function pomoNotificationsEnabled() {
+      try { return localStorage.getItem(POMO_NOTIFICATION_KEY) === 'true'; } catch (e) { return false; }
+    }
+    function updatePomoNotificationUI() {
+      const btn = document.getElementById('pomo-notification-btn');
+      const status = document.getElementById('pomo-notification-status');
+      if (!btn || !status) return;
+      const supported = 'Notification' in window;
+      const permission = supported ? Notification.permission : 'unsupported';
+      const enabled = supported && permission === 'granted' && pomoNotificationsEnabled();
+      btn.setAttribute('aria-pressed', String(enabled));
+      btn.textContent = enabled ? '🔔 Đã bật thông báo' : '🔔 Bật thông báo khi hết giờ';
+      status.textContent = !supported ? 'Trình duyệt này chưa hỗ trợ thông báo.'
+        : permission === 'denied' ? 'Quyền thông báo đang bị chặn trong cài đặt trình duyệt.'
+        : enabled ? 'Tiệm sẽ nhắc khi phiên học hoặc nghỉ kết thúc.'
+        : 'Thông báo chỉ bật khi bạn cho phép.';
+    }
+    async function togglePomoNotifications() {
+      if (!('Notification' in window)) {
+        showToast('Trình duyệt này chưa hỗ trợ thông báo.');
+        updatePomoNotificationUI();
+        return;
+      }
+      if (pomoNotificationsEnabled() && Notification.permission === 'granted') {
+        try { localStorage.setItem(POMO_NOTIFICATION_KEY, 'false'); } catch (e) {}
+        showToast('Đã tắt thông báo Pomodoro.');
+        updatePomoNotificationUI();
+        return;
+      }
+      let permission = Notification.permission;
+      if (permission === 'default') {
+        try { permission = await Notification.requestPermission(); }
+        catch (e) { permission = 'denied'; }
+      }
+      if (permission === 'granted') {
+        try { localStorage.setItem(POMO_NOTIFICATION_KEY, 'true'); } catch (e) {}
+        showToast('Đã bật nhắc giờ Pomodoro 🔔');
+      } else {
+        showToast(permission === 'denied' ? 'Bạn cần cho phép thông báo trong cài đặt trình duyệt.' : 'Chưa bật thông báo.');
+      }
+      updatePomoNotificationUI();
+    }
+    function notifyPomoCompletion(nextMode) {
+      if (!('Notification' in window) || Notification.permission !== 'granted' || !pomoNotificationsEnabled()) return;
+      const label = POMO_LABELS[nextMode] || 'phiên tiếp theo';
+      try {
+        const notification = new Notification('Tiệm Cảm Xúc — Hết giờ rồi!', {
+          body: `Bạn đã hoàn thành một chặng. Tiếp theo: ${label}. Nghỉ một nhịp nhé.`,
+          icon: './assets/icon-192.png',
+          tag: 'tiem-cam-xuc-pomodoro',
+          renotify: false,
+        });
+        notification.onclick = () => { window.focus(); switchView('study'); notification.close(); };
+      } catch (e) {}
+    }
+
     function startPomoTimer() {
       if (pomoLeftSec <= 0) pomoLeftSec = pomoTotalSec;
       clearInterval(pomoInterval);
@@ -5002,6 +5183,7 @@
         showToast(nextMode === 'long' ? 'Hoàn thành một chặng học! Đến giờ nghỉ dài 🌿' : 'Hoàn thành phiên học! Đến giờ nghỉ ngắn ☕');
       }
 
+      notifyPomoCompletion(nextMode);
       setPomoMode(nextMode);
       if (pomoSettings.auto) {
         startPomoTimer();
@@ -5188,7 +5370,7 @@
       'Thật ra trong đầu bạn có món muốn ăn sẵn rồi đúng không? Nhưng món này cũng đỉnh lắm!',
     ];
 
-    let activeFoodCat = 'mix', wheelItems = [], wheelAngle = 0, isSpinning = false;
+    let activeFoodCat = 'mix', wheelItems = [], wheelDisplayItems = null, wheelAngle = 0, isSpinning = false;
     const FOOD_CATEGORIES = ['mix', 'nuoc', 'kho', 'vat', 'uong'];
     const FOOD_LISTS_STORAGE_KEY = 'tcx_food_lists_by_category_v1';
     let foodListsByCategory = {};
@@ -5237,6 +5419,7 @@
     }
 
     function loadFoodCategory(cat, fromStorage = false) {
+      if (isSpinning && !fromStorage) { showToast('Đợi vòng quay kết thúc rồi đổi danh mục nhé!'); return; }
       if (!FOOD_CATEGORIES.includes(cat)) cat = 'mix';
       if (foodCategoryInitialized) persistFoodCategory(activeFoodCat);
       activeFoodCat = cat;
@@ -5257,6 +5440,7 @@
         } catch (e) {}
       }
       wheelItems = restored !== null ? restored : defaultFoodsForCategory(cat);
+      wheelDisplayItems = null;
       foodCategoryInitialized = true;
       persistFoodCategory(cat);
       document.getElementById('food-filter-input').value = '';
@@ -5271,7 +5455,7 @@
       wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWheel();
     }
 
-    function drawWheel(items = wheelItems) {
+    function drawWheel(items = (wheelDisplayItems || wheelItems)) {
       // The canvas is a preview, not the full editable list. Keep labels legible beyond 20 items.
       let displayItems = items;
       if (items.length > 20) {
@@ -5301,6 +5485,10 @@
         wheelCtx.lineWidth = 2; wheelCtx.strokeStyle = 'rgba(0,0,0,0.22)'; wheelCtx.stroke();
         wheelCtx.save(); wheelCtx.translate(cx, cy); wheelCtx.rotate(start + arc / 2);
         wheelCtx.textAlign = 'right'; wheelCtx.fillStyle = '#fff';
+        wheelCtx.shadowColor = 'rgba(15, 23, 42, 0.88)';
+        wheelCtx.shadowBlur = 3;
+        wheelCtx.shadowOffsetX = 0.5;
+        wheelCtx.shadowOffsetY = 1;
         wheelCtx.font = `700 ${size < 300 ? 10 : 11.5}px "Be Vietnam Pro", sans-serif`;
         const lbl = item.name.length > 15 ? item.name.slice(0, 14) + '…' : item.name;
         wheelCtx.fillText(lbl, r - 12, 4); wheelCtx.restore();
@@ -5327,6 +5515,7 @@
         [sampleIndexes[i], sampleIndexes[j]] = [sampleIndexes[j], sampleIndexes[i]];
       }
       const spinItems = sampleIndexes.map((index) => ({ ...wheelItems[index] }));
+      wheelDisplayItems = spinItems;
       const winnerSlice = sampleIndexes.indexOf(winnerIndex);
       if (wheelItems.length > 20) {
         showToast(`Đang hiển thị 20 lát dễ đọc; kết quả vẫn được chọn từ đủ ${wheelItems.length} món.`, 2600);
@@ -5349,7 +5538,7 @@
         if (t < 1) requestAnimationFrame(frame);
         else {
           isSpinning = false;
-          drawWheel();
+          drawWheel(spinItems);
           showWheelResult(wheelItems[winnerIndex]);
         }
       }
@@ -5370,6 +5559,8 @@
     }
 
     function renderFoodUI() {
+      // Any explicit list edit invalidates the 20-slice snapshot from the previous spin.
+      if (!isSpinning) wheelDisplayItems = null;
       const kw = (document.getElementById('food-filter-input').value || '').trim().toLowerCase();
       const box = document.getElementById('food-list');
       const filtered = wheelItems.map((it, idx) => ({ it, idx })).filter(({ it }) => !kw || it.name.toLowerCase().includes(kw));
@@ -5391,21 +5582,25 @@
 
     function addFoodItem(e) {
       e.preventDefault();
+      if (isSpinning) { showToast('Đợi vòng quay kết thúc rồi thêm món nhé!'); return; }
       const inp = document.getElementById('new-food-input'), v = inp.value.trim(); if (!v) return;
       if (wheelItems.length >= 100) { showToast('Vòng quay đã đạt giới hạn 100 món.'); return; }
       wheelItems.unshift({ name: v.slice(0, 32), emoji: '🍽️', price: 'Tùy tâm', tag: 'Món bạn chọn' });
       inp.value = ''; saveFoods(); AudioStudio.softPop(360); renderFoodUI();
     }
     function removeFoodItem(idx) {
+      if (isSpinning) { showToast('Đợi vòng quay kết thúc rồi xóa món nhé!'); return; }
       wheelItems.splice(idx, 1); saveFoods(); AudioStudio.softTap(); renderFoodUI();
     }
     function clearAllFoods() {
+      if (isSpinning) { showToast('Đợi vòng quay kết thúc rồi thay đổi danh sách nhé!'); return; }
       wheelItems = [];
       document.getElementById('food-filter-input').value = '';
       saveFoods(); AudioStudio.softTap(); renderFoodUI();
       showToast('Đã xóa sạch toàn bộ món! Bạn có thể tự nhập món mới ngay.');
     }
     function restoreDefaultFoods() {
+      if (isSpinning) { showToast('Đợi vòng quay kết thúc rồi khôi phục nhé!'); return; }
       document.getElementById('food-filter-input').value = '';
       wheelItems = defaultFoodsForCategory(activeFoodCat);
       saveFoods();
@@ -5680,7 +5875,7 @@
       document.getElementById('rb-message').textContent = RB_MSGS[Math.min(rbStage, RB_MSGS.length - 1)];
       rbPlayground.style.transform = '';
       redBtnMain.style.position = 'relative'; redBtnMain.style.left = ''; redBtnMain.style.top = '';
-      redBtnMain.className = 'btn-red-3d relative z-20 w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center text-center p-4 cursor-pointer focus:outline-none';
+      redBtnMain.className = 'btn-red-3d relative z-20 w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center text-center p-4 cursor-pointer focus:outline-none text-white font-extrabold';
       document.getElementById('red-btn-text').innerHTML = 'ĐỪNG BẤM<br/>VÀO ĐÂY';
       redBtnMain.disabled = false;
       redBtnMain.removeAttribute('aria-hidden');
@@ -5694,7 +5889,7 @@
         rbPlayground.classList.remove('shake-now'); void rbPlayground.offsetWidth; rbPlayground.classList.add('shake-now');
         document.getElementById('red-btn-text').innerHTML = 'GIẬN RỒI<br/>ĐÓ NHA!';
       } else if (rbStage === 3) { dodgeLeft = 3; document.getElementById('red-btn-text').innerHTML = 'BẮT TÔI<br/>ĐI! 🏃'; moveRedBtnRandom(); }
-      else if (rbStage === 4) { redBtnMain.className = 'btn-red-3d relative z-20 w-14 h-14 rounded-full flex items-center justify-center cursor-pointer'; document.getElementById('red-btn-text').innerHTML = '<span class="text-[8px]">tí hon</span>'; }
+      else if (rbStage === 4) { redBtnMain.className = 'btn-red-3d relative z-20 w-14 h-14 rounded-full flex items-center justify-center cursor-pointer text-white font-extrabold'; document.getElementById('red-btn-text').innerHTML = '<span class="text-[8px]">tí hon</span>'; }
       else if (rbStage === 5) { spawnRBClones(12); }
       else if (rbStage === 6) { rbPlayground.style.transform = 'rotate(180deg)'; document.getElementById('red-btn-text').innerHTML = 'LẬT NGƯỢC<br/>RỒI NÈ 🙃'; }
       else if (rbStage === 7) { document.getElementById('rb-fake-alert').classList.remove('hidden'); document.getElementById('rb-fake-alert').classList.add('flex'); }
@@ -5739,7 +5934,7 @@
       document.getElementById('rb-message').textContent = RB_MSGS[0];
       ['rb-fake-alert', 'rb-victory', 'rb-clones-layer', 'rb-boss-bar-wrap'].forEach((id) => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); });
       redBtnMain.classList.remove('hidden'); redBtnMain.style.position = 'relative'; redBtnMain.style.left = ''; redBtnMain.style.top = '';
-      redBtnMain.className = 'btn-red-3d relative z-20 w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center text-center p-4 cursor-pointer focus:outline-none';
+      redBtnMain.className = 'btn-red-3d relative z-20 w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center text-center p-4 cursor-pointer focus:outline-none text-white font-extrabold';
       redBtnMain.disabled = false;
       redBtnMain.removeAttribute('aria-hidden');
       document.getElementById('red-btn-text').innerHTML = 'ĐỪNG BẤM<br/>VÀO ĐÂY';
@@ -5752,8 +5947,19 @@
     function setConvPreset(v) { AudioStudio.softTap(); convPrice.value = fmtVND(v); updateConverter(); }
 
     function updateConverter() {
-      const price = parseVND(convPrice.value), wage = Math.max(1000, parseVND(convWage.value) || 35000);
+      const price = parseVND(convPrice.value);
+      const enteredWage = parseVND(convWage.value);
+      const wage = enteredWage > 0 ? Math.max(1000, enteredWage) : 0;
       const itemName = (document.getElementById('conv-name').value || '').trim() || 'Món đồ này';
+      const grid = document.getElementById('conv-grid');
+      const verdictTitle = document.getElementById('conv-verdict-title');
+      const verdictDesc = document.getElementById('conv-verdict-desc');
+      if (price <= 0 || wage <= 0) {
+        grid.innerHTML = '<div class="surface-soft rounded-2xl p-4 text-xs text-mut sm:col-span-2 lg:col-span-3">Nhập giá món đồ và thu nhập mỗi giờ lớn hơn 0₫ để xem kết quả quy đổi nhé.</div>';
+        verdictTitle.textContent = price <= 0 ? 'Chờ bạn nhập giá món đồ' : 'Chưa có mức thu nhập hợp lệ';
+        verdictDesc.textContent = price <= 0 ? 'Giá trị 0₫ hoặc ô trống chưa đủ dữ liệu để đánh giá món đồ.' : 'Hãy nhập thu nhập mỗi giờ lớn hơn 0₫ để tính thời gian làm việc.';
+        return;
+      }
       const hours = price / wage;
       const items = [
         { emoji: '🍜', val: (price / 50000).toFixed(1), name: 'Bát Phở Bò' },
@@ -5763,14 +5969,14 @@
         { emoji: '☕', val: (price / 35000).toFixed(1), name: 'Cốc Cà Phê' },
         { emoji: '⏱️', val: hours.toFixed(1), name: 'Giờ Làm Việc' },
       ];
-      document.getElementById('conv-grid').innerHTML = items.map((it) => `
+      grid.innerHTML = items.map((it) => `
         <div class="surface-card p-4 sm:p-5 flex flex-col justify-between">
           <span class="text-2xl">${it.emoji}</span>
           <div class="mt-3"><div class="text-2xl font-extrabold" style="color: var(--accent);">${it.val}</div><div class="text-xs font-bold mt-1">${it.name}</div></div>
         </div>
       `).join('');
 
-      const t = document.getElementById('conv-verdict-title'), d = document.getElementById('conv-verdict-desc');
+      const t = verdictTitle, d = verdictDesc;
       if (price <= 300000) { t.textContent = '✅ Chốt nhẹ không đau ví!'; d.textContent = `${itemName} khá vừa túi tiền, tự thưởng cho bản thân cũng xứng đáng!`; }
       else if (price <= 2000000) { t.textContent = '🤔 Ngủ một giấc rồi hẵng mua!'; d.textContent = `${itemName} tốn khoảng ${hours.toFixed(1)} giờ làm việc. Sáng mai còn thích thì chốt!`; }
       else if (price <= 8000000) { t.textContent = '⚠️ Báo động vàng cho ví tiền!'; d.textContent = `Mua ${itemName} xong là cuối tháng làm bạn thân với mì tôm đó nha!`; }
@@ -5805,17 +6011,27 @@
       },
     };
 
+    function updateExcuseGuidance() {
+      const hint = document.getElementById('excuse-guidance');
+      if (!hint) return;
+      hint.textContent = (['boss', 'teacher'].includes(excuseState.recipient) && excuseState.level >= 8)
+        ? 'Bạn đang chọn mức “Diễn sâu”. Hãy dùng để giải trí; khi gửi thật cho Sếp/Thầy cô, nên chọn mức 1–7.'
+        : 'Mẹo nhỏ: Với Sếp hoặc Thầy cô, nên ưu tiên mức 1–7 để lời nhắn vẫn lịch sự nhé.';
+    }
     function setExcuseOption(type, val) {
       AudioStudio.softTap(); excuseState[type] = val;
       document.querySelectorAll(`.excuse-opt-${type}`).forEach((b) => {
         const act = b.getAttribute('data-val') === val;
         b.className = `excuse-opt-${type} px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px] ${act ? 'accent-pill' : 'surface-soft opacity-80'}`;
+        b.setAttribute('aria-pressed', String(act));
       });
+      updateExcuseGuidance();
       generateExcuse(false);
     }
     function updateExcuseSlider(v) {
       excuseState.level = parseInt(v, 10);
       document.getElementById('excuse-level-label').textContent = v <= 3 ? 'Chân thành thật thà' : v <= 7 ? 'Vừa phải duyên dáng' : 'Diễn sâu hết cỡ';
+      updateExcuseGuidance();
       generateExcuse(false);
     }
     function generateExcuse(sfx = false) {
@@ -6194,6 +6410,7 @@
 
       loadPomoSettings();
       updatePomoUI();
+      updatePomoNotificationUI();
       renderStudyTasks();
 
       loadFoodCategory('mix', true);
@@ -6211,7 +6428,8 @@
       initKalimba();
       if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) setMiniCollapsed(true);
 
-      switchView('home');
+      const initialHashView = String(window.location.hash || '').replace(/^#/, '');
+      switchView(ALL_VIEWS.includes(initialHashView) ? initialHashView : 'home', false, false);
     }
 
     if (document.readyState === 'loading') {
@@ -6219,6 +6437,13 @@
     } else {
       initializeTiemCamXuc();
     }
+
+    // Progressive Web App: installable and shell-cached for repeat/offline visits.
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }, { once: true });
   
 </script>
 </body>
