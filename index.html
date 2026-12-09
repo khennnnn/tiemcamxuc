@@ -2713,6 +2713,51 @@
   #sfx-toggle-btn { flex: 0 0 30px; width: 30px !important; min-width: 30px !important; max-width: 30px !important; padding: 0 !important; }
 }
 
+/* === Bản tối ưu 12/2026: bổ sung utility thiếu, tối ưu khoảng trống, modal & lưới nút đỏ === */
+.bg-black\/55 { background-color: rgb(0 0 0 / 0.55); }
+.max-h-\[88vh\] { max-height: 88vh; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.py-10 { padding-block: 2.5rem; }
+.inset-x-0 { left: 0; right: 0; }
+.bottom-0 { bottom: 0; }
+.max-w-\[112px\] { max-width: 112px; }
+.focus-visible\:ring-2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.focus-visible\:ring-amber-400:focus-visible { outline-color: var(--accent); }
+@media (min-width: 40rem) {
+  .sm\:max-w-\[145px\] { max-width: 145px; }
+  .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+}
+@media (min-width: 48rem) {
+  .md\:px-6 { padding-inline: 1.5rem; }
+}
+
+/* Tránh cộng dồn khoảng trống quá lớn phía trên footer */
+main { padding-bottom: 2.5rem; }
+.home-categories { padding-bottom: 1.5rem; }
+@media (max-width: 639px) {
+  .home-categories { padding-bottom: 2rem; }
+}
+
+/* Giữ hạt lửa/bụi sao nổi bật trên các giao diện sáng */
+[data-theme="paper"] #burn-canvas,
+[data-theme="sakura"] #burn-canvas { mix-blend-mode: normal; }
+
+/* Khóa cuộn trang nền khi đang mở hộp thoại/modal */
+body.modal-open { overflow: hidden; }
+
+/* Lưới nút giả màn 5 trò Nút Đỏ: tự co giãn theo mọi chiều rộng màn hình */
+.rb-clones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  place-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+@media (min-width: 40rem) {
+  .rb-clones-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2954,7 +2999,7 @@
             <button data-pmode="deep" onclick="setPomoMode('deep')" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px]">🚀 Học sâu</button>
             <button data-pmode="short" onclick="setPomoMode('short')" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px]">☕ Nghỉ ngắn</button>
             <button data-pmode="long" onclick="setPomoMode('long')" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px]">🌿 Nghỉ dài</button>
-            <button data-pmode="custom" onclick="toggleCustomPomoPanel()" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px]">⚙️ Tùy chỉnh</button>
+            <button data-pmode="custom" aria-expanded="false" aria-controls="pomo-custom-panel" onclick="toggleCustomPomoPanel()" class="pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px]">⚙️ Tùy chỉnh</button>
           </div>
 
           <div id="pomo-custom-panel" class="hidden surface-soft rounded-2xl p-4 space-y-3">
@@ -3770,13 +3815,14 @@
       ];
 
       const ambient = {
-        rain:     { active: false, vol: 0.45, src: null, gain: null, lfo: null },
-        vinyl:    { active: false, vol: 0.30, src: null, gain: null, lfo: null },
-        fire:     { active: false, vol: 0.45, src: null, gain: null, lfo: null },
-        ocean:    { active: false, vol: 0.40, src: null, gain: null, lfo: null },
-        wind:     { active: false, vol: 0.35, src: null, gain: null, lfo: null },
-        crickets: { active: false, vol: 0.30, src: null, gain: null, lfo: null },
+        rain:     { active: false, vol: 0.45, src: null, gain: null, modGain: null, lfo: null },
+        vinyl:    { active: false, vol: 0.30, src: null, gain: null, modGain: null, lfo: null },
+        fire:     { active: false, vol: 0.45, src: null, gain: null, modGain: null, lfo: null },
+        ocean:    { active: false, vol: 0.40, src: null, gain: null, modGain: null, lfo: null },
+        wind:     { active: false, vol: 0.35, src: null, gain: null, modGain: null, lfo: null },
+        crickets: { active: false, vol: 0.30, src: null, gain: null, modGain: null, lfo: null },
       };
+      const ambientBuffers = {};
 
       const AMBIENT_DEFS = [
         { k: 'rain',     icon: '🌧️', name: 'Mưa rơi nhẹ' },
@@ -4676,6 +4722,10 @@
             try { tr.src.disconnect(); } catch (e) {}
             tr.src = null;
           }
+          if (tr.modGain) {
+            try { tr.modGain.disconnect(); } catch (e) {}
+            tr.modGain = null;
+          }
           if (tr.gain) {
             try { tr.gain.disconnect(); } catch (e) {}
             tr.gain = null;
@@ -4687,8 +4737,9 @@
           }
         } else if (!tr.active) {
           tr.active = true;
+          if (!ambientBuffers[key]) ambientBuffers[key] = makeNoiseBuffer(c, key);
           const src = c.createBufferSource();
-          src.buffer = makeNoiseBuffer(c, key); src.loop = true;
+          src.buffer = ambientBuffers[key]; src.loop = true;
           const f = c.createBiquadFilter();
           if (key === 'rain') { f.type = 'bandpass'; f.frequency.value = 920; f.Q.value = 0.65; }
           else if (key === 'vinyl') { f.type = 'highpass'; f.frequency.value = 520; f.Q.value = 0.5; }
@@ -4697,6 +4748,8 @@
           else if (key === 'ocean') { f.type = 'lowpass'; f.frequency.value = 340; f.Q.value = 0.65; }
           else { f.type = 'lowpass'; f.frequency.value = 440; f.Q.value = 0.65; }
 
+          const modGain = c.createGain();
+          modGain.gain.value = 1.0;
           const g = c.createGain();
           const scaleFactor = key === 'crickets' ? 0.16 : key === 'vinyl' ? 0.20 : 0.28;
           g.gain.setValueAtTime(0.001, c.currentTime);
@@ -4704,11 +4757,11 @@
 
           if (key === 'ocean' || key === 'wind') {
             const lfo = c.createOscillator(), lfoG = c.createGain();
-            lfo.frequency.value = key === 'ocean' ? 0.11 : 0.17; lfoG.gain.value = 0.06;
-            lfo.connect(lfoG); lfoG.connect(g.gain); lfo.start(); tr.lfo = lfo;
+            lfo.frequency.value = key === 'ocean' ? 0.11 : 0.17; lfoG.gain.value = 0.22;
+            lfo.connect(lfoG); lfoG.connect(modGain.gain); lfo.start(); tr.lfo = lfo;
           }
-          src.connect(f); f.connect(g); g.connect(ambientGain);
-          src.start(); tr.src = src; tr.gain = g;
+          src.connect(f); f.connect(modGain); modGain.connect(g); g.connect(ambientGain);
+          src.start(); tr.src = src; tr.modGain = modGain; tr.gain = g;
         }
         syncAmbientButtonsUI();
       }
@@ -4788,15 +4841,22 @@
 
       function renderStudioTracks() {
         const grid = document.getElementById('studio-tracks-grid'); if (!grid) return;
-        grid.innerHTML = TRACKS.map((tr, i) => `
-          <button onclick="AudioStudio.selectTrack(${i}, true)" class="p-3.5 rounded-2xl text-left flex items-start gap-3 transition-all ${i === currentTrack ? 'accent-pill' : 'surface-soft hover:opacity-90'}">
-            <span class="text-2xl shrink-0">${tr.icon}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-bold truncate">${tr.name}</div>
-              <div class="text-[11px] text-mut mt-0.5 leading-snug">${tr.desc}</div>
-            </div>
-          </button>
-        `).join('');
+        if (!grid.children.length) {
+          grid.innerHTML = TRACKS.map((tr, i) => `
+            <button type="button" data-track-idx="${i}" onclick="AudioStudio.selectTrack(${i}, true)" class="p-3.5 rounded-2xl text-left flex items-start gap-3 transition-all">
+              <span class="text-2xl shrink-0">${tr.icon}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${tr.name}</div>
+                <div class="text-[11px] text-mut mt-0.5 leading-snug">${tr.desc}</div>
+              </div>
+            </button>
+          `).join('');
+        }
+        grid.querySelectorAll('[data-track-idx]').forEach((btn) => {
+          const active = Number(btn.dataset.trackIdx) === currentTrack;
+          btn.className = `p-3.5 rounded-2xl text-left flex items-start gap-3 transition-all ${active ? 'accent-pill' : 'surface-soft hover:opacity-90'}`;
+          btn.setAttribute('aria-pressed', String(active));
+        });
       }
 
       function syncAmbientButtonsUI() {
@@ -4858,6 +4918,14 @@
       document.getElementById('sfx-icon').textContent = uiSfxOn ? '🔔' : '🔕';
       if (uiSfxOn) AudioStudio.softTap(240);
     }
+    function syncModalScrollLock() {
+      const anyOpen = ['music-drawer', 'zen-overlay', 'quote-library-overlay'].some((id) => {
+        const node = document.getElementById(id);
+        return node && !node.classList.contains('hidden');
+      });
+      document.body.classList.toggle('modal-open', anyOpen);
+    }
+
     let musicReturnFocus = null;
     function toggleMusicDrawer(show) {
       const el = document.getElementById('music-drawer');
@@ -4865,10 +4933,12 @@
         if (el.classList.contains('hidden')) musicReturnFocus = document.activeElement;
         el.classList.remove('hidden'); el.classList.add('flex');
         el.setAttribute('aria-hidden', 'false');
+        syncModalScrollLock();
         document.getElementById('music-drawer-close-btn')?.focus();
       } else {
         el.classList.add('hidden'); el.classList.remove('flex');
         el.setAttribute('aria-hidden', 'true');
+        syncModalScrollLock();
         if (musicReturnFocus && musicReturnFocus.isConnected) musicReturnFocus.focus();
         musicReturnFocus = null;
       }
@@ -4988,7 +5058,7 @@
       const browserThemeColors = { firefly: '#0b1021', paper: '#f7f0e4', rain: '#0d1a22', sakura: '#fef6f8' };
       const browserThemeMeta = document.querySelector('meta[name="theme-color"]');
       if (browserThemeMeta) browserThemeMeta.setAttribute('content', browserThemeColors[name]);
-      try { localStorage.setItem('tcx_theme_v3', name); } catch (e) {}
+      safeStorageWrite('tcx_theme_v3', name);
       document.querySelectorAll('.theme-btn').forEach((b) => {
         const act = b.getAttribute('data-theme-btn') === name;
         b.setAttribute('aria-pressed', String(act));
@@ -5353,6 +5423,7 @@
       quoteLibraryReturnFocus = document.activeElement;
       overlay.classList.remove('hidden'); overlay.classList.add('flex');
       overlay.setAttribute('aria-hidden', 'false');
+      syncModalScrollLock();
       document.getElementById('quote-library-close')?.focus();
       AudioStudio.softTap(260);
     }
@@ -5361,6 +5432,7 @@
       if (!overlay) return;
       overlay.classList.add('hidden'); overlay.classList.remove('flex');
       overlay.setAttribute('aria-hidden', 'true');
+      syncModalScrollLock();
       if (quoteLibraryReturnFocus && quoteLibraryReturnFocus.isConnected) quoteLibraryReturnFocus.focus();
       quoteLibraryReturnFocus = null;
       AudioStudio.softTap(260);
@@ -5502,6 +5574,8 @@
         const m = b.getAttribute('data-pmode');
         const act = m === 'custom' ? customOpen : (m === pomoMode);
         b.className = `pomo-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold min-h-[40px] ${act ? 'accent-pill' : 'surface-soft opacity-80'}`;
+        if (m === 'custom') b.setAttribute('aria-expanded', String(customOpen));
+        else b.setAttribute('aria-pressed', String(act));
       });
       const status = document.getElementById('pomo-cycle-status');
       if (status) status.textContent = pomoRunning
@@ -5560,7 +5634,7 @@
 
     const POMO_NOTIFICATION_KEY = 'tcx_pomo_notifications_v1';
     function pomoNotificationsEnabled() {
-      try { return localStorage.getItem(POMO_NOTIFICATION_KEY) === 'true'; } catch (e) { return false; }
+      return safeStorageRead(POMO_NOTIFICATION_KEY, 'false') === 'true';
     }
     function updatePomoNotificationUI() {
       const btn = document.getElementById('pomo-notification-btn');
@@ -5583,7 +5657,7 @@
         return;
       }
       if (pomoNotificationsEnabled() && Notification.permission === 'granted') {
-        try { localStorage.setItem(POMO_NOTIFICATION_KEY, 'false'); } catch (e) {}
+        safeStorageWrite(POMO_NOTIFICATION_KEY, 'false');
         showToast('Đã tắt thông báo Pomodoro.');
         updatePomoNotificationUI();
         return;
@@ -5594,7 +5668,7 @@
         catch (e) { permission = 'denied'; }
       }
       if (permission === 'granted') {
-        try { localStorage.setItem(POMO_NOTIFICATION_KEY, 'true'); } catch (e) {}
+        safeStorageWrite(POMO_NOTIFICATION_KEY, 'true');
         showToast('Đã bật nhắc giờ Pomodoro 🔔');
       } else {
         showToast(permission === 'denied' ? 'Bạn cần cho phép thông báo trong cài đặt trình duyệt.' : 'Chưa bật thông báo.');
@@ -5622,14 +5696,13 @@
       if (!options.preserveEndTime || !Number.isFinite(pomoEndTime) || pomoEndTime <= 0) {
         pomoEndTime = Date.now() + pomoLeftSec * 1000;
       }
-      let lastSavedSecond = -1;
+      let lastRenderedSecond = -1;
       const tick = () => {
         pomoLeftSec = Math.max(0, (pomoEndTime - Date.now()) / 1000);
         const displaySecond = Math.ceil(pomoLeftSec);
-        if (displaySecond !== lastSavedSecond) {
-          lastSavedSecond = displaySecond;
+        if (displaySecond !== lastRenderedSecond) {
+          lastRenderedSecond = displaySecond;
           updatePomoUI();
-          savePomoState();
         }
         if (pomoLeftSec <= 0) finishPomoSession();
       };
@@ -5773,6 +5846,7 @@
       if (el.classList.contains('hidden')) zenReturnFocus = document.activeElement;
       el.classList.remove('hidden'); el.classList.add('flex');
       el.setAttribute('aria-hidden', 'false');
+      syncModalScrollLock();
       document.getElementById('zen-close-btn')?.focus();
     }
     function closeZenMode() {
@@ -5780,6 +5854,7 @@
       const el = document.getElementById('zen-overlay');
       el.classList.add('hidden'); el.classList.remove('flex');
       el.setAttribute('aria-hidden', 'true');
+      syncModalScrollLock();
       if (zenReturnFocus && zenReturnFocus.isConnected) zenReturnFocus.focus();
       zenReturnFocus = null;
     }
@@ -5801,7 +5876,7 @@
     }
 
     let studyTasks = [], activeTaskId = null;
-    try { studyTasks = normalizeStudyTasks(JSON.parse(localStorage.getItem('tcx_tasks_v3') || '[]')); } catch (e) {}
+    studyTasks = normalizeStudyTasks(safeJsonParse(safeStorageRead('tcx_tasks_v3', '[]'), []));
     if (!studyTasks.length) {
       studyTasks = [
         { id: 1, text: 'Ôn lại bài học hoặc đọc vài trang sách', done: false },
@@ -5809,13 +5884,14 @@
       ];
     }
     function saveTasks() {
-      try { localStorage.setItem('tcx_tasks_v3', JSON.stringify(studyTasks)); } catch (e) {}
-      try { localStorage.setItem('tcx_active_task_v1', activeTaskId === null ? '' : String(activeTaskId)); } catch (e) {}
+      safeStorageWrite('tcx_tasks_v3', JSON.stringify(studyTasks));
+      safeStorageWrite('tcx_active_task_v1', activeTaskId === null ? '' : String(activeTaskId));
     }
-    try {
-      const storedActiveTask = Number(localStorage.getItem('tcx_active_task_v1'));
+    const storedActiveTaskRaw = safeStorageRead('tcx_active_task_v1', '');
+    if (storedActiveTaskRaw) {
+      const storedActiveTask = Number(storedActiveTaskRaw);
       if (Number.isSafeInteger(storedActiveTask) && studyTasks.some((task) => task.id === storedActiveTask)) activeTaskId = storedActiveTask;
-    } catch (e) {}
+    }
 
     function renderStudyTasks() {
       const activeT = studyTasks.find((t) => t.id === activeTaskId);
@@ -5860,7 +5936,7 @@
     }
     function selectActiveTask(id) {
       activeTaskId = studyTasks.some((task) => task.id === id) ? id : null;
-      try { localStorage.setItem('tcx_active_task_v1', activeTaskId === null ? '' : String(activeTaskId)); } catch (e) {}
+      safeStorageWrite('tcx_active_task_v1', activeTaskId === null ? '' : String(activeTaskId));
       AudioStudio.softTap(); renderStudyTasks();
     }
     function deleteStudyTask(id) {
@@ -5954,14 +6030,12 @@
     let foodListsByCategory = {};
     let foodCategoryInitialized = false;
     const wheelCanvas = document.getElementById('wheel-canvas'), wheelCtx = wheelCanvas.getContext('2d');
-    try {
-      const savedLists = JSON.parse(localStorage.getItem(FOOD_LISTS_STORAGE_KEY) || '{}');
-      if (savedLists && typeof savedLists === 'object' && !Array.isArray(savedLists)) {
-        FOOD_CATEGORIES.forEach((cat) => {
-          if (Array.isArray(savedLists[cat])) foodListsByCategory[cat] = savedLists[cat];
-        });
-      }
-    } catch (e) {}
+    const savedLists = safeJsonParse(safeStorageRead(FOOD_LISTS_STORAGE_KEY, '{}'), {});
+    if (savedLists && typeof savedLists === 'object' && !Array.isArray(savedLists)) {
+      FOOD_CATEGORIES.forEach((cat) => {
+        if (Array.isArray(savedLists[cat])) foodListsByCategory[cat] = savedLists[cat];
+      });
+    }
 
     function normalizeWheelItems(value) {
       if (!Array.isArray(value)) return [];
@@ -5982,11 +6056,10 @@
     function persistFoodCategory(cat = activeFoodCat) {
       if (!FOOD_CATEGORIES.includes(cat)) return;
       foodListsByCategory[cat] = normalizeWheelItems(wheelItems);
-      try {
-        localStorage.setItem(FOOD_LISTS_STORAGE_KEY, JSON.stringify(foodListsByCategory));
-        // Keep the previous key for backward compatibility with older app versions.
-        localStorage.setItem('tcx_foods_v4', JSON.stringify(wheelItems));
-      } catch (e) { showToast('Không thể lưu danh sách món trên thiết bị này.'); }
+      const okLists = safeStorageWrite(FOOD_LISTS_STORAGE_KEY, JSON.stringify(foodListsByCategory));
+      // Keep the previous key for backward compatibility with older app versions.
+      safeStorageWrite('tcx_foods_v4', JSON.stringify(wheelItems));
+      if (!okLists) showToast('Không thể lưu danh sách món trên thiết bị này.');
     }
 
     function saveFoods() { persistFoodCategory(activeFoodCat); }
@@ -6012,10 +6085,8 @@
         restored = normalizeWheelItems(foodListsByCategory[cat]);
       } else if (fromStorage && cat === 'mix') {
         // One-time migration from the original single-list storage key.
-        try {
-          const legacy = JSON.parse(localStorage.getItem('tcx_foods_v4') || 'null');
-          if (Array.isArray(legacy)) restored = normalizeWheelItems(legacy);
-        } catch (e) {}
+        const legacy = safeJsonParse(safeStorageRead('tcx_foods_v4', 'null'), null);
+        if (Array.isArray(legacy)) restored = normalizeWheelItems(legacy);
       }
       wheelItems = restored !== null ? restored : defaultFoodsForCategory(cat);
       wheelDisplayItems = null;
@@ -6100,11 +6171,12 @@
       }
 
       isSpinning = true;
-      const dur = 3600, startA = wheelAngle;
+      const dur = prefersReducedMotion ? 180 : 3600, startA = wheelAngle;
       const arc = (Math.PI * 2) / spinItems.length;
       const desiredAngle = Math.PI * 1.5 - (winnerSlice + 0.5) * arc;
       const deltaToWinner = ((desiredAngle - startA) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-      const targetA = startA + Math.PI * 2 * (6 + Math.floor(Math.random() * 3)) + deltaToWinner;
+      const extraTurns = prefersReducedMotion ? 0 : (6 + Math.floor(Math.random() * 3));
+      const targetA = startA + Math.PI * 2 * extraTurns + deltaToWinner;
       const t0 = performance.now(); let lastIdx = -1;
       function frame(now) {
         const t = Math.min((now - t0) / dur, 1);
@@ -6251,7 +6323,7 @@
     }
 
     let gratitudeNotes = [];
-    try { gratitudeNotes = normalizeGratitudeNotes(JSON.parse(localStorage.getItem('tcx_gratitude_v3') || '[]')); } catch (e) {}
+    gratitudeNotes = normalizeGratitudeNotes(safeJsonParse(safeStorageRead('tcx_gratitude_v3', '[]'), []));
     if (!gratitudeNotes.length) gratitudeNotes = [{ id: 1, text: 'Hôm nay trời có gió mát và mình đã tự dành cho bản thân chút thời gian nghỉ ngơi.' }];
 
     function renderGratitudeNotes() {
@@ -6279,12 +6351,12 @@
       const inp = document.getElementById('gratitude-input'), v = inp.value.trim(); if (!v) return;
       if (gratitudeNotes.length >= 50) { showToast('Lọ biết ơn đã đầy 50 ghi chú. Hãy xóa bớt ghi chú cũ nhé.'); return; }
       gratitudeNotes.unshift({ id: Date.now(), text: v.slice(0, 500) });
-      try { localStorage.setItem('tcx_gratitude_v3', JSON.stringify(gratitudeNotes)); } catch (e) {}
+      safeStorageWrite('tcx_gratitude_v3', JSON.stringify(gratitudeNotes));
       inp.value = ''; AudioStudio.softPop(380); renderGratitudeNotes(); showToast('Đã lưu khoảnh khắc dễ chịu vào lọ ✨');
     }
     function deleteGratitudeNote(id) {
       gratitudeNotes = gratitudeNotes.filter((x) => x.id !== id);
-      try { localStorage.setItem('tcx_gratitude_v3', JSON.stringify(gratitudeNotes)); } catch (e) {}
+      safeStorageWrite('tcx_gratitude_v3', JSON.stringify(gratitudeNotes));
       renderGratitudeNotes();
     }
 
@@ -6457,8 +6529,9 @@
       document.getElementById('red-btn-text').innerHTML = 'ĐỪNG BẤM<br/>VÀO ĐÂY';
       redBtnMain.disabled = false;
       redBtnMain.removeAttribute('aria-hidden');
-      document.getElementById('rb-clones-layer').classList.add('hidden');
-      document.getElementById('rb-clones-layer').innerHTML = '';
+      const clonesLayer = document.getElementById('rb-clones-layer');
+      clonesLayer.className = 'absolute inset-0 hidden';
+      clonesLayer.innerHTML = '';
       document.getElementById('rb-boss-bar-wrap').classList.add('hidden');
       redBtnMain.classList.remove('hidden');
 
@@ -6488,17 +6561,23 @@
     function spawnRBClones(total) {
       redBtnMain.classList.add('hidden');
       const layer = document.getElementById('rb-clones-layer');
-      layer.classList.remove('hidden'); layer.innerHTML = '';
-      const r = rbPlayground.getBoundingClientRect(), realIdx = Math.floor(Math.random() * total);
+      layer.className = 'absolute inset-0 z-20 rb-clones-grid';
+      layer.innerHTML = '';
+      const realIdx = Math.floor(Math.random() * total);
       for (let i = 0; i < total; i++) {
         const b = document.createElement('button');
-        b.className = 'btn-red-3d absolute w-14 h-14 rounded-full flex items-center justify-center text-[9px] font-bold text-white cursor-pointer';
-        b.style.left = `${Math.max(10, Math.min(r.width - 66, (i % 4) * (r.width / 4) + 14))}px`;
-        b.style.top = `${Math.max(10, Math.min(r.height - 66, Math.floor(i / 4) * (r.height / 3) + 16))}px`;
+        b.type = 'button';
+        b.className = 'btn-red-3d w-14 h-14 rounded-full flex items-center justify-center text-[9px] font-bold text-white cursor-pointer';
         b.textContent = 'ĐỪNG BẤM';
         b.onclick = () => {
           if (i === realIdx) { AudioStudio.softPop(400); advanceRedButtonStage(); }
-          else { AudioStudio.softTap(); b.style.opacity = '0.2'; b.style.pointerEvents = 'none'; document.getElementById('rb-message').textContent = 'Hụt rồi! Đây là nút giả 😂'; }
+          else {
+            AudioStudio.softTap();
+            b.disabled = true;
+            b.style.opacity = '0.2';
+            b.style.pointerEvents = 'none';
+            document.getElementById('rb-message').textContent = 'Hụt rồi! Đây là nút giả 😂';
+          }
         };
         layer.appendChild(b);
       }
@@ -6510,7 +6589,10 @@
     function resetRedButtonGame() {
       AudioStudio.softTap(); rbStage = 0; dodgeLeft = 0; bossHP = 12; rbPlayground.style.transform = '';
       document.getElementById('rb-message').textContent = RB_MSGS[0];
-      ['rb-fake-alert', 'rb-victory', 'rb-clones-layer', 'rb-boss-bar-wrap'].forEach((id) => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); });
+      ['rb-fake-alert', 'rb-victory', 'rb-boss-bar-wrap'].forEach((id) => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); });
+      const clonesLayerReset = document.getElementById('rb-clones-layer');
+      clonesLayerReset.className = 'absolute inset-0 hidden';
+      clonesLayerReset.innerHTML = '';
       redBtnMain.classList.remove('hidden'); redBtnMain.style.position = 'relative'; redBtnMain.style.left = ''; redBtnMain.style.top = '';
       redBtnMain.className = 'btn-red-3d relative z-20 w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center text-center p-4 cursor-pointer focus:outline-none text-white font-extrabold';
       redBtnMain.disabled = false;
@@ -6720,16 +6802,19 @@
             });
           }
         }
+        const isLightTheme = currentTheme === 'paper' || currentTheme === 'sakura';
         burnCtx.save();
-        burnCtx.globalCompositeOperation = 'lighter';
+        burnCtx.globalCompositeOperation = isLightTheme ? 'source-over' : 'lighter';
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx; p.y += p.vy; p.vy += mode === 'fire' ? -.006 : -.002; p.life -= p.decay;
           if (p.life <= 0) { particles.splice(i, 1); continue; }
-          burnCtx.globalAlpha = Math.max(0, p.life * .85);
           burnCtx.fillStyle = p.color;
-          burnCtx.shadowBlur = p.size * 3;
-          burnCtx.shadowColor = p.color;
+          burnCtx.globalAlpha = Math.max(0, p.life * (isLightTheme ? .28 : .22));
+          burnCtx.beginPath();
+          burnCtx.arc(p.x, p.y, p.size * 1.9, 0, Math.PI * 2);
+          burnCtx.fill();
+          burnCtx.globalAlpha = Math.max(0, p.life * .9);
           burnCtx.beginPath();
           burnCtx.arc(p.x, p.y, p.size * (.45 + p.life * .55), 0, Math.PI * 2);
           burnCtx.fill();
@@ -6992,7 +7077,7 @@
           }
           if (Array.isArray(d.gratitudeNotes)) {
             gratitudeNotes = normalizeGratitudeNotes(d.gratitudeNotes);
-            localStorage.setItem('tcx_gratitude_v3', JSON.stringify(gratitudeNotes));
+            safeStorageWrite('tcx_gratitude_v3', JSON.stringify(gratitudeNotes));
             renderGratitudeNotes();
           }
           AudioStudio.chimeBell();
@@ -7005,8 +7090,7 @@
     }
 
     function initializeTiemCamXuc() {
-      let savedTheme = 'firefly';
-      try { savedTheme = localStorage.getItem('tcx_theme_v3') || 'firefly'; } catch (e) {}
+      const savedTheme = safeStorageRead('tcx_theme_v3', 'firefly') || 'firefly';
       setTheme(savedTheme);
       resizeAtmCanvas();
       if (!prefersReducedMotion) animateAtmosphere();
@@ -7062,7 +7146,7 @@
       document.getElementById('app-update-banner')?.classList.remove('hidden');
     }
     function setupServiceWorkerUpdates() {
-      if (!('serviceWorker' in navigator) || window.location.protocol !== 'https:') return;
+      if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
       const banner = document.getElementById('app-update-banner');
       const applyButton = document.getElementById('app-update-apply');
       const dismissButton = document.getElementById('app-update-dismiss');

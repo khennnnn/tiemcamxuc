@@ -1,28 +1,80 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="firefly">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1021">
   <title>Đang ngoại tuyến — Tiệm Cảm Xúc</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('tcx_theme_v3');
+        const colors = { firefly: '#0b1021', paper: '#f7f0e4', rain: '#0d1a22', sakura: '#fef6f8' };
+        if (saved && colors[saved]) {
+          document.documentElement.dataset.theme = saved;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors[saved]);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root { color-scheme: dark; font-family: system-ui,-apple-system,"Segoe UI",sans-serif; background:#0b1021; color:#f8fafc; }
-    * { box-sizing:border-box; }
-    body { min-height:100svh; margin:0; display:grid; place-items:center; padding:24px; background:radial-gradient(circle at 15% 15%,#312e81 0,transparent 35%),radial-gradient(circle at 85% 85%,#7c2d12 0,transparent 32%),#0b1021; }
-    main { width:min(100%,520px); padding:32px; border:1px solid rgba(255,255,255,.14); border-radius:28px; background:rgba(15,23,42,.76); box-shadow:0 24px 80px rgba(0,0,0,.28); text-align:center; }
-    .icon { width:64px;height:64px;display:grid;place-items:center;margin:0 auto 18px;border-radius:20px;background:linear-gradient(135deg,#f59e0b,#8b5cf6);font-size:30px; }
-    h1 { margin:0 0 10px;font-size:1.55rem; }
-    p { margin:0;color:#cbd5e1;line-height:1.7; }
-    a { display:inline-flex;align-items:center;justify-content:center;margin-top:24px;padding:12px 20px;border-radius:14px;background:#f59e0b;color:#1f2937;font-weight:800;text-decoration:none; }
-    a:focus-visible { outline:3px solid #fff;outline-offset:4px; }
+    :root, [data-theme="firefly"] {
+      color-scheme: dark;
+      --bg: #0b1021; --card: rgba(20,27,52,.86); --border: rgba(196,208,255,.16);
+      --text: #f8fafc; --sec: #cbd5e1; --accent: #f59e0b; --accent-2: #8b5cf6; --btn-text: #fff;
+    }
+    [data-theme="paper"] {
+      color-scheme: light;
+      --bg: #f7f0e4; --card: rgba(255,252,246,.95); --border: rgba(132,92,64,.22);
+      --text: #2f2017; --sec: #5c4335; --accent: #b85633; --accent-2: #8c5a3c; --btn-text: #fff;
+    }
+    [data-theme="rain"] {
+      color-scheme: dark;
+      --bg: #0d1a22; --card: rgba(20,40,52,.86); --border: rgba(148,212,222,.18);
+      --text: #eefaf9; --sec: #c2dce0; --accent: #14b8a6; --accent-2: #38bdf8; --btn-text: #062126;
+    }
+    [data-theme="sakura"] {
+      color-scheme: light;
+      --bg: #fef6f8; --card: rgba(255,255,255,.94); --border: rgba(226,146,168,.28);
+      --text: #3b232b; --sec: #664450; --accent: #df5b7e; --accent-2: #9362f0; --btn-text: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    main {
+      width: min(100%, 520px); padding: 32px; border: 1px solid var(--border);
+      border-radius: 28px; background: var(--card);
+      box-shadow: 0 24px 64px rgba(0,0,0,.22); text-align: center;
+    }
+    .icon {
+      width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 18px;
+      border-radius: 20px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); font-size: 30px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.5rem; }
+    p { margin: 0; color: var(--sec); line-height: 1.7; font-size: .95rem; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+    a, button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: 10px 18px; border-radius: 14px; font: inherit; font-size: .875rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    }
+    .primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--btn-text); }
+    .secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
     <div class="icon" aria-hidden="true">🌙</div>
     <h1>Tiệm đang chờ bạn quay lại</h1>
-    <p>Kết nối Internet hiện chưa sẵn sàng. Hãy thử tải lại khi có mạng nhé. Nếu bạn đã từng mở Tiệm trên thiết bị này, trang chính có thể vẫn dùng được từ bản đã lưu ngoại tuyến.</p>
-    <a href="./index.html">Thử mở Tiệm Cảm Xúc</a>
+    <p>Kết nối Internet hiện chưa sẵn sàng. Bạn có thể thử tải lại hoặc mở bản Tiệm Cảm Xúc đã lưu ngoại tuyến trên thiết bị này.</p>
+    <div class="actions">
+      <button type="button" class="primary" onclick="window.location.reload()">Thử tải lại</button>
+      <a class="secondary" href="./">Mở Tiệm Cảm Xúc</a>
+    </div>
   </main>
 </body>
 </html>

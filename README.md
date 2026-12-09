@@ -101,3 +101,13 @@ Các kiểm tra tự động không thay thế hoàn toàn kiểm thử trên we
 - Tăng phiên bản cache Service Worker lên v5 để trình duyệt nhận đúng `index.html` và tài nguyên mới.
 
 Lưu ý: âm thanh được tổng hợp ngay trong trình duyệt. Nếu nghe tiếng lách tách, hãy kiểm tra lớp “Đĩa than lách tách”; đó là hiệu ứng cố ý, không phải tệp nhạc bị hỏng.
+
+## Tối ưu hóa toàn diện & sửa lỗi kỹ thuật (09/12/2026 — bản v6)
+
+- Bổ sung đầy đủ 13 lớp tiện ích CSS bị thiếu trong bản đóng gói (`bg-black/55`, `max-h-[88vh]`, `shadow-2xl`, `py-10`, `max-w-[112px]`, `sm:max-w-[145px]`, `sm:text-xl`, `sm:text-xs`, `md:px-6`, `inset-x-0`, `bottom-0`, `focus-visible:ring-*`).
+- Giảm khoảng trống dư thừa bị cộng dồn giữa nội dung chính và footer; khóa cuộn trang nền khi mở modal Phòng nhạc, Tủ sách yêu thích hoặc Chế độ Zen.
+- Tối ưu `AudioStudio`: cache sẵn buffer âm thanh môi trường theo từng lớp, điều biến LFO tương đối qua nút gain riêng cho sóng biển/gió rừng (tránh đảo pha khi âm lượng nhỏ) và giữ nguyên nút bài hát thay vì ghi đè DOM mỗi khi Play/Pause.
+- Ngừng ghi `localStorage` mỗi giây khi chạy Pomodoro; đồng nhất toàn bộ thao tác lưu trữ cục bộ qua `safeStorageRead()`/`safeStorageWrite()`.
+- Bỏ `shadowBlur` nặng trong Lò Đốt Nỗi Buồn (thay bằng hào quang 2 lớp nhẹ trên GPU) và sửa chế độ hòa trộn để hạt lửa hiển thị rõ trên cả giao diện sáng (`paper`, `sakura`).
+- Chuyển lưới nút giả màn 5 trò Nút Đỏ sang CSS Grid tự co giãn, bổ sung `aria-expanded` cho bảng tùy chỉnh Pomodoro và tôn trọng `prefers-reduced-motion` ở Vòng quay chọn món.
+- Nâng cấp `sw.js` lên v6: tách `CORE_SHELL` và `OPTIONAL_SHELL` để cài đặt bền bỉ, đồng nhất cache khi làm mới tài nguyên nền, hỗ trợ kiểm thử PWA trên `localhost` qua `window.isSecureContext`, và đồng bộ 4 chủ đề giao diện cho `offline.html`.
