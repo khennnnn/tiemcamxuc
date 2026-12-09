@@ -111,3 +111,10 @@ Lưu ý: âm thanh được tổng hợp ngay trong trình duyệt. Nếu nghe t
 - Bỏ `shadowBlur` nặng trong Lò Đốt Nỗi Buồn (thay bằng hào quang 2 lớp nhẹ trên GPU) và sửa chế độ hòa trộn để hạt lửa hiển thị rõ trên cả giao diện sáng (`paper`, `sakura`).
 - Chuyển lưới nút giả màn 5 trò Nút Đỏ sang CSS Grid tự co giãn, bổ sung `aria-expanded` cho bảng tùy chỉnh Pomodoro và tôn trọng `prefers-reduced-motion` ở Vòng quay chọn món.
 - Nâng cấp `sw.js` lên v6: tách `CORE_SHELL` và `OPTIONAL_SHELL` để cài đặt bền bỉ, đồng nhất cache khi làm mới tài nguyên nền, hỗ trợ kiểm thử PWA trên `localhost` qua `window.isSecureContext`, và đồng bộ 4 chủ đề giao diện cho `offline.html`.
+
+## Sửa dứt điểm lỗi nháy nền trắng khi đổi chủ đề (09/12/2026 — bản v7)
+
+- Giới hạn `color-scheme: light` chỉ áp dụng cho các phần tử nhập liệu (`input`, `select`, `textarea`, `option`) thay vì cả `body`, đồng thời đổi `overflow-x: hidden` sang `overflow-x: clip` để tránh trình duyệt dựng lại khung vẽ viewport màu trắng.
+- Loại bỏ xung đột giữa `background-attachment: fixed`, `transition: background-color` trên `html`/`body` và `background` gradient trên `.surface-card`.
+- Tích hợp View Transitions API để chuyển cảnh cross-fade mượt mà khi đổi theme (có cơ chế khóa transition 1 khung hình làm dự phòng cho trình duyệt cũ và bỏ qua hiệu ứng thừa lúc khởi tạo).
+- Nâng phiên bản cache Service Worker lên `v7` để trình duyệt cập nhật ngay `index.html` mới.

@@ -2284,21 +2284,19 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
+      overflow-x: clip;
       /* Keep the browser viewport canvas stable while themes change. */
       background-color: var(--bg-base);
       color-scheme: dark;
-      transition: background-color 0.45s ease;
     }
     body {
       font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-base);
       background-image: var(--bg-mesh);
-      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
       color: var(--text-primary);
-      color-scheme: dark;
-      overflow-x: hidden;
-      transition: background-color 0.45s ease, color 0.35s ease;
+      overflow-x: clip;
       padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       font-synthesis: none;
       font-kerning: normal;
@@ -2343,9 +2341,9 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .hidden { display: none !important; }
-    /* Native controls follow the selected theme without changing the viewport's color-scheme. */
-    html[data-theme="paper"] body,
-    html[data-theme="sakura"] body { color-scheme: light; }
+    /* Scope light color-scheme strictly to native form controls so the viewport canvas never flashes. */
+    html[data-theme="paper"] :is(input, select, textarea, option),
+    html[data-theme="sakura"] :is(input, select, textarea, option) { color-scheme: light; }
     .text-sec { color: var(--text-secondary); }
     .text-mut { color: var(--text-muted); }
 
@@ -2359,8 +2357,7 @@
       box-shadow: var(--shadow-card), 0 1px 0 rgba(255, 255, 255, 0.045) inset;
       transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
                   box-shadow 0.32s ease,
-                  border-color 0.28s ease,
-                  background 0.35s ease;
+                  border-color 0.28s ease;
     }
     .surface-card-hover:hover {
       transform: translateY(-6px);
@@ -2588,7 +2585,7 @@
     .section-kicker { color: var(--accent-text); letter-spacing: 0.16em; }
 
     @media (max-width: 640px) {
-      body { letter-spacing: -0.008em; background-attachment: scroll; }
+      body { letter-spacing: -0.008em; }
       .surface-card-hover:hover { transform: none; }
       #mini-expanded-bar { max-width: calc(100vw - 24px); }
     }
@@ -2745,6 +2742,19 @@ main { padding-bottom: 2.5rem; }
 
 /* Khóa cuộn trang nền khi đang mở hộp thoại/modal */
 body.modal-open { overflow: hidden; }
+
+/* Ngăn nháy khung hình trắng khi chuyển giao diện */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.26s;
+  animation-timing-function: ease-out;
+}
 
 /* Lưới nút giả màn 5 trò Nút Đỏ: tự co giãn theo mọi chiều rộng màn hình */
 .rb-clones-grid {
@@ -5051,13 +5061,15 @@ body.modal-open { overflow: hidden; }
     }
 
     const VALID_THEMES = Object.freeze(['firefly', 'paper', 'rain', 'sakura']);
-    function setTheme(name) {
-      if (!VALID_THEMES.includes(name)) name = 'firefly';
+    const BROWSER_THEME_COLORS = Object.freeze({ firefly: '#0b1021', paper: '#f7f0e4', rain: '#0d1a22', sakura: '#fef6f8' });
+    let themeInitialized = false;
+
+    function applyThemeImmediate(name) {
       currentTheme = name;
+      themeInitialized = true;
       document.documentElement.setAttribute('data-theme', name);
-      const browserThemeColors = { firefly: '#0b1021', paper: '#f7f0e4', rain: '#0d1a22', sakura: '#fef6f8' };
       const browserThemeMeta = document.querySelector('meta[name="theme-color"]');
-      if (browserThemeMeta) browserThemeMeta.setAttribute('content', browserThemeColors[name]);
+      if (browserThemeMeta) browserThemeMeta.setAttribute('content', BROWSER_THEME_COLORS[name]);
       safeStorageWrite('tcx_theme_v3', name);
       document.querySelectorAll('.theme-btn').forEach((b) => {
         const act = b.getAttribute('data-theme-btn') === name;
@@ -5065,7 +5077,37 @@ body.modal-open { overflow: hidden; }
         b.className = `theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all ${act ? 'accent-pill' : 'opacity-70 hover:opacity-100'}`;
       });
       initAtmParticles();
-      AudioStudio.softTap(260);
+    }
+
+    function setTheme(name, animate = true) {
+      if (!VALID_THEMES.includes(name)) name = 'firefly';
+      if (themeInitialized && currentTheme === name) return;
+      const root = document.documentElement;
+
+      const commitWithoutFlash = () => {
+        root.classList.add('theme-switching');
+        applyThemeImmediate(name);
+        void root.offsetWidth;
+        requestAnimationFrame(() => root.classList.remove('theme-switching'));
+      };
+
+      if (animate && !prefersReducedMotion && !document.hidden && typeof document.startViewTransition === 'function') {
+        try {
+          const transition = document.startViewTransition(() => {
+            root.classList.add('theme-switching');
+            applyThemeImmediate(name);
+          });
+          transition.finished
+            .catch(() => {})
+            .finally(() => root.classList.remove('theme-switching'));
+        } catch (error) {
+          commitWithoutFlash();
+        }
+      } else {
+        commitWithoutFlash();
+      }
+
+      if (animate) AudioStudio.softTap(260);
     }
 
     /* =========================================================================
@@ -7031,7 +7073,7 @@ body.modal-open { overflow: hidden; }
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid backup');
           const d = parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data) ? parsed.data : parsed;
-          if (d.theme && VALID_THEMES.includes(d.theme)) setTheme(d.theme);
+          if (d.theme && VALID_THEMES.includes(d.theme)) setTheme(d.theme, false);
           if (d.pomoSettings && typeof d.pomoSettings === 'object' && !Array.isArray(d.pomoSettings)) {
             safeStorageWrite('tcx_pomo_settings_v1', JSON.stringify(d.pomoSettings));
             loadPomoSettings();
@@ -7091,7 +7133,7 @@ body.modal-open { overflow: hidden; }
 
     function initializeTiemCamXuc() {
       const savedTheme = safeStorageRead('tcx_theme_v3', 'firefly') || 'firefly';
-      setTheme(savedTheme);
+      setTheme(savedTheme, false);
       resizeAtmCanvas();
       if (!prefersReducedMotion) animateAtmosphere();
 
