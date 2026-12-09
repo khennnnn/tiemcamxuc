@@ -2582,11 +2582,67 @@
   }
   .food-item-delete { color: var(--text-muted) !important; }
   .food-item-delete:hover { color: var(--accent-text) !important; background: var(--accent-soft) !important; }
+  /* Trang chủ: nhóm rõ ràng, thẻ đồng đều và không bị tiêu đề chen vào grid. */
+  .home-categories { display: grid; gap: 1.8rem; padding-bottom: 5.5rem; }
+  .home-category { display: grid; gap: 0.9rem; min-width: 0; }
+  .home-category-heading { display: flex; align-items: center; gap: 0.85rem; min-width: 0; }
+  .home-category-title {
+    margin: 0; color: var(--text-muted); font-size: 0.76rem; line-height: 1.4;
+    font-weight: 800; letter-spacing: 0.075em; text-transform: uppercase; flex: 0 0 auto;
+  }
+  .home-category-rule { height: 1px; min-width: 1rem; flex: 1 1 auto; background: var(--border-subtle); }
+  .home-category-count { color: var(--text-muted); font-size: 0.68rem; white-space: nowrap; }
+  .home-card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
   .home-feature-button {
     width: 100%; min-width: 0; text-align: left; color: inherit;
-    background: transparent; border: 0; padding: 0;
+    background: transparent; border: 0;
   }
+  .home-feature-card {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    gap: 1rem; min-height: 218px; padding: 1.25rem; border-radius: 1.35rem;
+  }
+  .home-feature-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3rem; height: 3rem; flex: 0 0 3rem; border-radius: 1rem; font-size: 1.45rem;
+  }
+  .home-feature-copy { display: grid; gap: 0.4rem; width: 100%; }
+  .home-feature-title { display: block; font-size: 1rem; line-height: 1.35; font-weight: 800; }
+  .home-feature-description { display: block; font-size: 0.8rem; line-height: 1.65; max-width: 48ch; }
+  .home-feature-cta { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent); font-size: 0.78rem; font-weight: 800; }
+  .home-feature-card:hover .home-feature-cta { gap: 0.55rem; }
   .home-feature-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  @media (min-width: 640px) {
+    .home-card-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-feature-card { min-height: 226px; padding: 1.35rem; }
+  }
+  @media (min-width: 920px) {
+    .home-card-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .home-categories { gap: 1.45rem; padding-bottom: 7.5rem; }
+    .home-category-heading { gap: 0.55rem; }
+    .home-category-title { font-size: 0.7rem; letter-spacing: 0.045em; }
+    .home-category-count { font-size: 0.62rem; }
+    .home-feature-card { min-height: 0; padding: 1.1rem; gap: 0.85rem; }
+    .home-feature-description { font-size: 0.78rem; }
+  }
+  main { padding-bottom: 6rem; }
+  #mini-expanded-bar { max-width: min(420px, calc(100vw - 24px)); }
+  .mini-player-dock {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    padding-right: max(1rem, calc((100vw - 1120px) / 2));
+    background: linear-gradient(to top,
+      color-mix(in srgb, var(--bg-header) 97%, transparent) 0%,
+      color-mix(in srgb, var(--bg-header) 88%, transparent) 72%,
+      transparent 100%);
+    border-top: 1px solid color-mix(in srgb, var(--border-subtle) 55%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  @media (max-width: 640px) {
+    .mini-player-dock { justify-content: center; padding: 0.55rem 0.5rem; }
+    #mini-expanded-bar { max-width: calc(100vw - 16px); }
+  }
   #pomo-display { font-variant-numeric: tabular-nums; }
 
   
@@ -2708,91 +2764,109 @@
         </button>
       </div>
 
-      <!-- Bento Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <h2 class="col-span-full flex items-center gap-3 pt-1"><span class="text-xs font-extrabold uppercase tracking-wider text-mut">🎯 Tập trung &amp; âm thanh</span><span class="h-px flex-1" style="background: var(--border-subtle);"></span></h2>
-        <button type="button" onclick="toggleMusicDrawer(true)" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3 sm:col-span-2 lg:col-span-1">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-orange-500/20 themed-accent-icon">🎧</div>
-          <div>
-            <h2 class="theme-heading text-base font-bold">Không Gian Âm Thanh</h2>
-            <p class="text-xs text-sec mt-1 leading-relaxed">8 không gian Lo-Fi, VHS, Neo-Tokyo &amp; Chill biến tấu ngẫu hứng kèm 6 lớp âm thanh môi trường.</p>
+      <!-- Các nhóm tiện ích: tách tiêu đề khỏi lưới thẻ để bố cục luôn thẳng hàng -->
+      <div class="home-categories">
+        <section class="home-category" aria-labelledby="home-category-focus">
+          <div class="home-category-heading">
+            <h2 id="home-category-focus" class="home-category-title">🎯 Tập trung &amp; âm thanh</h2>
+            <span class="home-category-rule" aria-hidden="true"></span>
+            <span class="home-category-count">2 góc nhỏ</span>
           </div>
-          <div class="text-xs font-bold" style="color: var(--accent);">Mở phòng nhạc →</div>
-        </button>
+          <div class="home-card-grid home-card-grid-2">
+            <button type="button" onclick="toggleMusicDrawer(true)" class="home-feature-button home-feature-card surface-card surface-card-hover cursor-pointer">
+              <span class="home-feature-icon bg-gradient-to-br from-amber-500/20 to-orange-500/20 themed-accent-icon">🎧</span>
+              <span class="home-feature-copy">
+                <span class="home-feature-title theme-heading">Không Gian Âm Thanh</span>
+                <span class="home-feature-description text-sec">8 không gian Lo-Fi, VHS, Neo-Tokyo &amp; Chill biến tấu ngẫu hứng kèm 6 lớp âm thanh môi trường.</span>
+              </span>
+              <span class="home-feature-cta">Mở phòng nhạc <span aria-hidden="true">→</span></span>
+            </button>
 
-        <button type="button" onclick="switchView('study')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-violet-500/20 to-indigo-500/20 themed-accent-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <button type="button" onclick="switchView('study')" class="home-feature-button home-feature-card surface-card surface-card-hover cursor-pointer">
+              <span class="home-feature-icon bg-gradient-to-br from-violet-500/20 to-indigo-500/20 themed-accent-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <span class="home-feature-copy">
+                <span class="home-feature-title theme-heading">Góc Học Pomodoro</span>
+                <span class="home-feature-description text-sec">Đồng hồ tập trung êm dịu, chế độ Zen toàn màn hình và danh sách việc cần làm.</span>
+              </span>
+              <span class="home-feature-cta">Vào giờ học <span aria-hidden="true">→</span></span>
+            </button>
           </div>
-          <div>
-            <h2 class="theme-heading text-base font-bold">Góc Học Pomodoro</h2>
-            <p class="text-xs text-sec mt-1 leading-relaxed">Đồng hồ tập trung êm dịu, chế độ Zen toàn màn hình và danh sách việc cần làm.</p>
-          </div>
-          <div class="text-xs font-bold" style="color: var(--accent);">Vào giờ học →</div>
-        </button>
+        </section>
 
-        
+        <section class="home-category" aria-labelledby="home-category-healing">
+          <div class="home-category-heading">
+            <h2 id="home-category-healing" class="home-category-title">🌿 Chữa lành &amp; chăm sóc cảm xúc</h2>
+            <span class="home-category-rule" aria-hidden="true"></span>
+            <span class="home-category-count">2 góc nhỏ</span>
+          </div>
+          <div class="home-card-grid home-card-grid-2">
+            <button type="button" onclick="switchView('healing')" class="home-feature-button home-feature-card surface-card surface-card-hover cursor-pointer">
+              <span class="home-feature-icon bg-gradient-to-br from-teal-500/20 to-sky-500/20 themed-accent-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              </span>
+              <span class="home-feature-copy">
+                <span class="home-feature-title theme-heading">Góc Chữa Lành</span>
+                <span class="home-feature-description text-sec">Hít thở sâu dịu nhịp tim, phối âm thanh thiên nhiên và Lọ Biết Ơn ghi lại điều dịu dàng.</span>
+              </span>
+              <span class="home-feature-cta">Nghỉ một nhịp <span aria-hidden="true">→</span></span>
+            </button>
 
-        <h2 class="col-span-full flex items-center gap-3 pt-2"><span class="text-xs font-extrabold uppercase tracking-wider text-mut">🌿 Chữa lành &amp; chăm sóc cảm xúc</span><span class="h-px flex-1" style="background: var(--border-subtle);"></span></h2>
-        <button type="button" onclick="switchView('healing')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-teal-500/20 to-sky-500/20 themed-accent-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+            <button type="button" onclick="switchView('stress')" class="home-feature-button home-feature-card surface-card surface-card-hover cursor-pointer">
+              <span class="home-feature-icon bg-gradient-to-br from-sky-500/20 to-violet-500/20 themed-accent-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+              </span>
+              <span class="home-feature-copy">
+                <span class="home-feature-title theme-heading">Góc Xả Stress</span>
+                <span class="home-feature-description text-sec">Hóa tan nỗi buồn bằng hiệu ứng lửa, bóp bóng khí và chơi đàn Chill trong trẻo bằng tay hoặc bàn phím.</span>
+              </span>
+              <span class="home-feature-cta">Thư giãn ngay <span aria-hidden="true">→</span></span>
+            </button>
           </div>
-          <div>
-            <h2 class="theme-heading text-base font-bold">Góc Chữa Lành</h2>
-            <p class="text-xs text-sec mt-1 leading-relaxed">Hít thở sâu dịu nhịp tim, phối âm thanh thiên nhiên và Lọ Biết Ơn ghi lại điều dịu dàng.</p>
-          </div>
-          <div class="text-xs font-bold" style="color: var(--accent);">Nghỉ một nhịp →</div>
-        </button>
+        </section>
 
-        <button type="button" onclick="switchView('stress')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:col-span-2 lg:col-span-3">
-          <div class="flex items-start gap-3.5">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-sky-500/20 to-violet-500/20 themed-accent-icon shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
-            </div>
-            <div>
-              <h2 class="theme-heading text-base font-bold">Góc Xả Stress</h2>
-              <p class="text-xs sm:text-sm text-sec mt-0.5 leading-relaxed">Hóa tan nỗi buồn bằng hiệu ứng lửa, bóp bóng khí và chơi đàn Chill trong trẻo bằng tay hoặc bàn phím.</p>
-            </div>
+        <section class="home-category" aria-labelledby="home-category-fun">
+          <div class="home-category-heading">
+            <h2 id="home-category-fun" class="home-category-title">🎲 Giải trí nhẹ &amp; đổi gió</h2>
+            <span class="home-category-rule" aria-hidden="true"></span>
+            <span class="home-category-count">3 góc nhỏ</span>
           </div>
-          <span class="accent-btn px-5 py-2.5 rounded-2xl text-xs font-bold self-start sm:self-center shrink-0">Thư giãn ngay →</span>
-        </button>
+          <div class="home-card-grid home-card-grid-3">
+            <button type="button" onclick="switchView('wheel')" class="home-feature-button home-feature-card surface-card surface-card-hover cursor-pointer">
+              <span class="home-feature-icon bg-gradient-to-br from-rose-500/20 to-amber-500/20 themed-accent-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
+              </span>
+              <span class="home-feature-copy">
+                <span class="home-feature-title theme-heading">Hôm Nay Ăn Gì?</span>
+                <span class="home-feature-description text-sec">Vòng quay món ngon Việt Nam, tự do thêm xóa món và nhận lời cà khịa siêu duyên.</span>
+              </span>
+              <span class="home-feature-cta">Quay chọn món <span aria-hidden="true">→</span></span>
+            </button>
 
-        <h2 class="col-span-full flex items-center gap-3 pt-2"><span class="text-xs font-extrabold uppercase tracking-wider text-mut">🎲 Giải trí nhẹ &amp; đổi gió</span><span class="h-px flex-1" style="background: var(--border-subtle);"></span></h2>
-        <button type="button" onclick="switchView('wheel')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-rose-500/20 to-amber-500/20 themed-accent-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>
-          </div>
-          <div>
-            <h2 class="theme-heading text-base font-bold">Hôm Nay Ăn Gì?</h2>
-            <p class="text-xs text-sec mt-1 leading-relaxed">Vòng quay món ngon Việt Nam, tự do thêm xóa món và nhận lời cà khịa siêu duyên.</p>
-          </div>
-          <div class="text-xs font-bold" style="color: var(--accent);">Quay chọn món →</div>
-        </button>
+            <button type="button" onclick="switchView('tarot')" class="home-feature-button home-feature-card surface-card surface-card-hover cursor-pointer">
+              <span class="home-feature-icon bg-gradient-to-br from-indigo-500/20 to-pink-500/20 themed-accent-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+              </span>
+              <span class="home-feature-copy">
+                <span class="home-feature-title theme-heading">Quẻ Hôm Nay</span>
+                <span class="home-feature-description text-sec">Lật lá bài nhân phẩm nhận năng lượng tích cực kèm góc Lời vui đổi gió.</span>
+              </span>
+              <span class="home-feature-cta">Lật quẻ ngay <span aria-hidden="true">→</span></span>
+            </button>
 
-        <button type="button" onclick="switchView('tarot')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-indigo-500/20 to-pink-500/20 themed-accent-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            <button type="button" onclick="switchView('tools')" class="home-feature-button home-feature-card surface-card surface-card-hover cursor-pointer">
+              <span class="home-feature-icon bg-gradient-to-br from-emerald-500/20 to-amber-500/20 themed-accent-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              </span>
+              <span class="home-feature-copy">
+                <span class="home-feature-title theme-heading">Tạp Hóa Vui Nhộn</span>
+                <span class="home-feature-description text-sec">Cái Nút Đỏ Cấm Bấm, Soi Giá Chốt Đơn hãm phanh ví tiền và Văn Mẫu Hủy Kèo.</span>
+              </span>
+              <span class="home-feature-cta">Ghé tạp hóa <span aria-hidden="true">→</span></span>
+            </button>
           </div>
-          <div>
-            <h2 class="theme-heading text-base font-bold">Quẻ Hôm Nay</h2>
-            <p class="text-xs text-sec mt-1 leading-relaxed">Lật lá bài nhân phẩm nhận năng lượng tích cực kèm góc Lời vui đổi gió.</p>
-          </div>
-          <div class="text-xs font-bold" style="color: var(--accent);">Lật quẻ ngay →</div>
-        </button>
-
-        <button type="button" onclick="switchView('tools')" class="home-feature-button surface-card surface-card-hover p-5 cursor-pointer flex flex-col justify-between space-y-3">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-amber-500/20 themed-accent-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-          </div>
-          <div>
-            <h2 class="theme-heading text-base font-bold">Tạp Hóa Vui Nhộn</h2>
-            <p class="text-xs text-sec mt-1 leading-relaxed">Cái Nút Đỏ Cấm Bấm, Soi Giá Chốt Đơn hãm phanh ví tiền và Văn Mẫu Hủy Kèo.</p>
-          </div>
-          <div class="text-xs font-bold" style="color: var(--accent);">Ghé tạp hóa →</div>
-        </button>
-
-        
+        </section>
       </div>
     </section>
 
@@ -3305,7 +3379,7 @@
   </div>
 
   <!-- ==================== FLOATING MINI-PLAYER (COLLAPSIBLE ON MOBILE) ==================== -->
-  <div class="fixed right-3 md:right-5 bottom-4 z-40 flex justify-end pointer-events-none">
+  <div id="mini-player-dock" class="mini-player-dock fixed inset-x-0 bottom-0 z-40 flex justify-end px-3 md:px-6 py-2.5 pointer-events-none">
     <!-- Collapsed Pill -->
     <button id="mini-collapsed-btn" aria-label="Mở trình phát nhạc thu gọn" onclick="setMiniCollapsed(false)" class="hidden surface-card pointer-events-auto rounded-full w-12 h-12 flex items-center justify-center shadow-xl text-base" title="Mở trình phát nhạc">🎶</button>
 
@@ -3317,7 +3391,7 @@
           <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
         </div>
         <div class="leading-tight min-w-0">
-          <div id="mini-track-name" class="text-xs font-bold truncate max-w-[125px] sm:max-w-[165px]">Đêm Mưa Băng Cassette</div>
+          <div id="mini-track-name" class="text-xs font-bold truncate max-w-[112px] sm:max-w-[145px]">Đêm Mưa Băng Cassette</div>
           <div class="text-[10px] text-mut"><span id="mini-elapsed-time" class="tabular-nums">00:00</span> • Chạm mở bộ trộn</div>
         </div>
       </button>
