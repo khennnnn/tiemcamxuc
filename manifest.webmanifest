@@ -29,5 +29,52 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "education",
+    "lifestyle",
+    "music"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Góc Học Pomodoro",
+      "short_name": "Pomodoro",
+      "description": "Mở đồng hồ tập trung và danh sách việc cần làm",
+      "url": "./#study",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Góc Chữa Lành",
+      "short_name": "Chữa Lành",
+      "description": "Mở không gian chăm sóc cảm xúc",
+      "url": "./#healing",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Hôm Nay Ăn Gì?",
+      "short_name": "Ăn Gì?",
+      "description": "Mở vòng quay chọn món",
+      "url": "./#wheel",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

@@ -1,14 +1,17 @@
-# Tiệm Cảm Xúc — Bản tối ưu cho GitHub Pages
+# Tiệm Cảm Xúc — Bản hoàn thiện & tối ưu
 
-Gói này giữ kiến trúc một tệp HTML để GitHub Pages triển khai đơn giản, đồng thời bổ sung các tệp nhỏ phục vụ PWA và chia sẻ mạng xã hội.
+Bản này tiếp tục giữ cấu trúc HTML một tệp để GitHub Pages triển khai đơn giản, đồng thời hoàn thiện lưu dữ liệu cục bộ, Pomodoro, trải nghiệm di động, Tủ sách yêu thích và PWA ngoại tuyến.
 
-## Cấu trúc cần có trong repository
+## Cấu trúc repository
+
+Các tệp cần nằm trực tiếp ở thư mục gốc của repository:
 
 ```text
-/ (thư mục gốc của repository)
+/
 ├── index.html
 ├── manifest.webmanifest
 ├── sw.js
+├── offline.html
 └── assets/
     ├── icon-192.png
     ├── icon-512.png
@@ -16,45 +19,75 @@ Gói này giữ kiến trúc một tệp HTML để GitHub Pages triển khai đ
     └── social-preview.png
 ```
 
-## Cách cập nhật website
+Giữ nguyên các tệp dự án không liên quan như `LICENSE`, `CHANGELOG.md` và `build.py` nếu repository đang có.
 
-1. Tải và giải nén gói ZIP.
-2. Sao chép **toàn bộ nội dung bên trong thư mục `tiemcamxuc`** vào thư mục gốc repository GitHub đang dùng để xuất bản trang `khennnnn.github.io/tiemcamxuc/`.
-3. Cho phép ghi đè `index.html` cũ và thêm `manifest.webmanifest`, `sw.js` cùng thư mục `assets/`.
-4. Commit và push lên nhánh/thư mục mà GitHub Pages đang xuất bản (thường là `main` và `/root`).
-5. Sau khi GitHub Pages hoàn tất triển khai, mở lại `https://khennnnn.github.io/tiemcamxuc/` và tải lại trang.
+## Cách cập nhật GitHub Pages
 
-**Lưu ý:** Không chỉ tải riêng `index.html` nếu muốn có cài đặt PWA, hoạt động ngoại tuyến và ảnh xem trước khi chia sẻ. Các tệp manifest, service worker và thư mục `assets/` cũng phải được tải lên đúng vị trí như sơ đồ.
+1. Tải gói ZIP và giải nén.
+2. Mở thư mục đã giải nén; chọn toàn bộ **nội dung bên trong gói**, không upload một thư mục ZIP lồng vào repository.
+3. Upload vào thư mục gốc repository `khennnnn/tiemcamxuc`.
+4. Cho phép ghi đè `index.html`, `manifest.webmanifest`, `sw.js`, `README.md`; thêm `offline.html` và cập nhật thư mục `assets/`.
+5. Commit changes. Không cần xóa `LICENSE`, `CHANGELOG.md`, `build.py` hoặc các bản ảnh cũ nằm nhầm ở thư mục gốc (các bản ảnh đó không được mã nguồn sử dụng).
+6. Mở `https://khennnnn.github.io/tiemcamxuc/` và tải lại trang. Nếu trình duyệt đang giữ bản cũ, dùng `Ctrl + Shift + R` hoặc chọn nút **Cập nhật** trong thông báo của ứng dụng.
 
-## Những nội dung đã cải thiện
+## Những cải thiện trong bản này
 
-- Sửa URL canonical, Open Graph và Twitter Card theo domain/repository thực tế; ảnh chia sẻ PNG 1200×630.
-- Sửa trạng thái bánh xe sau khi quay với danh sách nhiều hơn 20 món; giữ mẫu 20 lát có chứa kết quả và làm mới snapshot khi danh sách bị chỉnh sửa.
-- Cho phép `showToast()` nhận thời lượng hiển thị tùy chỉnh.
-- Giữ màu chữ trắng đậm của nút đỏ qua các màn chơi và khi đặt lại.
-- Tăng khả năng nhìn thấy hiệu ứng lửa trên hai giao diện sáng.
-- Đồng bộ điều hướng với URL hash để hỗ trợ liên kết trực tiếp và Back/Forward.
-- Bổ sung tên truy cập cho các nút biểu tượng, trạng thái thông báo trực tiếp cho kết quả vòng quay, và nhóm tính năng Trang chủ theo chủ đề.
-- Bộ lập lịch nhạc dùng Worker nội tuyến khi được hỗ trợ, có fallback và bỏ qua nốt đã trễ để tránh phát dồn khi quay lại tab.
-- Pomodoro có tùy chọn thông báo trình duyệt, chỉ kích hoạt sau khi người dùng chủ động cho phép.
-- Công cụ quy đổi xử lý đúng giá 0/ô trống và mức thu nhập không hợp lệ.
-- Làm rõ nguồn của các câu chiêm nghiệm do Tiệm tự viết và ghi chú câu danh ngôn thường được gán cho Maya Angelou là bản phỏng theo.
-- Bổ sung cảnh báo vui khi chọn mức hài hước cao cho Sếp/Thầy cô.
-- Thêm manifest, biểu tượng PWA và service worker để lưu bộ khung ứng dụng sau lần truy cập trực tuyến đầu tiên.
-- Gộp các khai báo CSS `body` và `.theme-heading` bị lặp mà vẫn giữ các ghi đè responsive/chủ đề cần thiết.
+### Lưu dữ liệu và Pomodoro
 
-## Ghi chú về tính năng trình duyệt
+- Pomodoro lưu chế độ, thời lượng còn lại, mốc kết thúc tuyệt đối và số phiên đã hoàn thành.
+- Khi mở lại trang, đồng hồ khôi phục theo thời gian thực; nếu phiên hết hạn trong lúc đóng tab/trình duyệt, ứng dụng đồng bộ các chặng đã qua khi người dùng quay lại.
+- Có bộ đếm nhẹ số phiên tập trung hoàn thành trong ngày; ngày được tính theo múi giờ cục bộ của thiết bị.
+- Ghi nhớ công việc đang chọn, danh sách việc, chủ đề giao diện và các tuỳ chọn phòng nhạc (bài nhạc, âm lượng, chế độ băng cassette, tự chuyển bài và mức âm lượng từng lớp âm thanh).
+- Tệp sao lưu JSON phiên bản 4 có thêm trạng thái Pomodoro, thống kê trong ngày, tuỳ chọn âm thanh, công việc đang chọn và danh sách câu trích dẫn yêu thích.
+- Dữ liệu cá nhân vẫn lưu trong bộ nhớ cục bộ của trình duyệt trên từng thiết bị; không tự đồng bộ lên máy chủ. Hãy xuất tệp sao lưu để chuyển dữ liệu sang thiết bị khác hoặc giữ bản dự phòng.
 
-- Thông báo Pomodoro cần trang HTTPS và quyền thông báo do người dùng cấp. Thông báo được tạo khi trang vẫn đang mở và bộ đếm đang chạy; đây không phải thông báo đẩy máy chủ và không bảo đảm chạy sau khi đóng hoàn toàn tab/trình duyệt.
-- PWA/service worker chỉ hoạt động trên HTTPS (GitHub Pages đáp ứng điều kiện này). Bộ khung ứng dụng được cache sau lần tải trực tuyến thành công đầu tiên.
-- Google Fonts vẫn được tải khi có mạng; khi ngoại tuyến, giao diện dùng font dự phòng cài sẵn trên thiết bị.
-- Sau khi cập nhật, trình duyệt có thể còn cache cũ trong một lúc. Hãy tải lại trang; nếu vẫn thấy bản cũ, cập nhật/xóa cache service worker của site trong phần cài đặt trình duyệt.
-- Mạng xã hội có thể lưu cache ảnh xem trước. Nếu ảnh cũ vẫn hiện, cần yêu cầu nền tảng làm mới cache URL chia sẻ.
+### Tủ sách yêu thích
+
+- Lưu/bỏ lưu câu trích dẫn đang hiển thị trên Trang chủ.
+- Mở Tủ sách để xem và bỏ lưu từng câu.
+- Danh sách yêu thích được lưu cục bộ và đi kèm tệp sao lưu/khôi phục.
+
+### Hiệu năng, tiếp cận và di động
+
+- Tự giảm mật độ hạt, tỷ lệ điểm ảnh canvas và số hạt hiệu ứng trên thiết bị có tài nguyên hạn chế hoặc bật chế độ tiết kiệm dữ liệu.
+- Tắt chuyển động nền và bỏ qua hoạt ảnh đốt giấy khi hệ điều hành bật `prefers-reduced-motion`.
+- Giảm một số hiệu ứng blur/hover nặng trên cấu hình thấp.
+- Bổ sung nhãn truy cập còn thiếu cho trường nhập liệu và thanh âm lượng; modal Tủ sách hỗ trợ Escape, bẫy focus và trả focus về nút mở.
+- Sửa quy tắc CSS `font: inherit` dư thừa ghi đè các lớp `font-bold`/`font-extrabold`, giúp độ đậm chữ trên các nút hiển thị đúng thiết kế ở cả bốn chủ đề.
+- Rà soát bố cục ở chiều rộng 320px, 390px và màn hình desktop; không còn tràn ngang ở các kích thước kiểm thử.
+
+### PWA và ngoại tuyến
+
+- `manifest.webmanifest` có biểu tượng, lối tắt Pomodoro/Chữa lành/Vòng quay.
+- `sw.js` cache bộ khung ứng dụng, ảnh biểu tượng và ảnh chia sẻ; điều hướng dùng network-first và mở bản ứng dụng đã cache khi ngoại tuyến.
+- Google Fonts được cache khi service worker bắt được yêu cầu tải font thành công; giao diện vẫn có font hệ thống dự phòng.
+- Có trang `offline.html` dự phòng và thông báo cập nhật phiên bản mới để người dùng chủ động cập nhật thay vì tự tải lại đột ngột.
+
+### Các sửa lỗi/nâng cấp trước đó được giữ lại
+
+- SEO canonical/Open Graph/Twitter Card dùng URL GitHub Pages thật và ảnh PNG 1200×630.
+- Vòng quay giữ nguyên mẫu 20 lát có chứa món thắng sau khi dừng; thay đổi danh sách sẽ làm mới mẫu.
+- `showToast()` hỗ trợ thời lượng tuỳ chỉnh.
+- Giữ màu chữ nút đỏ, cải thiện hiệu ứng lửa trên giao diện sáng và tương phản chữ trên vòng quay.
+- Điều hướng đồng bộ URL hash, hỗ trợ Back/Forward và chia sẻ trực tiếp từng góc.
+- Công cụ quy đổi xử lý đúng giá trống/0 và mức thu nhập không hợp lệ.
+- Giữ bộ lập lịch nhạc có cơ chế bỏ qua mốc phát đã trễ khi tab nền.
+
+## Giới hạn cần biết
+
+- Thông báo Pomodoro cần trang HTTPS và quyền do người dùng cấp. Đây là thông báo từ trang đang mở, không phải push notification máy chủ; không bảo đảm phát sau khi đóng hoàn toàn trình duyệt. Khi mở lại, đồng hồ sẽ tự đồng bộ theo thời gian đã trôi qua.
+- PWA/service worker yêu cầu HTTPS; GitHub Pages đáp ứng điều kiện này. Bộ khung được cache sau khi service worker cài đặt thành công. Font trực tuyến được cache khi có yêu cầu tải font được service worker kiểm soát; lần mở offline đầu tiên trước khi cache hoàn tất có thể dùng font hệ thống.
+- Dữ liệu lưu trong trình duyệt có thể bị xoá khi người dùng xoá dữ liệu website hoặc trình duyệt hết dung lượng. Nên xuất sao lưu định kỳ.
+- Các thay đổi được giữ trong một tệp HTML để giảm rủi ro triển khai; chưa tách toàn bộ JavaScript thành ES Modules riêng. Việc tách module nên làm ở một đợt tái cấu trúc có kiểm thử riêng.
 
 ## Kiểm tra đã thực hiện
 
-- Kiểm tra cú pháp JavaScript bằng `node --check`.
-- Phân tích cú pháp CSS, kiểm tra cấu trúc HTML, ID trùng, `aria-controls` thiếu đích và tài nguyên cục bộ bị thiếu.
-- Kiểm tra JSON manifest và kích thước ảnh biểu tượng/ảnh chia sẻ.
+- `node --check` cho JavaScript nội tuyến và `sw.js`.
+- Kiểm tra JSON manifest, cấu trúc HTML, ID trùng, tham chiếu ARIA và đường dẫn tài nguyên cục bộ.
+- Kiểm tra thao tác bằng Chromium: khởi động/khôi phục Pomodoro, đếm phiên hết hạn, đồng bộ thời gian khi mở lại, lưu tuỳ chọn âm thanh và công việc đang chọn.
+- Kiểm tra CSSOM trên Chromium, độ đậm nút và hiệu ứng nền ở cả bốn chủ đề; kiểm tra modal Tủ sách bằng bàn phím, trường hợp trình duyệt chặn LocalStorage và nội dung người dùng nhập để tránh chèn HTML.
+- Kiểm tra vòng quay với danh sách trên 20 món, hiệu ứng ở chế độ giảm chuyển động, Tủ sách yêu thích, xuất/nhập sao lưu và điều hướng đủ 7 góc.
+- Kiểm tra không tràn ngang ở 320px, 390px và desktop.
+- Kiểm thử service worker bằng môi trường mô phỏng: cài cache, dọn cache cũ, claim client, nhận yêu cầu cập nhật, điều hướng online/offline và cache font.
 
-Các kiểm tra trên là kiểm tra tĩnh. Cần kiểm tra thao tác thực tế trên trình duyệt/điện thoại sau khi triển khai lên GitHub Pages.
+Các kiểm tra tự động không thay thế hoàn toàn kiểm thử trên website sau khi GitHub Pages triển khai. Nên mở thử trên điện thoại thật, cấp quyền thông báo khi cần và kiểm tra PWA sau lần truy cập HTTPS đầu tiên.
