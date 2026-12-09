@@ -22,6 +22,21 @@
   <meta name="twitter:description" content="Một góc nhỏ dịu dàng để học tập, nghe Lo-Fi, chăm sóc cảm xúc và đổi gió." />
   <meta name="twitter:image" content="https://khennnnn.github.io/tiemcamxuc/assets/social-preview.png" />
   <meta name="theme-color" content="#0b1021" />
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('tcx_theme_v3');
+        const validThemes = ['firefly', 'paper', 'rain', 'sakura'];
+        if (validThemes.includes(savedTheme)) {
+          document.documentElement.dataset.theme = savedTheme;
+          const colors = { firefly: '#0b1021', paper: '#f7f0e4', rain: '#0d1a22', sakura: '#fef6f8' };
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors[savedTheme]);
+        }
+      } catch (error) {
+        // Theme storage is optional; keep the default theme when storage is unavailable.
+      }
+    })();
+  </script>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M36 16a16 16 0 1 0 12 26 13 13 0 1 1-12-26Z' fill='%23fff'/%3E%3Ccircle cx='44' cy='20' r='3' fill='%23fef3c7'/%3E%3C/svg%3E" />
 
@@ -2267,13 +2282,21 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      /* Keep the browser viewport canvas stable while themes change. */
+      background-color: var(--bg-base);
+      color-scheme: dark;
+      transition: background-color 0.45s ease;
+    }
     body {
       font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-base);
       background-image: var(--bg-mesh);
       background-attachment: fixed;
       color: var(--text-primary);
+      color-scheme: dark;
       overflow-x: hidden;
       transition: background-color 0.45s ease, color 0.35s ease;
       padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
@@ -2320,8 +2343,9 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .hidden { display: none !important; }
-    :root { color-scheme: dark; }
-    [data-theme="paper"], [data-theme="sakura"] { color-scheme: light; }
+    /* Native controls follow the selected theme without changing the viewport's color-scheme. */
+    html[data-theme="paper"] body,
+    html[data-theme="sakura"] body { color-scheme: light; }
     .text-sec { color: var(--text-secondary); }
     .text-mut { color: var(--text-muted); }
 
@@ -3522,7 +3546,7 @@
     ========================================================================= */
     const AudioStudio = (() => {
       let ctx = null, masterGain = null, musicGain = null, ambientGain = null, sfxBus = null;
-      let musicBus = null, chordBus = null, tapeLP = null, reverbSend = null, delaySend = null;
+      let musicBus = null, chordBus = null, tapeLP = null, tapeShaper = null, reverbSend = null, delaySend = null;
       let isPlaying = false, currentTrack = 0, masterVol = 0.8, musicVol = 0.78, uiSfxEnabled = false;
       let autoNext = true, tapeMode = true;
       let stepIdx = 0, nextNoteTime = 0, schedulerWorker = null, schedulerWorkerUrl = null, schedulerWorkerActive = false, schedulerFallbackId = null;
@@ -3747,7 +3771,7 @@
 
       const ambient = {
         rain:     { active: false, vol: 0.45, src: null, gain: null, lfo: null },
-        vinyl:    { active: false, vol: 0.42, src: null, gain: null, lfo: null },
+        vinyl:    { active: false, vol: 0.30, src: null, gain: null, lfo: null },
         fire:     { active: false, vol: 0.45, src: null, gain: null, lfo: null },
         ocean:    { active: false, vol: 0.40, src: null, gain: null, lfo: null },
         wind:     { active: false, vol: 0.35, src: null, gain: null, lfo: null },
@@ -3905,12 +3929,12 @@
           // Tape Warmth Filter + Gentle Saturation
           tapeLP = ctx.createBiquadFilter();
           tapeLP.type = 'lowpass';
-          tapeLP.frequency.value = tapeMode ? 2750 : 4800;
+          tapeLP.frequency.value = tapeMode ? 2750 : 9000;
           tapeLP.Q.value = 0.55;
 
-          const shaper = ctx.createWaveShaper();
-          shaper.curve = makeSoftClipCurve(6);
-          shaper.oversample = '2x';
+          tapeShaper = ctx.createWaveShaper();
+          tapeShaper.curve = tapeMode ? makeSoftClipCurve(6) : null;
+          tapeShaper.oversample = '2x';
 
           // Lush Reverb Send
           const conv = ctx.createConvolver();
@@ -3950,8 +3974,8 @@
           conv.connect(wetLP);
           wetLP.connect(tapeLP);
 
-          tapeLP.connect(shaper);
-          shaper.connect(musicGain);
+          tapeLP.connect(tapeShaper);
+          tapeShaper.connect(musicGain);
           musicGain.connect(comp);
 
           // Ambient & SFX chains stay independent of musicGain!
@@ -4581,7 +4605,11 @@
           btn.className = `px-3 py-1.5 rounded-xl font-bold text-[11px] min-h-[34px] ${tapeMode ? 'accent-pill' : 'surface-soft'}`;
         }
         if (tapeLP && ctx) {
-          tapeLP.frequency.setTargetAtTime(tapeMode ? 2650 : 4800, ctx.currentTime, 0.25);
+          tapeLP.frequency.setTargetAtTime(tapeMode ? 2650 : 9000, ctx.currentTime, 0.25);
+        }
+        if (tapeShaper) {
+          // In clear mode, bypass saturation completely instead of only brightening the filter.
+          tapeShaper.curve = tapeMode ? makeSoftClipCurve(6) : null;
         }
         persistAudioPreferences();
         showToast(tapeMode ? 'Đã bật chất băng Lo-Fi ấm & rung nhẹ 📼' : 'Đã chuyển sang âm thanh sáng rõ ✨');
@@ -4614,9 +4642,10 @@
             const w = Math.random() * 2 - 1;
             last = (last + 0.02 * w) / 1.02;
             if (kind === 'vinyl') {
-              const dust = Math.random() > 0.9993 ? (Math.random() * 2 - 1) * 0.72 : 0;
-              const micro = Math.random() > 0.994 ? (Math.random() * 2 - 1) * 0.14 : 0;
-              d[i] = last * 0.42 + w * 0.015 + dust + micro;
+              // Sparse, quiet vinyl ticks: the former probabilities created hundreds of clicks per second.
+              const dust = Math.random() > 0.999985 ? (Math.random() * 2 - 1) * 0.24 : 0;
+              const micro = Math.random() > 0.9999 ? (Math.random() * 2 - 1) * 0.045 : 0;
+              d[i] = last * 0.28 + w * 0.004 + dust + micro;
             } else if (kind === 'fire') {
               const pop = Math.random() > 0.998 ? (Math.random() * 2 - 1) * 0.48 : 0;
               d[i] = last * 2.1 + pop;
@@ -4669,7 +4698,7 @@
           else { f.type = 'lowpass'; f.frequency.value = 440; f.Q.value = 0.65; }
 
           const g = c.createGain();
-          const scaleFactor = key === 'crickets' ? 0.16 : key === 'vinyl' ? 0.34 : 0.28;
+          const scaleFactor = key === 'crickets' ? 0.16 : key === 'vinyl' ? 0.20 : 0.28;
           g.gain.setValueAtTime(0.001, c.currentTime);
           g.gain.linearRampToValueAtTime(tr.vol * scaleFactor, c.currentTime + 0.4);
 
@@ -4688,7 +4717,7 @@
       function setAmbientVol(key, v) {
         const tr = ambient[key]; if (!tr) return;
         tr.vol = parseFloat(v);
-        const scaleFactor = key === 'crickets' ? 0.16 : key === 'vinyl' ? 0.34 : 0.28;
+        const scaleFactor = key === 'crickets' ? 0.16 : key === 'vinyl' ? 0.20 : 0.28;
         if (tr.gain && ctx) tr.gain.gain.setTargetAtTime(tr.vol * scaleFactor, ctx.currentTime, 0.04);
         const pct = `${Math.round(tr.vol * 100)}%`;
         document.querySelectorAll(`[data-amb-slider="${key}"]`).forEach((el) => {

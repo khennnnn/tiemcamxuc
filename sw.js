@@ -1,6 +1,6 @@
 /* Tiệm Cảm Xúc — resilient offline shell + runtime font cache + safe updates. */
-const SHELL_CACHE = 'tiem-cam-xuc-shell-v4';
-const RUNTIME_CACHE = 'tiem-cam-xuc-runtime-v4';
+const SHELL_CACHE = 'tiem-cam-xuc-shell-v5';
+const RUNTIME_CACHE = 'tiem-cam-xuc-runtime-v5';
 const FONT_CACHE = 'tiem-cam-xuc-fonts-v1';
 const CACHE_PREFIX = 'tiem-cam-xuc-';
 

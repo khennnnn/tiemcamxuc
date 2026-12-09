@@ -91,3 +91,13 @@ Giữ nguyên các tệp dự án không liên quan như `LICENSE`, `CHANGELOG.m
 - Kiểm thử service worker bằng môi trường mô phỏng: cài cache, dọn cache cũ, claim client, nhận yêu cầu cập nhật, điều hướng online/offline và cache font.
 
 Các kiểm tra tự động không thay thế hoàn toàn kiểm thử trên website sau khi GitHub Pages triển khai. Nên mở thử trên điện thoại thật, cấp quyền thông báo khi cần và kiểm tra PWA sau lần truy cập HTTPS đầu tiên.
+
+## Sửa lỗi nháy khi đổi giao diện và tinh chỉnh âm thanh (09/12/2026)
+
+- Giữ `color-scheme` của phần tử gốc ổn định, chỉ đổi color-scheme của vùng nội dung để tránh trình duyệt phải vẽ lại viewport khi đổi theme.
+- Áp dụng theme đã lưu ngay trong `<head>` trước lần vẽ đầu tiên để tránh lóe theme mặc định khi tải lại trang.
+- Giảm mạnh mật độ và âm lượng tiếng crackle của lớp ambience đĩa than; vẫn giữ texture cassette nhẹ.
+- Khi chọn “Âm thanh Trong trẻo”, bỏ qua WaveShaper saturation và mở rộng dải lọc; chế độ Lo-Fi vẫn giữ saturation để tạo màu âm.
+- Tăng phiên bản cache Service Worker lên v5 để trình duyệt nhận đúng `index.html` và tài nguyên mới.
+
+Lưu ý: âm thanh được tổng hợp ngay trong trình duyệt. Nếu nghe tiếng lách tách, hãy kiểm tra lớp “Đĩa than lách tách”; đó là hiệu ứng cố ý, không phải tệp nhạc bị hỏng.
