@@ -2209,7 +2209,7 @@
       --shadow-card: 0 16px 38px -16px rgba(2, 5, 18, 0.72);
       --heading-font: 'Manrope', 'Be Vietnam Pro', system-ui, sans-serif;
       --paper-grain: 0;
-      --glow-opacity: 0.48;
+      --glow-opacity: 0.64;
       --scroll-thumb: rgba(196, 208, 255, 0.26);
     }
 
@@ -2235,7 +2235,7 @@
       --shadow-card: 0 10px 26px -14px rgba(74, 46, 26, 0.16);
       --heading-font: 'Manrope', 'Be Vietnam Pro', system-ui, sans-serif;
       --paper-grain: 0.04;
-      --glow-opacity: 0.16;
+      --glow-opacity: 0.36;
       --scroll-thumb: rgba(108, 74, 48, 0.34);
     }
 
@@ -2261,7 +2261,7 @@
       --shadow-card: 0 16px 38px -16px rgba(3, 12, 18, 0.65);
       --heading-font: 'Manrope', 'Be Vietnam Pro', system-ui, sans-serif;
       --paper-grain: 0;
-      --glow-opacity: 0.45;
+      --glow-opacity: 0.60;
       --scroll-thumb: rgba(148, 212, 222, 0.28);
     }
 
@@ -2288,7 +2288,7 @@
       --shadow-card: 0 10px 26px -14px rgba(124, 58, 80, 0.16);
       --heading-font: 'Manrope', 'Be Vietnam Pro', system-ui, sans-serif;
       --paper-grain: 0.015;
-      --glow-opacity: 0.16;
+      --glow-opacity: 0.40;
       --scroll-thumb: rgba(148, 82, 106, 0.34);
     }
 
@@ -2339,10 +2339,11 @@
       z-index: 0;
       pointer-events: none;
       opacity: var(--glow-opacity);
-      background: radial-gradient(ellipse at 20% 22%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 34%),
-                  radial-gradient(ellipse at 82% 72%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 36%);
-      filter: blur(24px);
-      animation: floatGlow 16s ease-in-out infinite;
+      background: radial-gradient(ellipse at 18% 20%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 40%),
+                  radial-gradient(ellipse at 82% 74%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 42%),
+                  radial-gradient(ellipse at 52% 12%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 38%);
+      filter: blur(28px);
+      animation: floatGlow 14s ease-in-out infinite;
     }
 
     main { padding-bottom: 2.25rem; }
@@ -2408,17 +2409,38 @@
                   box-shadow 0.28s ease,
                   border-color 0.24s ease;
     }
-    html[data-theme="paper"] .surface-card,
+    html[data-theme="paper"] .surface-card {
+      background: linear-gradient(150deg, rgba(248, 243, 234, 0.92), rgba(243, 236, 223, 0.88));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-card), 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+    }
     html[data-theme="sakura"] .surface-card {
-      background: var(--bg-card);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: var(--shadow-card);
+      background: linear-gradient(150deg, rgba(250, 243, 246, 0.92), rgba(245, 235, 240, 0.88));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-card), 0 1px 0 rgba(255, 255, 255, 0.72) inset;
+    }
+    .surface-card-hover {
+      overflow: hidden;
+    }
+    .surface-card-hover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
+                  linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+      transition: opacity 0.32s ease;
     }
     .surface-card-hover:hover {
       transform: translateY(-5px);
       border-color: var(--border-hover);
-      box-shadow: var(--shadow-card), 0 12px 30px -18px var(--accent);
+      box-shadow: var(--shadow-card), 0 14px 34px -18px var(--accent);
+    }
+    .surface-card-hover:hover::after {
+      opacity: 1;
     }
 
     .surface-soft {
@@ -2670,15 +2692,20 @@
     .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.54s ease-in-out 0.15s infinite; }
     .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.84s ease-in-out 0.28s infinite; }
 
-    #atmosphere-canvas, #confetti-canvas {
+    #atmosphere-canvas, #atmosphere-fg-canvas, #confetti-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
     }
-    #atmosphere-canvas { z-index: 0; opacity: 0.85; }
+    #atmosphere-canvas { z-index: 2; opacity: 1; transition: opacity 0.35s ease; }
+    #atmosphere-fg-canvas { z-index: 35; opacity: 0.94; transition: opacity 0.35s ease; }
     #confetti-canvas { z-index: 70; }
+    html[data-fx="soft"] #atmosphere-fg-canvas { opacity: 0.65; }
+    html[data-fx="off"] #atmosphere-canvas,
+    html[data-fx="off"] #atmosphere-fg-canvas { opacity: 0.18; }
+    html[data-fx="off"] body::after { animation: none; opacity: calc(var(--glow-opacity) * 0.55); }
 
     #home-quote-card { transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease; }
     #home-quote-card:hover { transform: translateY(-2px); border-color: var(--border-hover); box-shadow: 0 14px 28px -22px var(--accent); }
@@ -2930,23 +2957,21 @@
     .mini-ctrl-btn:hover { opacity: 0.88; }
     .mini-ctrl-btn:active { transform: scale(0.94); }
 
-    /* Chế độ tối ưu cho thiết bị cấu hình thấp & giảm chuyển động */
-    html[data-performance="lite"] body::after { filter: blur(10px); animation: none; opacity: calc(var(--glow-opacity) * 0.7); }
-    html[data-performance="lite"] #atmosphere-canvas { opacity: 0.55; }
-    html[data-performance="lite"] .site-header {
-      background: var(--bg-card-solid);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
+    /* Chế độ tối ưu cho thiết bị rất yếu & giảm chuyển động (vẫn giữ trọn hiệu ứng chủ đề khi người dùng bật) */
+    html[data-performance="lite"] body::after { filter: blur(16px); }
     html[data-performance="lite"] :is(.backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl) {
       -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
     }
-    html[data-performance="lite"] .surface-card-hover:hover,
-    html[data-performance="lite"] #home-quote-card:hover { transform: none; box-shadow: none; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-      body::after, .view-section.view-enter { animation: none; }
+      html:not([data-fx-override="true"]) *,
+      html:not([data-fx-override="true"]) *::before,
+      html:not([data-fx-override="true"]) *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html:not([data-fx-override="true"]) body::after,
+      html:not([data-fx-override="true"]) .view-section.view-enter { animation: none; }
     }
 
     /* =========================================================================
@@ -3001,23 +3026,24 @@
       #header-controls { min-width: 0; gap: 0.2rem !important; }
       #theme-switcher { flex: 0 0 auto; gap: 0; padding: 0.1rem; }
       #theme-switcher .theme-btn { flex: 0 0 28px; width: 28px !important; min-width: 28px !important; max-width: 28px !important; min-height: 30px; padding: 0 !important; }
-      #sfx-toggle-btn { flex: 0 0 32px; width: 32px !important; min-width: 32px !important; max-width: 32px !important; min-height: 32px; padding: 0 !important; }
+      #fx-toggle-btn, #sfx-toggle-btn { flex: 0 0 30px; width: 30px !important; min-width: 30px !important; max-width: 30px !important; min-height: 30px; padding: 0 !important; }
     }
     @media (max-width: 330px) {
       .home-category-count { display: none; }
       #site-brand { gap: 0.25rem !important; flex-shrink: 1 !important; min-width: 0; }
-      #site-brand .brand-mark { flex: 0 0 26px; width: 26px !important; min-width: 26px !important; height: 26px !important; }
-      #site-brand .brand-title { font-size: 0.72rem !important; white-space: nowrap; }
+      #site-brand .brand-mark { flex: 0 0 24px; width: 24px !important; min-width: 24px !important; height: 24px !important; }
+      #site-brand .brand-title { font-size: 0.68rem !important; white-space: nowrap; }
       #header-controls { gap: 0.12rem !important; flex: 0 0 auto; }
-      #theme-switcher { padding: 0.08rem !important; }
-      #theme-switcher .theme-btn { flex: 0 0 26px; width: 26px !important; min-width: 26px !important; max-width: 26px !important; padding: 0 !important; }
-      #sfx-toggle-btn { flex: 0 0 28px; width: 28px !important; min-width: 28px !important; max-width: 28px !important; padding: 0 !important; }
+      #theme-switcher { padding: 0.06rem !important; }
+      #theme-switcher .theme-btn { flex: 0 0 24px; width: 24px !important; min-width: 24px !important; max-width: 24px !important; padding: 0 !important; }
+      #fx-toggle-btn, #sfx-toggle-btn { flex: 0 0 26px; width: 26px !important; min-width: 26px !important; max-width: 26px !important; padding: 0 !important; }
     }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <canvas id="atmosphere-canvas"></canvas>
-  <canvas id="confetti-canvas"></canvas>
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+  <canvas id="atmosphere-fg-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <!-- Toast Notifications -->
   <div id="toast-container" class="fixed top-20 right-4 z-[85] flex flex-col gap-2 pointer-events-none max-w-xs" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -3072,6 +3098,10 @@
           <button data-theme-btn="rain" type="button" aria-label="Chọn giao diện Cửa Sổ Mưa" aria-pressed="false" onclick="setTheme('rain')" class="theme-btn header-theme-btn text-xs font-semibold transition-all" title="Cửa Sổ Mưa">🌧️</button>
           <button data-theme-btn="sakura" type="button" aria-label="Chọn giao diện Gió Hoa Anh Đào" aria-pressed="false" onclick="setTheme('sakura')" class="theme-btn header-theme-btn text-xs font-semibold transition-all" title="Gió Hoa Anh Đào">🌸</button>
         </div>
+
+        <button id="fx-toggle-btn" type="button" aria-label="Đổi mức hiệu ứng không gian" onclick="cycleThemeEffects()" class="surface-soft header-sfx-btn rounded-xl flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition-all" title="Hiệu ứng không gian: Rực rỡ">
+          <span id="fx-icon">🪄</span>
+        </button>
 
         <button id="sfx-toggle-btn" type="button" aria-label="Bật hoặc tắt âm thanh chạm êm" onclick="toggleUISfx()" class="surface-soft header-sfx-btn rounded-xl flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition-all" title="Bật/Tắt tiếng chạm êm">
           <span id="sfx-icon">🔕</span>
@@ -5263,101 +5293,938 @@
     }
 
     /* =========================================================================
-       2. NỀN KHÔNG GIAN SỐNG ĐỘNG (TỰ TẠM DỪNG KHI ẨN TAB)
+       2. HỆ THỐNG HIỆU ỨNG KHÔNG GIAN ĐA TẦNG 60FPS (SPRITE CACHE + TƯƠNG TÁC)
+       - 4 thế giới sống động riêng biệt: Đêm Đom Đóm, Quán Cà Phê Giấy,
+         Cửa Sổ Mưa, Gió Hoa Anh Đào
+       - 2 tầng chiều sâu (nền + tiền cảnh mềm) + hạt tương tác theo chuột/chạm
+       - Bùng nổ chuyển cảnh khi đổi theme + nút 🪄 chọn Rực rỡ / Dịu nhẹ / Tĩnh
     ========================================================================= */
     let currentTheme = 'firefly';
-    const atmCanvas = document.getElementById('atmosphere-canvas'), atmCtx = atmCanvas.getContext('2d');
-    let atmParticles = [], atmRaf = null;
+    const atmCanvas = document.getElementById('atmosphere-canvas');
+    const atmCtx = atmCanvas.getContext('2d');
+    const atmFgCanvas = document.getElementById('atmosphere-fg-canvas');
+    const atmFgCtx = atmFgCanvas.getContext('2d');
+
     const motionPreferenceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     let prefersReducedMotion = !!(motionPreferenceQuery && motionPreferenceQuery.matches);
     const connectionInfo = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
+    // Chỉ xếp loại thiết bị rất yếu (<= 2GB RAM hoặc <= 2 nhân CPU hoặc bật tiết kiệm dữ liệu) để không vô tình tắt hiệu ứng trên máy phổ thông.
     const isLowPowerDevice = !!(
-      prefersReducedMotion ||
-      (Number(navigator.deviceMemory) > 0 && Number(navigator.deviceMemory) <= 4) ||
-      (Number(navigator.hardwareConcurrency) > 0 && Number(navigator.hardwareConcurrency) <= 4) ||
+      (Number(navigator.deviceMemory) > 0 && Number(navigator.deviceMemory) <= 2) ||
+      (Number(navigator.hardwareConcurrency) > 0 && Number(navigator.hardwareConcurrency) <= 2) ||
       (connectionInfo && connectionInfo.saveData)
     );
     document.documentElement.dataset.performance = isLowPowerDevice ? 'lite' : 'full';
     document.documentElement.dataset.reducedMotion = String(prefersReducedMotion);
 
-    function initAtmParticles() {
-      const w = window.innerWidth, h = window.innerHeight, isMob = w < 768;
-      const fullCount = currentTheme === 'rain' ? (isMob ? 34 : 65) : (isMob ? 16 : 34);
-      const count = isLowPowerDevice ? Math.max(6, Math.round(fullCount * (isMob ? 0.42 : 0.55))) : fullCount;
-      atmParticles = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1.3,
-        vx: (Math.random() - 0.5) * 0.45, vy: Math.random() * 0.55 + 0.25,
-        phase: Math.random() * Math.PI * 2, rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.025,
-      }));
+    const FX_STORAGE_KEY = 'tcx_fx_level_v1';
+    const VALID_FX_LEVELS = Object.freeze(['vivid', 'soft', 'off']);
+    let fxLevel = 'vivid';
+    let fxUserOverride = false;
+
+    function resolveInitialFxLevel() {
+      const saved = safeStorageRead(FX_STORAGE_KEY, null);
+      if (saved && VALID_FX_LEVELS.includes(saved)) {
+        fxLevel = saved;
+        fxUserOverride = true;
+      } else {
+        fxLevel = prefersReducedMotion ? 'soft' : 'vivid';
+        fxUserOverride = false;
+      }
+      applyFxLevelUI();
     }
+
+    function applyFxLevelUI() {
+      document.documentElement.dataset.fx = fxLevel;
+      document.documentElement.dataset.fxOverride = String(fxUserOverride && fxLevel !== 'off');
+      const btn = document.getElementById('fx-toggle-btn');
+      const icon = document.getElementById('fx-icon');
+      if (!btn || !icon) return;
+      const meta = {
+        vivid: { icon: '🪄', label: 'Hiệu ứng không gian: Rực rỡ (chạm để đổi)', active: true },
+        soft:  { icon: '✨', label: 'Hiệu ứng không gian: Dịu nhẹ (chạm để đổi)', active: true },
+        off:   { icon: '🌙', label: 'Hiệu ứng không gian: Tĩnh (chạm để bật lại)', active: false },
+      }[fxLevel];
+      icon.textContent = meta.icon;
+      btn.title = meta.label;
+      btn.setAttribute('aria-label', meta.label);
+      btn.setAttribute('aria-pressed', String(meta.active));
+      btn.className = `header-sfx-btn rounded-xl flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition-all ${fxLevel === 'vivid' ? 'accent-pill' : 'surface-soft'}`;
+    }
+
+    function cycleThemeEffects() {
+      const order = ['vivid', 'soft', 'off'];
+      fxLevel = order[(order.indexOf(fxLevel) + 1) % order.length];
+      fxUserOverride = true;
+      safeStorageWrite(FX_STORAGE_KEY, fxLevel);
+      applyFxLevelUI();
+      initAtmScene();
+      if (fxLevel !== 'off') {
+        spawnThemeBurst(currentTheme, window.innerWidth * 0.5, window.innerHeight * 0.26, fxLevel === 'vivid' ? 24 : 12);
+        ensureAtmosphereRunning();
+      } else {
+        renderAtmosphereFrame(0, true);
+      }
+      AudioStudio.softTap(300);
+      const msgs = {
+        vivid: 'Hiệu ứng không gian: Rực rỡ 🪄',
+        soft: 'Hiệu ứng không gian: Dịu nhẹ ✨',
+        off: 'Hiệu ứng không gian: Chế độ tĩnh 🌙',
+      };
+      showToast(msgs[fxLevel], 1800);
+    }
+
+    // ---- Pre-rendered Offscreen Sprites (tăng hiệu năng 60fps, không tạo gradient mỗi khung hình) ----
+    const ATM_SPRITES = {};
+    function makeGlowSprite(size, stops) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const gctx = c.getContext('2d');
+      const half = size / 2;
+      const grad = gctx.createRadialGradient(half, half, 0, half, half, half);
+      stops.forEach(([pos, col]) => grad.addColorStop(pos, col));
+      gctx.fillStyle = grad;
+      gctx.fillRect(0, 0, size, size);
+      return c;
+    }
+    function makeSakuraPetalSprite(size, fillTop, fillBottom, veinColor) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const pctx = c.getContext('2d');
+      pctx.translate(size / 2, size / 2);
+      const r = size * 0.4;
+      const grad = pctx.createLinearGradient(0, -r, 0, r);
+      grad.addColorStop(0, fillTop);
+      grad.addColorStop(1, fillBottom);
+      pctx.fillStyle = grad;
+      pctx.beginPath();
+      // Cánh hoa anh đào chuẩn dáng có khía chữ V mềm ở đầu cánh
+      pctx.moveTo(0, r * 0.92);
+      pctx.bezierCurveTo(-r * 0.92, r * 0.45, -r * 0.95, -r * 0.62, -r * 0.22, -r * 0.92);
+      pctx.lineTo(0, -r * 0.58);
+      pctx.lineTo(r * 0.22, -r * 0.92);
+      pctx.bezierCurveTo(r * 0.95, -r * 0.62, r * 0.92, r * 0.45, 0, r * 0.92);
+      pctx.closePath();
+      pctx.fill();
+      // Gân cánh mảnh tinh tế
+      pctx.strokeStyle = veinColor;
+      pctx.lineWidth = Math.max(1, size * 0.025);
+      pctx.beginPath();
+      pctx.moveTo(0, r * 0.72);
+      pctx.lineTo(0, -r * 0.35);
+      pctx.stroke();
+      return c;
+    }
+    function makeLeafSprite(size, c1, c2) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const lctx = c.getContext('2d');
+      lctx.translate(size / 2, size / 2);
+      const r = size * 0.4;
+      const grad = lctx.createLinearGradient(-r, -r, r, r);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      lctx.fillStyle = grad;
+      lctx.beginPath();
+      lctx.moveTo(0, -r);
+      lctx.quadraticCurveTo(r * 0.78, -r * 0.12, 0, r);
+      lctx.quadraticCurveTo(-r * 0.78, -r * 0.12, 0, -r);
+      lctx.closePath();
+      lctx.fill();
+      lctx.strokeStyle = 'rgba(255, 245, 232, 0.35)';
+      lctx.lineWidth = 1.2;
+      lctx.beginPath();
+      lctx.moveTo(0, -r * 0.78);
+      lctx.lineTo(0, r * 0.85);
+      lctx.stroke();
+      return c;
+    }
+    function buildAtmosphereSprites() {
+      if (ATM_SPRITES.ready) return;
+      ATM_SPRITES.fireflyGold = makeGlowSprite(64, [
+        [0, 'rgba(255, 252, 235, 1)'],
+        [0.18, 'rgba(253, 230, 138, 0.92)'],
+        [0.45, 'rgba(245, 158, 11, 0.34)'],
+        [1, 'rgba(245, 158, 11, 0)'],
+      ]);
+      ATM_SPRITES.fireflyAmber = makeGlowSprite(64, [
+        [0, 'rgba(255, 247, 237, 1)'],
+        [0.2, 'rgba(251, 191, 36, 0.88)'],
+        [0.5, 'rgba(234, 88, 12, 0.28)'],
+        [1, 'rgba(234, 88, 12, 0)'],
+      ]);
+      ATM_SPRITES.fireflyViolet = makeGlowSprite(64, [
+        [0, 'rgba(245, 243, 255, 1)'],
+        [0.22, 'rgba(196, 181, 253, 0.85)'],
+        [0.52, 'rgba(139, 92, 246, 0.28)'],
+        [1, 'rgba(139, 92, 246, 0)'],
+      ]);
+      ATM_SPRITES.sunMote = makeGlowSprite(48, [
+        [0, 'rgba(255, 248, 228, 0.95)'],
+        [0.28, 'rgba(217, 146, 70, 0.62)'],
+        [0.65, 'rgba(180, 102, 46, 0.2)'],
+        [1, 'rgba(180, 102, 46, 0)'],
+      ]);
+      ATM_SPRITES.sunBokeh = makeGlowSprite(96, [
+        [0, 'rgba(245, 188, 116, 0.42)'],
+        [0.55, 'rgba(212, 132, 68, 0.2)'],
+        [1, 'rgba(212, 132, 68, 0)'],
+      ]);
+      ATM_SPRITES.rainBokehTeal = makeGlowSprite(96, [
+        [0, 'rgba(153, 246, 228, 0.34)'],
+        [0.5, 'rgba(45, 212, 191, 0.14)'],
+        [1, 'rgba(45, 212, 191, 0)'],
+      ]);
+      ATM_SPRITES.rainBokehWarm = makeGlowSprite(96, [
+        [0, 'rgba(253, 224, 152, 0.3)'],
+        [0.52, 'rgba(245, 158, 11, 0.12)'],
+        [1, 'rgba(245, 158, 11, 0)'],
+      ]);
+      ATM_SPRITES.sakuraBokeh = makeGlowSprite(96, [
+        [0, 'rgba(255, 240, 246, 0.56)'],
+        [0.5, 'rgba(244, 143, 177, 0.24)'],
+        [1, 'rgba(244, 143, 177, 0)'],
+      ]);
+      ATM_SPRITES.sakura1 = makeSakuraPetalSprite(48, '#ffd6e5', '#f28eb2', 'rgba(219, 86, 132, 0.32)');
+      ATM_SPRITES.sakura2 = makeSakuraPetalSprite(48, '#fff1f5', '#f7adc7', 'rgba(214, 108, 146, 0.26)');
+      ATM_SPRITES.sakura3 = makeSakuraPetalSprite(48, '#fce0ec', '#e5739b', 'rgba(190, 66, 108, 0.34)');
+      ATM_SPRITES.leafWarm = makeLeafSprite(48, '#d4844a', '#9c4a26');
+      ATM_SPRITES.leafGold = makeLeafSprite(48, '#e0a458', '#b86a32');
+      ATM_SPRITES.ready = true;
+    }
+
+    // Scene state containers
+    let atmW = window.innerWidth, atmH = window.innerHeight;
+    let atmRaf = null, atmLastFrame = 0, atmTime = 0;
+    let atmStars = [], atmMain = [], atmFg = [], atmGlassDrops = [], atmRipples = [], atmShooting = [], atmBokeh = [], atmTrail = [];
+    let atmFlashAlpha = 0, atmNextShootAt = 2.6, atmNextFlashAt = 8.5;
+
+    function getFxDensityScale() {
+      const mobScale = atmW < 768 ? 0.66 : 1;
+      const levelScale = fxLevel === 'vivid' ? 1 : (fxLevel === 'soft' ? 0.55 : 0.28);
+      const powerScale = isLowPowerDevice ? 0.65 : 1;
+      return mobScale * levelScale * powerScale;
+    }
+
+    function initAtmScene() {
+      buildAtmosphereSprites();
+      const w = atmW || window.innerWidth;
+      const h = atmH || window.innerHeight;
+      const scale = getFxDensityScale();
+      atmStars = []; atmMain = []; atmFg = []; atmGlassDrops = []; atmRipples = []; atmShooting = []; atmBokeh = [];
+      atmFlashAlpha = 0;
+
+      if (currentTheme === 'firefly') {
+        // 1. Twinkling starfield
+        const starCount = Math.max(24, Math.round(85 * scale));
+        atmStars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h * 0.78,
+          r: Math.random() * 1.45 + 0.45,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.9 + Math.random() * 2.1,
+          hue: Math.random() < 0.72 ? '#f8fafc' : (Math.random() < 0.5 ? '#fde68a' : '#c4b5fd'),
+        }));
+        // 2. Background fireflies
+        const bgCount = Math.max(14, Math.round(42 * scale));
+        atmMain = Array.from({ length: bgCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 16 + Math.random() * 22,
+          vx: (Math.random() - 0.5) * 20,
+          vy: -(8 + Math.random() * 18),
+          phase: Math.random() * Math.PI * 2,
+          pulseSpeed: 1.3 + Math.random() * 2.2,
+          swayAmp: 12 + Math.random() * 20,
+          swaySpeed: 0.6 + Math.random() * 0.9,
+          sprite: Math.random() < 0.62 ? ATM_SPRITES.fireflyGold : (Math.random() < 0.6 ? ATM_SPRITES.fireflyAmber : ATM_SPRITES.fireflyViolet),
+        }));
+        // 3. Foreground glowing fireflies (drift softly near edges & across view)
+        const fgCount = Math.max(5, Math.round(14 * scale));
+        atmFg = Array.from({ length: fgCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 26 + Math.random() * 26,
+          vx: (Math.random() - 0.5) * 26,
+          vy: -(12 + Math.random() * 20),
+          phase: Math.random() * Math.PI * 2,
+          pulseSpeed: 1.5 + Math.random() * 1.8,
+          swayAmp: 18 + Math.random() * 24,
+          swaySpeed: 0.7 + Math.random() * 0.8,
+          sprite: Math.random() < 0.75 ? ATM_SPRITES.fireflyGold : ATM_SPRITES.fireflyViolet,
+        }));
+        atmNextShootAt = atmTime + 1.8 + Math.random() * 2.6;
+      } else if (currentTheme === 'paper') {
+        // 1. Warm honey bokeh orbs
+        const bokehCount = Math.max(6, Math.round(14 * scale));
+        atmBokeh = Array.from({ length: bokehCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 64 + Math.random() * 96,
+          vx: 4 + Math.random() * 8,
+          vy: -3 + Math.random() * 6,
+          phase: Math.random() * Math.PI * 2,
+          sprite: ATM_SPRITES.sunBokeh,
+        }));
+        // 2. Golden dust motes floating in window sunbeams
+        const moteCount = Math.max(20, Math.round(62 * scale));
+        atmMain = Array.from({ length: moteCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 10 + Math.random() * 18,
+          vx: 8 + Math.random() * 16,
+          vy: -6 + Math.random() * 14,
+          phase: Math.random() * Math.PI * 2,
+          pulseSpeed: 1.0 + Math.random() * 1.8,
+          sprite: ATM_SPRITES.sunMote,
+        }));
+        // 3. Foreground autumn leaves & sunlit sparkles
+        const fgCount = Math.max(6, Math.round(14 * scale));
+        atmFg = Array.from({ length: fgCount }, (_, idx) => {
+          const isLeaf = idx < Math.max(4, Math.round(8 * scale));
+          return {
+            kind: isLeaf ? 'leaf' : 'mote',
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: isLeaf ? (18 + Math.random() * 14) : (16 + Math.random() * 14),
+            vx: isLeaf ? (18 + Math.random() * 24) : (10 + Math.random() * 14),
+            vy: isLeaf ? (18 + Math.random() * 24) : (-8 + Math.random() * 10),
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 1.6,
+            flip: Math.random() * Math.PI * 2,
+            vFlip: 1.1 + Math.random() * 1.5,
+            phase: Math.random() * Math.PI * 2,
+            sprite: isLeaf ? (Math.random() < 0.55 ? ATM_SPRITES.leafWarm : ATM_SPRITES.leafGold) : ATM_SPRITES.sunMote,
+          };
+        });
+      } else if (currentTheme === 'rain') {
+        // 1. Rainy night street-light bokeh
+        const bokehCount = Math.max(8, Math.round(18 * scale));
+        atmBokeh = Array.from({ length: bokehCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 56 + Math.random() * 110,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 5,
+          phase: Math.random() * Math.PI * 2,
+          sprite: Math.random() < 0.65 ? ATM_SPRITES.rainBokehTeal : ATM_SPRITES.rainBokehWarm,
+        }));
+        // 2. Dual-depth rain streaks (far + near)
+        const rainCount = Math.max(42, Math.round(118 * scale));
+        atmMain = Array.from({ length: rainCount }, () => {
+          const near = Math.random() < 0.36;
+          return {
+            x: Math.random() * (w + 140) - 40,
+            y: Math.random() * h,
+            len: near ? (22 + Math.random() * 18) : (11 + Math.random() * 11),
+            speed: near ? (640 + Math.random() * 280) : (340 + Math.random() * 180),
+            wind: near ? -105 : -55,
+            width: near ? 1.45 : 0.9,
+            alpha: near ? (0.34 + Math.random() * 0.24) : (0.14 + Math.random() * 0.14),
+            near,
+          };
+        });
+        // 3. Window glass droplets clinging & slowly sliding down edges
+        const dropCount = Math.max(10, Math.round(28 * scale));
+        atmGlassDrops = Array.from({ length: dropCount }, () => {
+          const onEdge = Math.random() < 0.72;
+          const x = onEdge ? (Math.random() < 0.5 ? Math.random() * (w * 0.18) : w - Math.random() * (w * 0.18)) : Math.random() * w;
+          return {
+            x,
+            y: Math.random() * h,
+            r: 2.2 + Math.random() * 3.4,
+            slideSpeed: 0,
+            slideTimer: Math.random() * 4.5,
+            wobble: Math.random() * Math.PI * 2,
+            alpha: 0.32 + Math.random() * 0.32,
+          };
+        });
+        atmNextFlashAt = atmTime + 6 + Math.random() * 8;
+      } else if (currentTheme === 'sakura') {
+        // 1. Soft spring bokeh glow
+        const bokehCount = Math.max(7, Math.round(15 * scale));
+        atmBokeh = Array.from({ length: bokehCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 70 + Math.random() * 105,
+          vx: 6 + Math.random() * 8,
+          vy: 4 + Math.random() * 6,
+          phase: Math.random() * Math.PI * 2,
+          sprite: ATM_SPRITES.sakuraBokeh,
+        }));
+        const petalSprites = [ATM_SPRITES.sakura1, ATM_SPRITES.sakura2, ATM_SPRITES.sakura3];
+        // 2. Background & mid-layer sakura petals
+        const bgPetalCount = Math.max(20, Math.round(52 * scale));
+        atmMain = Array.from({ length: bgPetalCount }, () => {
+          const depth = 0.45 + Math.random() * 0.65;
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: (12 + Math.random() * 11) * depth,
+            vx: (18 + Math.random() * 24) * depth,
+            vy: (26 + Math.random() * 34) * depth,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 2.1,
+            flip: Math.random() * Math.PI * 2,
+            vFlip: 1.5 + Math.random() * 2.1,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.46 + depth * 0.42,
+            sprite: petalSprites[Math.floor(Math.random() * petalSprites.length)],
+          };
+        });
+        // 3. Foreground cinematic sakura petals drifting across view
+        const fgPetalCount = Math.max(7, Math.round(18 * scale));
+        atmFg = Array.from({ length: fgPetalCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 20 + Math.random() * 15,
+          vx: 30 + Math.random() * 32,
+          vy: 36 + Math.random() * 34,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 2.4,
+          flip: Math.random() * Math.PI * 2,
+          vFlip: 1.8 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.72 + Math.random() * 0.24,
+          sprite: petalSprites[Math.floor(Math.random() * petalSprites.length)],
+        }));
+      }
+    }
+
+    function spawnThemeBurst(theme, cx, cy, count = 26) {
+      if (fxLevel === 'off') return;
+      buildAtmosphereSprites();
+      const cap = isLowPowerDevice ? Math.min(count, 16) : count;
+      const petalSprites = [ATM_SPRITES.sakura1, ATM_SPRITES.sakura2, ATM_SPRITES.sakura3];
+      for (let i = 0; i < cap; i++) {
+        const angle = (Math.PI * 2 * i) / cap + (Math.random() - 0.5) * 0.35;
+        const speed = 55 + Math.random() * 145;
+        if (theme === 'rain') {
+          atmRipples.push({
+            x: cx + (Math.random() - 0.5) * Math.min(atmW * 0.75, 420),
+            y: cy + (Math.random() - 0.5) * Math.min(atmH * 0.55, 280),
+            r: 4,
+            maxR: 34 + Math.random() * 44,
+            alpha: 0.55,
+          });
+          if (i > 10) break;
+        } else {
+          const sprite = theme === 'firefly'
+            ? (i % 3 === 0 ? ATM_SPRITES.fireflyViolet : ATM_SPRITES.fireflyGold)
+            : theme === 'paper'
+              ? (i % 3 === 0 ? ATM_SPRITES.leafGold : ATM_SPRITES.sunMote)
+              : petalSprites[i % petalSprites.length];
+          atmTrail.push({
+            kind: theme === 'sakura' || (theme === 'paper' && i % 3 === 0) ? 'petal' : 'orb',
+            x: cx + (Math.random() - 0.5) * 36,
+            y: cy + (Math.random() - 0.5) * 24,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (theme === 'firefly' ? 28 : 12),
+            size: theme === 'sakura' ? (14 + Math.random() * 12) : (14 + Math.random() * 16),
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 4.5,
+            life: 1,
+            decay: 0.62 + Math.random() * 0.36,
+            sprite,
+          });
+        }
+      }
+      if (atmTrail.length > 90) atmTrail.splice(0, atmTrail.length - 90);
+    }
+
+    // Subtle interactive pointer & click trail (throttled for zero layout/CPU overhead)
+    let lastPointerTrailAt = 0;
+    function emitPointerEffect(x, y, burst = false) {
+      if (fxLevel === 'off' || document.hidden) return;
+      if (prefersReducedMotion && !fxUserOverride) return;
+      buildAtmosphereSprites();
+      if (currentTheme === 'rain') {
+        atmRipples.push({ x, y, r: 3, maxR: burst ? 44 : 26, alpha: burst ? 0.52 : 0.36 });
+        if (atmRipples.length > 36) atmRipples.shift();
+        return;
+      }
+      const n = burst ? (fxLevel === 'vivid' ? 7 : 4) : 1;
+      const petalSprites = [ATM_SPRITES.sakura1, ATM_SPRITES.sakura2, ATM_SPRITES.sakura3];
+      for (let i = 0; i < n; i++) {
+        const isSakura = currentTheme === 'sakura';
+        const isPaper = currentTheme === 'paper';
+        atmTrail.push({
+          kind: isSakura ? 'petal' : 'orb',
+          x: x + (Math.random() - 0.5) * (burst ? 16 : 6),
+          y: y + (Math.random() - 0.5) * (burst ? 16 : 6),
+          vx: (Math.random() - 0.5) * (burst ? 80 : 34) + (isSakura ? 18 : 0),
+          vy: isSakura ? (18 + Math.random() * 34) : (-(18 + Math.random() * 40)),
+          size: isSakura ? (11 + Math.random() * 9) : (12 + Math.random() * 12),
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 4,
+          life: 1,
+          decay: burst ? (0.85 + Math.random() * 0.4) : (1.1 + Math.random() * 0.45),
+          sprite: isSakura
+            ? petalSprites[Math.floor(Math.random() * petalSprites.length)]
+            : isPaper
+              ? ATM_SPRITES.sunMote
+              : (Math.random() < 0.72 ? ATM_SPRITES.fireflyGold : ATM_SPRITES.fireflyViolet),
+        });
+      }
+      if (atmTrail.length > 75) atmTrail.splice(0, atmTrail.length - 75);
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || fxLevel !== 'vivid') return;
+      const now = performance.now();
+      if (now - lastPointerTrailAt < 65) return;
+      lastPointerTrailAt = now;
+      emitPointerEffect(e.clientX, e.clientY, false);
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (fxLevel === 'off') return;
+      emitPointerEffect(e.clientX, e.clientY, true);
+    }, { passive: true });
 
     function resizeAtmCanvas() {
       const width = Math.max(1, window.innerWidth);
       const height = Math.max(1, window.innerHeight);
-      const requestedDpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1 : (width < 768 ? 1.5 : 2));
-      const pixelBudgetDpr = Math.sqrt(3600000 / (width * height));
-      const dpr = Math.max(0.75, Math.min(requestedDpr, pixelBudgetDpr));
-      atmCanvas.width = Math.round(width * dpr);
-      atmCanvas.height = Math.round(height * dpr);
-      atmCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initAtmParticles();
+      atmW = width; atmH = height;
+      const requestedDpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1.25 : 2);
+      const pixelBudgetDpr = Math.sqrt(4200000 / (width * height));
+      const dpr = Math.max(1, Math.min(requestedDpr, pixelBudgetDpr));
+      [
+        [atmCanvas, atmCtx],
+        [atmFgCanvas, atmFgCtx],
+      ].forEach(([cv, cx]) => {
+        cv.width = Math.round(width * dpr);
+        cv.height = Math.round(height * dpr);
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+      initAtmScene();
+      if (fxLevel === 'off' || (prefersReducedMotion && !fxUserOverride)) {
+        renderAtmosphereFrame(0, true);
+      }
     }
 
-    function animateAtmosphere() {
-      if (document.hidden || prefersReducedMotion) { atmRaf = null; return; }
-      const w = window.innerWidth, h = window.innerHeight;
+    function drawRotatedSprite(ctx2d, sprite, x, y, size, rot, flipCos, alpha) {
+      ctx2d.save();
+      ctx2d.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx2d.translate(x, y);
+      ctx2d.rotate(rot);
+      ctx2d.scale(1, Math.max(0.24, Math.abs(flipCos)));
+      ctx2d.drawImage(sprite, -size / 2, -size / 2, size, size);
+      ctx2d.restore();
+    }
+
+    function renderAtmosphereFrame(dt, isStatic = false) {
+      const w = atmW, h = atmH;
       atmCtx.clearRect(0, 0, w, h);
+      atmFgCtx.clearRect(0, 0, w, h);
+
       if (currentTheme === 'firefly') {
-        atmParticles.forEach((p) => {
-          p.phase += 0.02; p.x += p.vx + Math.sin(p.phase) * 0.22; p.y -= p.vy * 0.4;
-          if (p.y < -10) p.y = h + 10; if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
-          atmCtx.globalAlpha = 0.18 + ((Math.sin(p.phase * 1.4) + 1) * 0.5) * 0.58;
-          atmCtx.fillStyle = '#fde68a'; atmCtx.beginPath(); atmCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); atmCtx.fill();
-        });
+        // 1. Flowing ambient aurora ribbons in night sky
+        const ribbonY = h * 0.22;
+        const grad = atmCtx.createLinearGradient(0, 0, w, h * 0.42);
+        grad.addColorStop(0, 'rgba(99, 102, 241, 0.08)');
+        grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.09)');
+        grad.addColorStop(1, 'rgba(245, 158, 11, 0.06)');
+        atmCtx.save();
+        atmCtx.fillStyle = grad;
+        atmCtx.beginPath();
+        atmCtx.moveTo(0, 0);
+        atmCtx.lineTo(w, 0);
+        atmCtx.lineTo(w, ribbonY + Math.sin(atmTime * 0.35 + 1.4) * 34);
+        atmCtx.bezierCurveTo(
+          w * 0.68, ribbonY + Math.cos(atmTime * 0.42) * 48,
+          w * 0.32, ribbonY - Math.sin(atmTime * 0.38) * 42,
+          0, ribbonY + Math.cos(atmTime * 0.3) * 28
+        );
+        atmCtx.closePath();
+        atmCtx.fill();
+        atmCtx.restore();
+
+        // 2. Twinkling starfield
+        for (let i = 0; i < atmStars.length; i++) {
+          const s = atmStars[i];
+          if (!isStatic) s.phase += s.speed * dt;
+          const tw = 0.24 + ((Math.sin(s.phase) + 1) * 0.5) * 0.72;
+          atmCtx.globalAlpha = tw;
+          atmCtx.fillStyle = s.hue;
+          atmCtx.beginPath();
+          atmCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          atmCtx.fill();
+        }
         atmCtx.globalAlpha = 1;
+
+        // 3. Occasional shooting stars
+        if (!isStatic && fxLevel !== 'off' && atmTime >= atmNextShootAt) {
+          atmNextShootAt = atmTime + (fxLevel === 'vivid' ? 3.2 + Math.random() * 4.5 : 6.5 + Math.random() * 6);
+          atmShooting.push({
+            x: w * (0.18 + Math.random() * 0.72),
+            y: h * (0.04 + Math.random() * 0.24),
+            vx: -(360 + Math.random() * 220),
+            vy: 150 + Math.random() * 110,
+            len: 75 + Math.random() * 65,
+            life: 1,
+          });
+        }
+        for (let i = atmShooting.length - 1; i >= 0; i--) {
+          const st = atmShooting[i];
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          st.life -= dt * 1.45;
+          if (st.life <= 0) { atmShooting.splice(i, 1); continue; }
+          const mag = Math.hypot(st.vx, st.vy) || 1;
+          const tx = st.x - (st.vx / mag) * st.len;
+          const ty = st.y - (st.vy / mag) * st.len;
+          const sg = atmCtx.createLinearGradient(st.x, st.y, tx, ty);
+          sg.addColorStop(0, `rgba(255, 251, 235, ${st.life * 0.92})`);
+          sg.addColorStop(0.35, `rgba(253, 230, 138, ${st.life * 0.52})`);
+          sg.addColorStop(1, 'rgba(253, 230, 138, 0)');
+          atmCtx.strokeStyle = sg;
+          atmCtx.lineWidth = 1.9;
+          atmCtx.lineCap = 'round';
+          atmCtx.beginPath();
+          atmCtx.moveTo(st.x, st.y);
+          atmCtx.lineTo(tx, ty);
+          atmCtx.stroke();
+        }
+
+        // 4. Background & Foreground glowing fireflies
+        const drawFireflyLayer = (list, targetCtx, alphaBoost) => {
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            if (!isStatic) {
+              p.phase += p.pulseSpeed * dt;
+              p.x += (p.vx + Math.sin(atmTime * p.swaySpeed + p.phase) * p.swayAmp) * dt;
+              p.y += p.vy * dt;
+              if (p.y < -30) { p.y = h + 28; p.x = Math.random() * w; }
+              if (p.x < -30) p.x = w + 28;
+              if (p.x > w + 30) p.x = -28;
+            }
+            const glow = 0.28 + ((Math.sin(p.phase) + 1) * 0.5) * 0.72;
+            const sz = p.size * (0.85 + glow * 0.25);
+            targetCtx.globalAlpha = Math.min(1, glow * alphaBoost);
+            targetCtx.drawImage(p.sprite, p.x - sz / 2, p.y - sz / 2, sz, sz);
+          }
+          targetCtx.globalAlpha = 1;
+        };
+        drawFireflyLayer(atmMain, atmCtx, 0.92);
+        drawFireflyLayer(atmFg, atmFgCtx, 0.78);
       } else if (currentTheme === 'paper') {
-        atmParticles.forEach((p) => {
-          p.phase += 0.014; p.x += 0.15 + Math.sin(p.phase) * 0.12; p.y += 0.1;
-          if (p.y > h + 10) p.y = -10; if (p.x > w + 10) p.x = -10;
-          atmCtx.fillStyle = `rgba(184, 110, 58, ${0.1 + Math.sin(p.phase) * 0.06})`;
-          atmCtx.beginPath(); atmCtx.arc(p.x, p.y, p.r * 1.1, 0, Math.PI * 2); atmCtx.fill();
-        });
+        // 1. Diagonal warm afternoon sunbeams
+        atmCtx.save();
+        for (let b = 0; b < 4; b++) {
+          const sway = Math.sin(atmTime * 0.28 + b * 1.6) * 28;
+          const bx = w * (0.04 + b * 0.24) + sway;
+          const bw = w * (0.11 + (b % 2) * 0.05);
+          const beamGrad = atmCtx.createLinearGradient(bx, 0, bx + w * 0.24, h * 0.88);
+          beamGrad.addColorStop(0, 'rgba(255, 241, 214, 0.26)');
+          beamGrad.addColorStop(0.55, 'rgba(232, 178, 108, 0.10)');
+          beamGrad.addColorStop(1, 'rgba(232, 178, 108, 0)');
+          atmCtx.fillStyle = beamGrad;
+          atmCtx.beginPath();
+          atmCtx.moveTo(bx, 0);
+          atmCtx.lineTo(bx + bw, 0);
+          atmCtx.lineTo(bx + bw + w * 0.28, h);
+          atmCtx.lineTo(bx + w * 0.16, h);
+          atmCtx.closePath();
+          atmCtx.fill();
+        }
+        atmCtx.restore();
+
+        // 2. Warm honey bokeh orbs
+        for (let i = 0; i < atmBokeh.length; i++) {
+          const b = atmBokeh[i];
+          if (!isStatic) {
+            b.phase += dt * 0.65;
+            b.x += b.vx * dt;
+            b.y += (b.vy + Math.sin(b.phase) * 5) * dt;
+            if (b.x > w + b.size) b.x = -b.size;
+            if (b.y < -b.size) b.y = h + b.size;
+            if (b.y > h + b.size) b.y = -b.size;
+          }
+          atmCtx.globalAlpha = 0.42 + ((Math.sin(b.phase) + 1) * 0.5) * 0.34;
+          atmCtx.drawImage(b.sprite, b.x - b.size / 2, b.y - b.size / 2, b.size, b.size);
+        }
+
+        // 3. Soft warm coffee/tea steam wisps rising from bottom
+        atmCtx.save();
+        for (let s = 0; s < 3; s++) {
+          const sx = w * (0.2 + s * 0.3);
+          const steamGrad = atmCtx.createLinearGradient(sx, h, sx, h * 0.48);
+          steamGrad.addColorStop(0, 'rgba(255, 250, 242, 0.16)');
+          steamGrad.addColorStop(0.6, 'rgba(255, 250, 242, 0.06)');
+          steamGrad.addColorStop(1, 'rgba(255, 250, 242, 0)');
+          atmCtx.strokeStyle = steamGrad;
+          atmCtx.lineWidth = 34;
+          atmCtx.lineCap = 'round';
+          atmCtx.beginPath();
+          atmCtx.moveTo(sx + Math.sin(atmTime * 0.45 + s) * 20, h + 10);
+          atmCtx.bezierCurveTo(
+            sx - 36 + Math.cos(atmTime * 0.5 + s) * 24, h * 0.82,
+            sx + 38 + Math.sin(atmTime * 0.4 + s) * 24, h * 0.66,
+            sx + Math.cos(atmTime * 0.35 + s) * 18, h * 0.48
+          );
+          atmCtx.stroke();
+        }
+        atmCtx.restore();
+
+        // 4. Golden dust motes
+        for (let i = 0; i < atmMain.length; i++) {
+          const p = atmMain[i];
+          if (!isStatic) {
+            p.phase += p.pulseSpeed * dt;
+            p.x += (p.vx + Math.sin(p.phase) * 8) * dt;
+            p.y += (p.vy + Math.cos(p.phase * 0.8) * 6) * dt;
+            if (p.x > w + 24) p.x = -24;
+            if (p.y > h + 24) p.y = -24;
+            if (p.y < -24) p.y = h + 24;
+          }
+          atmCtx.globalAlpha = 0.36 + ((Math.sin(p.phase) + 1) * 0.5) * 0.54;
+          atmCtx.drawImage(p.sprite, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        }
+        atmCtx.globalAlpha = 1;
+
+        // 5. Foreground gentle autumn leaves & motes
+        for (let i = 0; i < atmFg.length; i++) {
+          const f = atmFg[i];
+          if (!isStatic) {
+            f.phase += dt * 1.1;
+            f.x += (f.vx + Math.sin(f.phase) * 14) * dt;
+            f.y += f.vy * dt;
+            f.rot += f.vRot * dt;
+            f.flip += f.vFlip * dt;
+            if (f.y > h + 30) { f.y = -28; f.x = Math.random() * w * 0.85; }
+            if (f.x > w + 30) { f.x = -28; f.y = Math.random() * h * 0.85; }
+            if (f.y < -30) f.y = h + 28;
+          }
+          if (f.kind === 'leaf') {
+            drawRotatedSprite(atmFgCtx, f.sprite, f.x, f.y, f.size, f.rot, Math.cos(f.flip), 0.72);
+          } else {
+            atmFgCtx.globalAlpha = 0.32 + ((Math.sin(f.phase * 1.3) + 1) * 0.5) * 0.42;
+            atmFgCtx.drawImage(f.sprite, f.x - f.size / 2, f.y - f.size / 2, f.size, f.size);
+          }
+        }
+        atmFgCtx.globalAlpha = 1;
       } else if (currentTheme === 'rain') {
-        atmCtx.strokeStyle = 'rgba(153, 246, 228, 0.22)'; atmCtx.lineWidth = 1.1;
-        atmParticles.forEach((p) => {
-          p.y += p.vy * 8 + 4; p.x -= 0.6;
-          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-          atmCtx.beginPath(); atmCtx.moveTo(p.x, p.y); atmCtx.lineTo(p.x - 2, p.y + 13); atmCtx.stroke();
-        });
+        // 1. Soft distant rainy cloud sheen
+        if (!isStatic && fxLevel === 'vivid' && atmTime >= atmNextFlashAt) {
+          atmNextFlashAt = atmTime + 9 + Math.random() * 11;
+          atmFlashAlpha = 0.095;
+        }
+        if (atmFlashAlpha > 0.002) {
+          atmCtx.fillStyle = `rgba(186, 230, 253, ${atmFlashAlpha})`;
+          atmCtx.fillRect(0, 0, w, h);
+          if (!isStatic) atmFlashAlpha = Math.max(0, atmFlashAlpha - dt * 0.24);
+        }
+
+        // 2. Blurry night city bokeh
+        for (let i = 0; i < atmBokeh.length; i++) {
+          const b = atmBokeh[i];
+          if (!isStatic) {
+            b.phase += dt * 0.5;
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            if (b.x < -b.size) b.x = w + b.size;
+            if (b.x > w + b.size) b.x = -b.size;
+            if (b.y < -b.size) b.y = h + b.size;
+            if (b.y > h + b.size) b.y = -b.size;
+          }
+          atmCtx.globalAlpha = 0.42 + ((Math.sin(b.phase) + 1) * 0.5) * 0.35;
+          atmCtx.drawImage(b.sprite, b.x - b.size / 2, b.y - b.size / 2, b.size, b.size);
+        }
+        atmCtx.globalAlpha = 1;
+
+        // 3. Multi-depth diagonal rain streaks
+        atmCtx.lineCap = 'round';
+        for (let i = 0; i < atmMain.length; i++) {
+          const r = atmMain[i];
+          if (!isStatic) {
+            r.y += r.speed * dt;
+            r.x += r.wind * dt;
+            if (r.y > h + 30 || r.x < -50) {
+              if (r.near && Math.random() < 0.14 && atmRipples.length < 28) {
+                atmRipples.push({ x: Math.max(12, Math.min(w - 12, r.x)), y: h - 10 - Math.random() * 60, r: 2, maxR: 18 + Math.random() * 18, alpha: 0.36 });
+              }
+              r.y = -20 - Math.random() * 40;
+              r.x = Math.random() * (w + 160);
+            }
+          }
+          const dx = (r.wind / r.speed) * r.len;
+          atmCtx.strokeStyle = r.near ? `rgba(186, 250, 244, ${r.alpha})` : `rgba(148, 226, 232, ${r.alpha})`;
+          atmCtx.lineWidth = r.width;
+          atmCtx.beginPath();
+          atmCtx.moveTo(r.x, r.y);
+          atmCtx.lineTo(r.x + dx, r.y + r.len);
+          atmCtx.stroke();
+        }
+
+        // 4. Foreground window glass droplets clinging & slowly sliding down
+        for (let i = 0; i < atmGlassDrops.length; i++) {
+          const d = atmGlassDrops[i];
+          if (!isStatic) {
+            d.slideTimer -= dt;
+            if (d.slideTimer <= 0) {
+              if (d.slideSpeed === 0) {
+                d.slideSpeed = 28 + Math.random() * 54;
+                d.slideTimer = 0.8 + Math.random() * 1.4;
+              } else {
+                d.slideSpeed = 0;
+                d.slideTimer = 2.2 + Math.random() * 4.2;
+              }
+            }
+            if (d.slideSpeed > 0) {
+              d.y += d.slideSpeed * dt;
+              d.x += Math.sin(atmTime * 4 + d.wobble) * 6 * dt;
+              if (d.y > h + 16) {
+                d.y = -12;
+                const onEdge = Math.random() < 0.72;
+                d.x = onEdge ? (Math.random() < 0.5 ? Math.random() * (w * 0.18) : w - Math.random() * (w * 0.18)) : Math.random() * w;
+              }
+            }
+          }
+          // Trail behind sliding droplet
+          if (d.slideSpeed > 0) {
+            atmFgCtx.strokeStyle = `rgba(186, 246, 242, ${d.alpha * 0.32})`;
+            atmFgCtx.lineWidth = Math.max(1, d.r * 0.45);
+            atmFgCtx.beginPath();
+            atmFgCtx.moveTo(d.x, d.y - d.r * 5);
+            atmFgCtx.lineTo(d.x, d.y);
+            atmFgCtx.stroke();
+          }
+          // Glass bead + crisp highlight
+          atmFgCtx.fillStyle = `rgba(165, 243, 252, ${d.alpha * 0.36})`;
+          atmFgCtx.beginPath();
+          atmFgCtx.ellipse(d.x, d.y, d.r * 0.85, d.r * 1.15, 0, 0, Math.PI * 2);
+          atmFgCtx.fill();
+          atmFgCtx.strokeStyle = `rgba(224, 252, 250, ${d.alpha * 0.68})`;
+          atmFgCtx.lineWidth = 0.8;
+          atmFgCtx.stroke();
+          atmFgCtx.fillStyle = `rgba(255, 255, 255, ${d.alpha * 0.9})`;
+          atmFgCtx.beginPath();
+          atmFgCtx.arc(d.x - d.r * 0.25, d.y - d.r * 0.32, Math.max(0.7, d.r * 0.26), 0, Math.PI * 2);
+          atmFgCtx.fill();
+        }
+
+        // 5. Concentric water ripples
+        for (let i = atmRipples.length - 1; i >= 0; i--) {
+          const rp = atmRipples[i];
+          if (!isStatic) {
+            rp.r += 34 * dt;
+            rp.alpha -= 0.48 * dt;
+          }
+          if (rp.alpha <= 0.01 || rp.r >= rp.maxR) { atmRipples.splice(i, 1); continue; }
+          atmFgCtx.strokeStyle = `rgba(153, 246, 228, ${rp.alpha})`;
+          atmFgCtx.lineWidth = 1.25;
+          atmFgCtx.beginPath();
+          atmFgCtx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.56, 0, 0, Math.PI * 2);
+          atmFgCtx.stroke();
+        }
       } else if (currentTheme === 'sakura') {
-        atmParticles.forEach((p) => {
-          p.phase += 0.018; p.x += Math.sin(p.phase) * 0.5 + 0.3; p.y += p.vy * 1.05 + 0.35; p.rot += p.vRot;
-          if (p.y > h + 15) { p.y = -15; p.x = Math.random() * w; } if (p.x > w + 15) p.x = -15;
-          atmCtx.save(); atmCtx.translate(p.x, p.y); atmCtx.rotate(p.rot);
-          atmCtx.fillStyle = 'rgba(244, 143, 177, 0.5)';
-          atmCtx.beginPath(); atmCtx.ellipse(0, 0, p.r * 1.75, p.r * 0.85, 0, 0, Math.PI * 2); atmCtx.fill();
-          atmCtx.restore();
-        });
+        // 1. Soft spring bokeh orbs
+        for (let i = 0; i < atmBokeh.length; i++) {
+          const b = atmBokeh[i];
+          if (!isStatic) {
+            b.phase += dt * 0.55;
+            b.x += b.vx * dt;
+            b.y += (b.vy + Math.sin(b.phase) * 5) * dt;
+            if (b.x > w + b.size) b.x = -b.size;
+            if (b.y > h + b.size) b.y = -b.size;
+          }
+          atmCtx.globalAlpha = 0.46 + ((Math.sin(b.phase) + 1) * 0.5) * 0.32;
+          atmCtx.drawImage(b.sprite, b.x - b.size / 2, b.y - b.size / 2, b.size, b.size);
+        }
+        atmCtx.globalAlpha = 1;
+
+        // Organic spring wind gust wave
+        const windGust = Math.sin(atmTime * 0.55) * 26 + Math.sin(atmTime * 1.25) * 12;
+
+        // 2. Background & Mid sakura petals
+        const drawPetalLayer = (list, targetCtx, windMul) => {
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            if (!isStatic) {
+              p.phase += dt * 1.4;
+              p.rot += p.vRot * dt;
+              p.flip += p.vFlip * dt;
+              p.x += (p.vx + windGust * windMul + Math.sin(p.phase) * 16) * dt;
+              p.y += (p.vy + Math.cos(p.phase * 0.7) * 8) * dt;
+              if (p.y > h + 30) { p.y = -28; p.x = Math.random() * w; }
+              if (p.x > w + 34) { p.x = -30; p.y = Math.random() * h; }
+              if (p.x < -34) { p.x = w + 30; }
+            }
+            drawRotatedSprite(targetCtx, p.sprite, p.x, p.y, p.size, p.rot, Math.cos(p.flip), p.alpha);
+          }
+        };
+        drawPetalLayer(atmMain, atmCtx, 0.75);
+        drawPetalLayer(atmFg, atmFgCtx, 1.15);
       }
+
+      // Interactive pointer & theme-burst particles (rendered on foreground canvas)
+      for (let i = atmTrail.length - 1; i >= 0; i--) {
+        const t = atmTrail[i];
+        if (!isStatic) {
+          t.x += t.vx * dt;
+          t.y += t.vy * dt;
+          t.vx *= Math.pow(0.28, dt);
+          if (t.kind === 'petal') t.vy += 42 * dt;
+          else t.vy *= Math.pow(0.45, dt);
+          t.rot += t.vRot * dt;
+          t.life -= t.decay * dt;
+        }
+        if (t.life <= 0.02) { atmTrail.splice(i, 1); continue; }
+        if (t.kind === 'petal') {
+          drawRotatedSprite(atmFgCtx, t.sprite, t.x, t.y, t.size * (0.7 + t.life * 0.35), t.rot, Math.cos(t.rot * 1.3), t.life * 0.9);
+        } else {
+          const sz = t.size * (0.55 + t.life * 0.55);
+          atmFgCtx.globalAlpha = t.life * 0.92;
+          atmFgCtx.drawImage(t.sprite, t.x - sz / 2, t.y - sz / 2, sz, sz);
+        }
+      }
+      atmFgCtx.globalAlpha = 1;
+    }
+
+    function animateAtmosphere(now = performance.now()) {
+      const motionBlocked = document.hidden || fxLevel === 'off' || (prefersReducedMotion && !fxUserOverride);
+      if (motionBlocked) {
+        atmRaf = null;
+        if (!document.hidden) renderAtmosphereFrame(0, true);
+        return;
+      }
+      const dt = atmLastFrame ? Math.min(0.05, Math.max(0.004, (now - atmLastFrame) / 1000)) : 0.016;
+      atmLastFrame = now;
+      atmTime += dt;
+      renderAtmosphereFrame(dt, false);
       atmRaf = requestAnimationFrame(animateAtmosphere);
     }
+
+    function ensureAtmosphereRunning() {
+      if (document.hidden || fxLevel === 'off' || (prefersReducedMotion && !fxUserOverride)) {
+        if (!document.hidden) renderAtmosphereFrame(0, true);
+        return;
+      }
+      if (!atmRaf) {
+        atmLastFrame = performance.now();
+        atmRaf = requestAnimationFrame(animateAtmosphere);
+      }
+    }
+
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden || prefersReducedMotion) {
+      if (document.hidden) {
         if (atmRaf) cancelAnimationFrame(atmRaf);
         atmRaf = null;
         return;
       }
-      if (!atmRaf) animateAtmosphere();
+      ensureAtmosphereRunning();
     });
     if (motionPreferenceQuery) {
       const onMotionPreferenceChange = (event) => {
         prefersReducedMotion = !!event.matches;
         document.documentElement.dataset.reducedMotion = String(prefersReducedMotion);
-        if (prefersReducedMotion) {
+        if (prefersReducedMotion && !fxUserOverride) {
           if (atmRaf) cancelAnimationFrame(atmRaf);
           atmRaf = null;
-        } else if (!document.hidden && !atmRaf) {
-          animateAtmosphere();
+          renderAtmosphereFrame(0, true);
+        } else {
+          ensureAtmosphereRunning();
         }
       };
       if (typeof motionPreferenceQuery.addEventListener === 'function') motionPreferenceQuery.addEventListener('change', onMotionPreferenceChange);
@@ -5380,7 +6247,8 @@
         b.setAttribute('aria-pressed', String(act));
         b.className = `theme-btn header-theme-btn text-xs font-semibold transition-all ${act ? 'accent-pill' : 'text-sec hover:opacity-100'}`;
       });
-      initAtmParticles();
+      initAtmScene();
+      ensureAtmosphereRunning();
     }
 
     function setTheme(name, animate = true) {
@@ -5395,7 +6263,8 @@
         requestAnimationFrame(() => root.classList.remove('theme-switching'));
       };
 
-      if (animate && !prefersReducedMotion && !document.hidden && typeof document.startViewTransition === 'function') {
+      const allowTransition = animate && !document.hidden && (!prefersReducedMotion || fxUserOverride) && typeof document.startViewTransition === 'function';
+      if (allowTransition) {
         try {
           const transition = document.startViewTransition(() => {
             root.classList.add('theme-switching');
@@ -5411,7 +6280,16 @@
         commitWithoutFlash();
       }
 
-      if (animate) AudioStudio.softTap(260);
+      if (animate) {
+        AudioStudio.softTap(260);
+        // Bùng nổ hạt đặc trưng của theme mới để chuyển cảnh thêm sống động
+        const btn = document.querySelector(`[data-theme-btn="${name}"]`);
+        const rect = btn ? btn.getBoundingClientRect() : null;
+        const bx = rect && rect.width ? rect.left + rect.width / 2 : window.innerWidth * 0.5;
+        const by = rect && rect.height ? rect.top + rect.height + 16 : window.innerHeight * 0.25;
+        spawnThemeBurst(name, bx, by, fxLevel === 'vivid' ? 30 : 14);
+        ensureAtmosphereRunning();
+      }
     }
 
     /* =========================================================================
@@ -7837,6 +8715,7 @@
         exportedAt: new Date().toISOString(),
         data: {
           theme: currentTheme,
+          fxLevel,
           pomoSettings,
           pomoState: getPomoStateSnapshot(),
           dailyPomoStats,
@@ -7878,6 +8757,12 @@
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid backup');
           const d = parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data) ? parsed.data : parsed;
+          if (d.fxLevel && VALID_FX_LEVELS.includes(d.fxLevel)) {
+            fxLevel = d.fxLevel;
+            fxUserOverride = true;
+            safeStorageWrite(FX_STORAGE_KEY, fxLevel);
+            applyFxLevelUI();
+          }
           if (d.theme && VALID_THEMES.includes(d.theme)) setTheme(d.theme, false);
           if (d.pomoSettings && typeof d.pomoSettings === 'object' && !Array.isArray(d.pomoSettings)) {
             safeStorageWrite('tcx_pomo_settings_v1', JSON.stringify(d.pomoSettings));
@@ -7937,10 +8822,11 @@
     }
 
     function initializeTiemCamXuc() {
+      resolveInitialFxLevel();
       const savedTheme = safeStorageRead('tcx_theme_v3', 'firefly') || 'firefly';
       setTheme(savedTheme, false);
       resizeAtmCanvas();
-      if (!prefersReducedMotion) animateAtmosphere();
+      ensureAtmosphereRunning();
 
       initNavScroller();
       initGreeting();

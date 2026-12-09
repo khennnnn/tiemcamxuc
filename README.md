@@ -140,3 +140,16 @@ Lưu ý: âm thanh được tổng hợp ngay trong trình duyệt. Nếu nghe t
 - **Mở rộng Quẻ Hôm Nay & Lời Vui Đổi Gió:** nâng kho Quẻ từ 24 lên **40 quẻ** (bổ sung thêm mục **Giờ đẹp** trên lá bài và cơ chế rút không trùng lặp), nâng Lời Vui Đổi Gió lên **50 câu** có duyên, gần gũi.
 - **Nâng cấp Văn Mẫu Hủy Kèo thực tế & đúng vai vế:** giữ nguyên đầy đủ 4 đối tượng, 4 tình huống và thanh chỉnh 1–10; viết lại toàn bộ thành **192 mẫu lời nhắn** tách riêng từng cặp `người nhận × tình huống × sắc thái`, chuẩn xưng hô (`em`/`anh-chị`/`thầy-cô`/`mình-bạn`), tự nhiên, duyên dáng và gửi thật được ngay.
 - **Service Worker:** nâng cache lên `v10` để trình duyệt cập nhật trọn gói mới.
+
+## Khôi phục & nâng cấp toàn diện hiệu ứng không gian đa tầng 60fps (09/12/2026 — bản v11)
+
+- **Sửa nguyên nhân khiến hiệu ứng nền bị mờ/biến mất:**
+  - Siết điều kiện kích hoạt chế độ `lite` (chỉ áp dụng cho máy thật sự yếu `<= 2GB RAM` / `<= 2 nhân CPU` thay vì ẩn hiệu ứng trên phần lớn laptop/điện thoại 4 nhân).
+  - Nâng tầng nền `#atmosphere-canvas` lên `z-index: 2` (trên lớp hạt giấy `body::before`) và bổ sung tầng tiền cảnh mềm `#atmosphere-fg-canvas` (`z-index: 35`, `pointer-events: none`) để hiệu ứng không bị che khuất bởi các thẻ nội dung mà vẫn giữ độ dễ đọc.
+  - Thêm nút **🪄 Hiệu ứng không gian** ngay trên thanh trên cùng (chuyển nhanh 3 mức: **Rực rỡ / Dịu nhẹ / Tĩnh**, lưu vào `localStorage` và đi kèm sao lưu JSON).
+- **Hiệu ứng đa tầng đặc trưng cho từng chủ đề (tối ưu 60fps bằng Offscreen Sprite Cache + Delta-Time):**
+  - **✨ Đêm Đom Đóm:** bầu trời sao lấp lánh, dải cực quang trôi mềm, đom đóm 2 tầng hào quang vàng – hổ phách – tím, sao băng ngẫu nhiên và vệt bụi sao theo chuột/chạm.
+  - **☕ Quán Cà Phê Giấy:** 4 dải nắng chiều nghiêng đung đưa, làn khói trà/cà phê bay nhẹ, bokeh mật ong, bụi nắng vàng và lá thu xoay trôi ở tầng trước.
+  - **🌧️ Cửa Sổ Mưa:** ánh đèn phố bokeh nhòe, mưa rơi 2 chiều sâu, tia sáng mây xa cực dịu, giọt nước trong suốt bám & trượt trên kính cửa sổ và gợn sóng nước lan tỏa khi chạm.
+  - **🌸 Gió Hoa Anh Đào:** cánh hoa anh đào vẽ chuẩn dáng có khía chữ V lật 3D theo từng đợt gió xuân đa tầng, bokeh hồng phấn và cánh hoa tung nhẹ khi tương tác.
+- **Chuyển cảnh & hoàn thiện bề mặt:** thêm đợt bùng nổ hạt đặc trưng khi đổi theme, thêm ánh sáng lướt mềm khi rê chuột vào các thẻ Trang chủ, làm nền thẻ 2 chủ đề sáng thoáng nhẹ hơn để ánh nắng và hoa anh đào hiện rõ phía sau; nâng Service Worker lên `v11`.
