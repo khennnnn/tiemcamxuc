@@ -674,6 +674,9 @@
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .grid-cols-6 {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -2741,6 +2744,78 @@
     .home-feature-cta { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent-text); font-size: 0.78rem; font-weight: 800; }
     .home-feature-card:hover .home-feature-cta { gap: 0.55rem; }
 
+    /* Minh họa vector nội tuyến (tự hòa màu theo 4 theme, sắc nét offline) */
+    .hero-art-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 124px;
+      height: 92px;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 65%),
+                  radial-gradient(circle at 78% 75%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 65%),
+                  var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .wheel-stage-ring {
+      position: relative;
+      padding: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 45%, var(--border-subtle)), color-mix(in srgb, var(--accent-2) 38%, var(--border-subtle)));
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    #wheel-canvas {
+      display: block;
+      image-rendering: auto;
+    }
+    .tarot-art-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+    .tarot-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(253, 230, 138, 0.45);
+      pointer-events: none;
+    }
+    .tarot-corner-tl { top: 12px; left: 12px; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 6px; }
+    .tarot-corner-tr { top: 12px; right: 12px; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 6px; }
+    .tarot-corner-bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 6px; }
+    .tarot-corner-br { bottom: 12px; right: 12px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 6px; }
+    .quote-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid color-mix(in srgb, var(--border-hover) 65%, transparent);
+    }
+    .wheel-dish-badge {
+      position: relative;
+      width: 4.25rem;
+      height: 4.25rem;
+      border-radius: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 26%, transparent), var(--accent-soft));
+      border: 1px solid var(--border-hover);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
     /* Header gọn 1 hàng trên Desktop & kính mờ chống lộ chữ khi cuộn */
     .site-header {
       background: var(--bg-header);
@@ -3012,16 +3087,44 @@
     <section id="view-home" class="view-section space-y-6">
       <div class="surface-card p-5 sm:p-7 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-pill text-xs font-semibold">
-              <span id="time-greeting-icon">🌙</span>
-              <span id="time-greeting-text">Chào buổi tối yên bình</span>
+          <div class="flex items-center gap-4 min-w-0">
+            <!-- Minh họa góc nhỏ thư giãn (SVG nội tuyến thích ứng 4 chủ đề) -->
+            <div class="hero-art-card hidden sm:flex" aria-hidden="true">
+              <svg viewBox="0 0 124 92" width="124" height="92" fill="none">
+                <defs>
+                  <linearGradient id="tcxHeroMoon" x1="18" y1="12" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--accent)"/>
+                    <stop offset="100%" stop-color="var(--accent-2)"/>
+                  </linearGradient>
+                </defs>
+                <!-- Trăng & sao nhỏ -->
+                <path d="M35 16a14 14 0 1 0 13 19.5A11.5 11.5 0 1 1 35 16Z" fill="url(#tcxHeroMoon)" opacity="0.92"/>
+                <circle cx="52" cy="18" r="2.2" fill="var(--accent-text)" opacity="0.85"/>
+                <circle cx="96" cy="20" r="1.8" fill="var(--accent-text)" opacity="0.7"/>
+                <circle cx="106" cy="34" r="1.4" fill="var(--accent)" opacity="0.75"/>
+                <!-- Khói trà nhẹ -->
+                <path d="M74 42c-2-5 3-7 1-12" stroke="var(--accent-text)" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+                <path d="M82 40c-2-5 3-7 1-12" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+                <!-- Cuốn sách mở -->
+                <path d="M18 68c9-4 18-4 26 0 8-4 17-4 26 0v7c-9-4-18-4-26 0-8-4-17-4-26 0v-7Z" fill="var(--bg-card-solid)" stroke="var(--border-hover)" stroke-width="1.4"/>
+                <path d="M44 68v7" stroke="var(--border-hover)" stroke-width="1.2"/>
+                <!-- Tách trà ấm -->
+                <rect x="68" y="47" width="24" height="19" rx="7" fill="url(#tcxHeroMoon)" opacity="0.9"/>
+                <path d="M92 51h4a4 4 0 0 1 0 8h-4" stroke="var(--accent-text)" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="80" cy="68" rx="16" ry="3.2" fill="var(--border-hover)" opacity="0.5"/>
+              </svg>
             </div>
-            <h1 class="theme-heading text-2xl sm:text-3xl font-bold tracking-tight">Hôm nay lòng bạn thế nào?</h1>
-            <p class="text-xs sm:text-sm text-sec max-w-xl">Ghé vào Tiệm ngồi nghỉ một chút, bật bản nhạc hợp tâm trạng và chọn góc nhỏ bạn cần ngay lúc này nhé.</p>
+            <div class="space-y-1.5 min-w-0">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-pill text-xs font-semibold">
+                <span id="time-greeting-icon">🌙</span>
+                <span id="time-greeting-text">Chào buổi tối yên bình</span>
+              </div>
+              <h1 class="theme-heading text-2xl sm:text-3xl font-bold tracking-tight">Hôm nay lòng bạn thế nào?</h1>
+              <p class="text-xs sm:text-sm text-sec max-w-xl">Ghé vào Tiệm ngồi nghỉ một chút, bật bản nhạc hợp tâm trạng và chọn góc nhỏ bạn cần ngay lúc này nhé.</p>
+            </div>
           </div>
 
-          <button onclick="AudioStudio.togglePlay()" class="surface-soft hover:opacity-90 active:scale-95 px-4 py-3 rounded-2xl flex items-center gap-3 self-start md:self-center transition-all min-h-[48px]">
+          <button type="button" onclick="AudioStudio.togglePlay()" class="surface-soft hover:opacity-90 active:scale-95 px-4 py-3 rounded-2xl flex items-center gap-3 self-start md:self-center shrink-0 transition-all min-h-[48px]">
             <span id="home-music-icon" class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-sm" style="background: var(--accent);">▶</span>
             <div class="text-left">
               <div class="text-xs font-bold">Bật nhạc thư giãn</div>
@@ -3033,8 +3136,11 @@
         <!-- Lời nhắn ghé qua + Tủ sách yêu thích -->
         <section id="home-quote-card" class="surface-soft rounded-2xl p-4 sm:p-5 transition-all">
           <button id="home-quote-refresh" type="button" onclick="refreshHomeQuote()" class="w-full text-left group rounded-xl">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-mut">✨ Trang sách ghé qua</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-mut">✨ Trang sách ghé qua</span>
+                <span id="home-quote-tag" class="quote-tag-pill">Văn học</span>
+              </div>
               <span class="text-[11px] text-mut group-hover:underline">Chạm để đổi lời khác</span>
             </div>
             <p id="home-random-quote" class="font-serif italic text-base sm:text-lg leading-relaxed"></p>
@@ -3283,18 +3389,25 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Wheel -->
         <div class="lg:col-span-7 surface-card p-5 sm:p-7 flex flex-col items-center">
-          <div class="relative w-full max-w-[360px] aspect-square flex items-center justify-center">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
-              <svg width="32" height="38" viewBox="0 0 36 42" fill="none">
-                <path d="M18 40L3 10C1.5 7 3.7 3 7.2 3H28.8C32.3 3 34.5 7 33 10L18 40Z" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+          <div class="wheel-stage-ring w-full max-w-[360px] aspect-square flex items-center justify-center">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 drop-shadow-md" aria-hidden="true">
+              <svg width="34" height="40" viewBox="0 0 36 42" fill="none">
+                <path d="M18 40L4 11C2.5 7.8 4.8 4 8.3 4H27.7C31.2 4 33.5 7.8 32 11L18 40Z" fill="#f59e0b" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="18" cy="13" r="3.5" fill="#fffbeb"/>
               </svg>
             </div>
-            <canvas id="wheel-canvas" class="w-full h-full rounded-full shadow-xl" role="img" aria-label="Vòng quay chọn món ăn"></canvas>
-            <button onclick="spinWheel()" class="absolute z-20 w-20 h-20 rounded-full accent-btn font-extrabold text-sm border-4 border-white/90 shadow-xl">QUAY</button>
+            <canvas id="wheel-canvas" class="w-full h-full rounded-full" role="img" aria-label="Vòng quay chọn món ăn"></canvas>
+            <button type="button" onclick="spinWheel()" class="absolute z-20 w-20 h-20 rounded-full accent-btn font-extrabold text-sm border-4 border-white/90 shadow-xl">QUAY</button>
           </div>
 
           <div id="wheel-result-box" role="status" aria-live="polite" aria-atomic="true" class="w-full mt-6 rounded-2xl p-5 surface-soft hidden flex items-center gap-4">
-            <div id="wheel-res-emoji" class="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shrink-0" style="background: var(--accent-soft);">🍜</div>
+            <div class="wheel-dish-badge">
+              <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+                <circle cx="34" cy="34" r="28" stroke="var(--accent-text)" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <circle cx="34" cy="34" r="21" stroke="var(--accent)" stroke-width="1"/>
+              </svg>
+              <span id="wheel-res-emoji" class="relative z-10 text-4xl leading-none">🍜</span>
+            </div>
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap gap-1.5">
                 <span class="accent-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold" id="wheel-res-price"></span>
@@ -3401,26 +3514,52 @@
           <div class="perspective-1000 w-full h-[380px] cursor-pointer" role="button" tabindex="0" aria-label="Lật lá bài hôm nay" onkeydown="activateCardWithKeyboard(event)" onclick="flipTarotCard()">
             <div id="tarot-inner" class="preserve-3d relative w-full h-full">
               <!-- Back -->
-              <div class="backface-hidden absolute inset-0 rounded-3xl border-2 flex flex-col items-center justify-center p-7 text-center shadow-xl bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950 text-white" style="border-color: var(--accent);">
-                <div class="w-16 h-16 rounded-full border-2 border-amber-300/60 flex items-center justify-center text-3xl bg-black/30 mb-4">✨</div>
-                <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Tiệm Cảm Xúc</div>
-                <div class="theme-heading text-2xl font-bold mt-2">Chạm Để Lật Quẻ</div>
-                <p class="text-xs text-slate-300 mt-2 max-w-xs">Mở ra lời nhắn may mắn, màu hợp vía và thử thách nhỏ dễ thương trong ngày</p>
+              <div class="backface-hidden absolute inset-0 rounded-3xl border-2 overflow-hidden flex flex-col items-center justify-center p-7 text-center shadow-xl bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950 text-white" style="border-color: var(--accent);">
+                <span class="tarot-corner tarot-corner-tl" aria-hidden="true"></span>
+                <span class="tarot-corner tarot-corner-tr" aria-hidden="true"></span>
+                <span class="tarot-corner tarot-corner-bl" aria-hidden="true"></span>
+                <span class="tarot-corner tarot-corner-br" aria-hidden="true"></span>
+                <svg class="tarot-art-bg" viewBox="0 0 320 380" fill="none" aria-hidden="true">
+                  <circle cx="160" cy="190" r="118" stroke="#fde68a" stroke-width="1" stroke-dasharray="4 6"/>
+                  <circle cx="160" cy="190" r="88" stroke="#c4b5fd" stroke-width="0.9"/>
+                  <path d="M160 44v292M42 190h236" stroke="#fde68a" stroke-width="0.6" opacity="0.45"/>
+                  <path d="M160 66l20 104 104 20-104 20-20 104-20-104-104-20 104-20 20-104Z" stroke="#fde68a" stroke-width="0.8" opacity="0.5"/>
+                </svg>
+                <div class="relative z-10 w-20 h-20 rounded-full border border-amber-300/60 flex items-center justify-center bg-black/30 mb-4 shadow-lg">
+                  <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="20" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="2.5 3.5"/>
+                    <path d="M27.5 13a11 11 0 1 0 7.8 18.8A9 9 0 1 1 27.5 13Z" fill="#fde68a"/>
+                    <path d="M32 13l1.2 3.2L36.5 17.5l-3.3 1.2L32 22l-1.2-3.3-3.3-1.2 3.3-1.3L32 13Z" fill="#f9a8d4"/>
+                  </svg>
+                </div>
+                <div class="relative z-10 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Tiệm Cảm Xúc</div>
+                <div class="relative z-10 theme-heading text-2xl font-bold mt-2">Chạm Để Lật Quẻ</div>
+                <p class="relative z-10 text-xs text-slate-300 mt-2 max-w-xs">Mở ra thông điệp trong ngày, màu hợp vía, khung giờ đẹp và gợi ý nhỏ dễ thương</p>
               </div>
               <!-- Front -->
-              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl border-2 p-6 flex flex-col justify-between shadow-xl bg-gradient-to-br from-amber-950 via-rose-950 to-indigo-950 text-white" style="border-color: var(--accent);">
-                <div class="flex items-center justify-between">
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl border-2 overflow-hidden p-5 sm:p-6 flex flex-col justify-between shadow-xl bg-gradient-to-br from-amber-950 via-rose-950 to-indigo-950 text-white" style="border-color: var(--accent);">
+                <span class="tarot-corner tarot-corner-tl" aria-hidden="true"></span>
+                <span class="tarot-corner tarot-corner-tr" aria-hidden="true"></span>
+                <span class="tarot-corner tarot-corner-bl" aria-hidden="true"></span>
+                <span class="tarot-corner tarot-corner-br" aria-hidden="true"></span>
+                <svg class="tarot-art-bg" viewBox="0 0 320 380" fill="none" aria-hidden="true">
+                  <circle cx="160" cy="170" r="102" stroke="#fde68a" stroke-width="1" stroke-dasharray="2 6"/>
+                  <circle cx="160" cy="170" r="68" stroke="#f9a8d4" stroke-width="0.9"/>
+                  <path d="M160 52l9 22 22 9-22 9-9 22-9-22-22-9 22-9 9-22Z" fill="#fde68a" opacity="0.22"/>
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
                   <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold" id="tarot-badge">ĐẠI CÁT</span>
                   <span id="tarot-stars" class="text-sm tracking-widest text-amber-300">★★★★★</span>
                 </div>
-                <div class="text-center space-y-2">
-                  <div class="text-4xl" id="tarot-emoji">🌟</div>
+                <div class="relative z-10 text-center space-y-2 px-1">
+                  <div class="w-16 h-16 mx-auto rounded-full border border-amber-300/60 bg-black/30 flex items-center justify-center text-4xl shadow-md" id="tarot-emoji">🌟</div>
                   <h3 id="tarot-title" class="theme-heading text-xl sm:text-2xl font-bold text-amber-200"></h3>
                   <p id="tarot-msg" class="text-xs sm:text-sm text-white/90 leading-relaxed max-w-sm mx-auto"></p>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/15 text-center text-xs">
-                  <div class="bg-black/30 rounded-xl p-2.5"><div class="opacity-65 text-[11px]">Màu hợp vía</div><div id="tarot-color" class="font-bold text-pink-300 mt-0.5"></div></div>
-                  <div class="bg-black/30 rounded-xl p-2.5"><div class="opacity-65 text-[11px]">Thử thách nhỏ</div><div id="tarot-action" class="font-bold text-amber-300 mt-0.5"></div></div>
+                <div class="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/15 text-center text-xs">
+                  <div class="bg-black/30 rounded-xl p-2"><div class="opacity-65 text-[10px]">Màu hợp vía</div><div id="tarot-color" class="font-bold text-pink-300 mt-0.5 text-[11px] sm:text-xs"></div></div>
+                  <div class="bg-black/30 rounded-xl p-2"><div class="opacity-65 text-[10px]">Giờ đẹp</div><div id="tarot-time" class="font-bold text-sky-400 mt-0.5 text-[11px] sm:text-xs"></div></div>
+                  <div class="bg-black/30 rounded-xl p-2"><div class="opacity-65 text-[10px]">Gợi ý nhỏ</div><div id="tarot-action" class="font-bold text-amber-300 mt-0.5 text-[11px] sm:text-xs"></div></div>
                 </div>
               </div>
             </div>
@@ -3513,14 +3652,14 @@
       </div>
 
       <div id="tools-panel-excuse" class="hidden max-w-3xl mx-auto surface-card p-5 sm:p-7 space-y-5">
-        <div><h3 class="theme-heading text-xl font-bold">Soạn một lời nhắn khéo léo</h3><p class="text-sm text-sec mt-1">Chọn người nhận, tình huống và mức độ hài hước.</p></div>
+        <div><h3 class="theme-heading text-xl font-bold">Soạn một lời nhắn khéo léo</h3><p class="text-sm text-sec mt-1">Chọn đúng người nhận, tình huống và sắc thái để có câu nhắn tự nhiên, đúng vai vế và dùng được ngay.</p></div>
         <div class="space-y-2"><div class="text-xs font-bold">Gửi cho ai?</div><div class="flex flex-wrap gap-2">
           <button data-val="friends" onclick="setExcuseOption('recipient','friends')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Bạn bè</button><button data-val="boss" onclick="setExcuseOption('recipient','boss')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Sếp</button><button data-val="teacher" onclick="setExcuseOption('recipient','teacher')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Thầy cô</button><button data-val="lover" onclick="setExcuseOption('recipient','lover')" class="excuse-opt-recipient surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Người thương</button>
         </div></div>
         <div class="space-y-2"><div class="text-xs font-bold">Tình huống</div><div class="flex flex-wrap gap-2">
           <button data-val="cancel" onclick="setExcuseOption('situation','cancel')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Hủy hẹn</button><button data-val="leave" onclick="setExcuseOption('situation','leave')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Xin nghỉ</button><button data-val="reply" onclick="setExcuseOption('situation','reply')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Trả lời muộn</button><button data-val="party" onclick="setExcuseOption('situation','party')" class="excuse-opt-situation surface-soft px-3.5 py-2 rounded-xl text-xs font-semibold">Từ chối cuộc vui</button>
         </div></div>
-        <div class="space-y-2"><div class="flex justify-between text-xs font-bold"><label for="excuse-level">Mức độ hài hước</label><span id="excuse-level-label" class="text-mut">Vừa phải duyên dáng</span></div><input id="excuse-level" type="range" min="1" max="10" value="5" oninput="updateExcuseSlider(this.value)" class="chill-slider w-full" /></div>
+        <div class="space-y-2"><div class="flex justify-between text-xs font-bold"><label for="excuse-level">Sắc thái lời nhắn</label><span id="excuse-level-label" class="text-mut">Khéo léo, tự nhiên</span></div><input id="excuse-level" type="range" min="1" max="10" value="5" oninput="updateExcuseSlider(this.value)" class="chill-slider w-full" /></div>
         <p class="text-[11px] text-mut" id="excuse-guidance">Mẹo nhỏ: Với Sếp hoặc Thầy cô, nên ưu tiên mức 1–7 để lời nhắn vẫn lịch sự nhé.</p>
         <div id="excuse-output" class="surface-soft rounded-2xl p-5 text-sm sm:text-base leading-relaxed" aria-live="polite"></div>
         <div class="flex flex-wrap gap-2"><button onclick="generateExcuse(true)" class="accent-btn flex-1 px-5 py-3 rounded-xl text-xs font-bold min-h-[44px]">🎲 Tạo lời nhắn khác</button><button onclick="copyTextValue(document.getElementById('excuse-output').textContent,'Đã sao chép lời nhắn!')" class="surface-soft px-5 py-3 rounded-xl text-xs font-bold min-h-[44px]">📋 Sao chép</button></div>
@@ -5334,7 +5473,7 @@
         b.className = `nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px] ${act ? 'accent-pill' : 'text-sec'}`;
         if (act) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
-      if (viewId === 'wheel') setTimeout(resizeWheelCanvas, 40);
+      if (viewId === 'wheel') { requestAnimationFrame(resizeWheelCanvas); setTimeout(resizeWheelCanvas, 120); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -5422,102 +5561,126 @@
        4. TỦ SÁCH LỜI HAY (KHO TRÍCH DẪN PHONG PHÚ + FISHER-YATES SHUFFLE BAG)
     ========================================================================= */
     const BOOK_QUOTES = [
-      { id: 1, q: 'Người ta chỉ nhìn thấy rõ bằng trái tim. Điều cốt yếu thì mắt thường không thể nhìn thấy.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry' },
-      { id: 2, q: 'Chính thời gian bạn bỏ ra cho bông hồng của mình đã làm cho bông hồng ấy trở nên quan trọng đến thế.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry' },
-      { id: 3, q: 'Điều làm cho sa mạc trở nên xinh đẹp là ở đâu đó nó ẩn giấu một cái giếng nước.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry' },
-      { id: 4, q: 'Mọi ngôi sao trên bầu trời đều đẹp, bởi vì ở đâu đó có một bông hoa mà ta không nhìn thấy.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry' },
-      { id: 5, q: 'Tất cả người lớn đều từng là trẻ con, nhưng rất ít người trong số họ nhớ được điều đó.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry' },
-      { id: 6, q: 'Khi bạn thực sự khao khát một điều gì đó, cả vũ trụ sẽ hợp lực giúp bạn đạt được nó.', book: 'Nhà Giả Kim', author: 'Paulo Coelho' },
-      { id: 7, q: 'Chỉ có một điều khiến giấc mơ trở nên bất khả thi: đó là nỗi sợ thất bại.', book: 'Nhà Giả Kim', author: 'Paulo Coelho' },
-      { id: 8, q: 'Bí mật của hạnh phúc là ngắm nhìn mọi kỳ quan của thế giới nhưng không bao giờ quên hai giọt dầu trên chiếc thìa.', book: 'Nhà Giả Kim', author: 'Paulo Coelho' },
-      { id: 9, q: 'Hãy lắng nghe trái tim mình. Nó biết tất cả mọi điều, bởi vì nó đến từ Tâm Linh Vũ Trụ.', book: 'Nhà Giả Kim', author: 'Paulo Coelho' },
-      { id: 10, q: 'Đêm tối nhất luôn là khoảnh khắc ngay trước khi bình minh ló dạng.', book: 'Nhà Giả Kim', author: 'Paulo Coelho' },
-      { id: 11, q: 'Vì sao trẻ con lại phải lớn lên nhỉ? Để rồi một ngày nhận ra những điều dịu dàng nhất lại mong manh nhất.', book: 'Cây Cam Ngọt Của Tôi', author: 'José Mauro de Vasconcelos' },
-      { id: 12, q: 'Nỗi đau không phải là bị đánh đến bầm tím, mà là thứ gì đó nhói lên tận trong tim.', book: 'Cây Cam Ngọt Của Tôi', author: 'José Mauro de Vasconcelos' },
-      { id: 13, q: 'Khi ta thật lòng yêu thương một ai đó, ngay cả sự im lặng bên cạnh họ cũng trở nên ấm áp.', book: 'Cây Cam Ngọt Của Tôi', author: 'José Mauro de Vasconcelos' },
-      { id: 14, q: 'Bản đồ của cậu là một tờ giấy trắng. Nhưng chính vì là giấy trắng nên cậu có thể vẽ bất cứ bản đồ nào mình muốn.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo' },
-      { id: 15, q: 'Mọi thứ đều do cậu tự quyết định, mọi khả năng đều rộng mở trước mắt cậu. Thật tuyệt vời làm sao.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo' },
-      { id: 16, q: 'Đôi khi người ta tìm đến lời khuyên không phải để hỏi đường, mà để có thêm dũng khí bước theo con đường lòng mình đã chọn.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo' },
-      { id: 17, q: 'Tôi viết cuốn sách này không dành cho trẻ em. Tôi viết cho những ai từng là trẻ em.', book: 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', author: 'Nguyễn Nhật Ánh' },
-      { id: 18, q: 'Để sống tốt hơn, đôi khi chúng ta cần học lại cách nhìn thế giới bằng đôi mắt tò mò và trong veo của một đứa trẻ.', book: 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', author: 'Nguyễn Nhật Ánh' },
-      { id: 19, q: 'Chúng ta rồi ai cũng sẽ lớn, chỉ mong khi lớn rồi vẫn giữ được một góc nhỏ ngây thơ để thấy đời đáng yêu.', book: 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', author: 'Nguyễn Nhật Ánh' },
-      { id: 20, q: 'Có hai thứ không thể bỏ lỡ trong cuộc đời: một là chuyến tàu cuối cùng về nhà, hai là người thật lòng yêu thương ta.', book: 'Mắt Biếc', author: 'Nguyễn Nhật Ánh' },
-      { id: 21, q: 'Ký ức tuổi thơ giống như một khu vườn đầy nắng, dù đi xa đến đâu ta vẫn có thể quay về sưởi ấm lòng mình.', book: 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh', author: 'Nguyễn Nhật Ánh' },
-      { id: 22, q: 'Tình thương giữa những người ruột thịt đôi khi vụng về, nhưng lại là điểm tựa bền bỉ nhất đi cùng ta suốt cuộc đời.', book: 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh', author: 'Nguyễn Nhật Ánh' },
-      { id: 23, q: 'Hạnh phúc không ở đâu xa, nó nằm ngay trong cách ta biết rung động trước một buổi sáng có gió mát và chim hót.', book: 'Con Chim Xanh Biếc Bay Về', author: 'Nguyễn Nhật Ánh' },
-      { id: 24, q: 'Một chú chó không cần biết bạn giàu hay nghèo. Chỉ cần bạn trao nó trái tim, nó sẽ trao bạn cả cuộc đời.', book: 'Chú Chó Nhỏ Mang Giỏ Hoa Hồng', author: 'Nguyễn Nhật Ánh' },
-      { id: 25, q: 'Hạnh phúc không phải là đích đến, mà là con đường ta đang đi. Mỗi bước chân thảnh thơi đều là phép màu.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh' },
-      { id: 26, q: 'Thở vào, tôi biết tôi đang thở vào. Thở ra, tôi mỉm cười với sự sống đang có mặt ngay giây phút này.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh' },
-      { id: 27, q: 'Khi ta nhìn sâu vào một bông hoa, ta thấy cả ánh nắng, đám mây và đất mẹ. Ta chưa bao giờ thực sự cô đơn.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh' },
-      { id: 28, q: 'Không có bùn thì không có sen. Khổ đau khi được thấu hiểu sẽ trở thành chất liệu nuôi dưỡng lòng từ bi.', book: 'Không Diệt Không Sinh Đừng Sợ Hãi', author: 'Thiền sư Thích Nhất Hạnh' },
-      { id: 29, q: 'Có hiểu mới có thương. Khi ta lắng nghe bằng cả trái tim, mọi khoảng cách đều trở nên gần lại.', book: 'Hiểu Về Trái Tim', author: 'Thiền sư Minh Niệm' },
-      { id: 30, q: 'Đừng vội xua đuổi nỗi buồn, hãy ngồi xuống bên cạnh nó như một người bạn cũ rồi nó sẽ tự mỉm cười rời đi.', book: 'Hiểu Về Trái Tim', author: 'Thiền sư Minh Niệm' },
-      { id: 31, q: 'Khi thế gian này trở nên quá ồn ào và vội vã, không phải thế giới đang chạy nhanh, mà là tâm trí ta đang vội.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min' },
-      { id: 32, q: 'Nghỉ ngơi một chút không có nghĩa là bạn lười biếng, mà là bạn đang tự chăm sóc khu vườn tâm hồn của mình.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min' },
-      { id: 33, q: 'Đừng cố làm hài lòng tất cả mọi người. Hãy đối xử tốt với những người yêu thương bạn và trước hết là với chính bạn.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min' },
-      { id: 34, q: 'Hạnh phúc đôi khi chỉ đơn giản là một buổi chiều không vội vã, một cuốn sách hay và một tách trà ấm.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min' },
-      { id: 35, q: 'Tâm trí ta giống như bầu trời, còn cảm xúc chỉ là những đám mây. Mây có thể kéo đến rồi tan đi, nhưng bầu trời vẫn luôn ở đó.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min' },
-      { id: 36, q: 'Mỗi bông hoa đều có mùa nở rộ riêng. Đừng vội sốt ruột khi thấy hoa nhà người ta nở sớm hơn mình.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min' },
-      { id: 37, q: 'Hãy tử tế với chính mình trong những ngày bạn thấy mình chưa đủ tốt. Một cái cây cũng cần những ngày mưa để lớn.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min' },
-      { id: 38, q: 'Đừng thương hại bản thân. Hãy đứng dậy, hít thở sâu và đi tiếp.', book: 'Rừng Na Uy', author: 'Haruki Murakami' },
-      { id: 39, q: 'Nếu bạn chỉ đọc những cuốn sách mà ai cũng đọc, bạn sẽ chỉ nghĩ những điều mà ai cũng nghĩ.', book: 'Rừng Na Uy', author: 'Haruki Murakami' },
-      { id: 40, q: 'Khi cơn bão đi qua, bạn sẽ không còn là con người từng bước vào cơn bão ấy nữa. Đó chính là ý nghĩa của cơn bão.', book: 'Kafka Bên Bờ Biển', author: 'Haruki Murakami' },
-      { id: 41, q: 'Ký ức làm ấm lòng ta từ bên trong, nhưng đôi khi chúng cũng nhẹ nhàng nhắc ta biết trân trọng hiện tại.', book: 'Kafka Bên Bờ Biển', author: 'Haruki Murakami' },
-      { id: 42, q: 'Không thể bước tiếp nữa, nhưng tôi vẫn sẽ bước tiếp. Vì mỗi ngày còn thở là một ngày còn có thể yêu thương.', book: 'Khi Hơi Thở Hóa Thinh Không', author: 'Paul Kalanithi' },
-      { id: 43, q: 'Cuộc đời không chỉ là tránh né đau khổ, mà là tạo ra ý nghĩa trong từng khoảnh khắc ta còn hiện diện.', book: 'Khi Hơi Thở Hóa Thinh Không', author: 'Paul Kalanithi' },
-      { id: 44, q: 'Khi bạn đọc một cuốn sách hay, bạn không chỉ sống một cuộc đời mà đang sống hàng trăm cuộc đời khác nhau.', book: 'Tuổi Trẻ Đáng Giá Bao Nhiêu', author: 'Rosie Nguyễn' },
-      { id: 45, q: 'Đừng sợ đi chậm, chỉ sợ đứng yên. Mỗi bước chân nhỏ hôm nay đều đưa bạn gần hơn tới phiên bản tốt nhất của mình.', book: 'Tuổi Trẻ Đáng Giá Bao Nhiêu', author: 'Rosie Nguyễn' },
-      { id: 46, q: 'Tuổi trẻ đẹp nhất ở chỗ ta dám thử, dám sai, dám học hỏi và dám bắt đầu lại với một trái tim rộng mở.', book: 'Tuổi Trẻ Đáng Giá Bao Nhiêu', author: 'Rosie Nguyễn' },
-      { id: 47, q: 'Người hạnh phúc không phải là người có tất cả mọi thứ tốt nhất, mà là người biết tận hưởng những gì mình đang có.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews' },
-      { id: 48, q: 'Khi bạn thay đổi cách nhìn về một rắc rối, rắc rối đó bỗng biến thành một câu chuyện hài hước để kể lại sau này.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews' },
-      { id: 49, q: 'Cười lên đi, vì cuộc đời này vốn dĩ đã có quá nhiều người nghiêm túc rồi!', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews' },
-      { id: 50, q: 'Đừng đợi đến khi thật giàu mới mỉm cười, hãy mỉm cười trước để thấy mình đã giàu có biết bao.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews' },
-      { id: 51, q: 'Đời người ngắn lắm, cứ vui vẻ mà sống, việc gì đáng làm thì làm hết mình, chuyện gì nhỏ nhặt thì cười xòa cho qua.', book: 'Cà Phê Cùng Tony', author: 'Tony Buổi Sáng' },
-      { id: 52, q: 'Nếu hôm nay mọi thứ không suôn sẻ, hãy ăn một món thật ngon. Dạ dày ấm thì trái tim cũng tự khắc dịu lại.', book: 'Cà Phê Cùng Tony', author: 'Tony Buổi Sáng' },
-      { id: 53, q: 'Câu hỏi không phải là ai sẽ cho phép tôi, mà là ai sẽ có thể ngăn cản tôi khi tôi đã kiên định với lý tưởng của mình.', book: 'Suối Nguồn', author: 'Ayn Rand' },
-      { id: 54, q: 'Giá trị thật sự của một con người nằm ở sự trung thực với chính bản thân và niềm đam mê trong công việc họ làm.', book: 'Suối Nguồn', author: 'Ayn Rand' },
-      { id: 55, q: 'Một nụ cười chẳng tốn kém gì nhưng lại làm giàu cho người nhận mà chẳng làm nghèo đi người trao.', book: 'Đắc Nhân Tâm', author: 'Dale Carnegie' },
-      { id: 56, q: 'Muốn lấy mật thì đừng phá tổ ong. Sự chân thành và thấu hiểu luôn mở được những cánh cửa kiên cố nhất.', book: 'Đắc Nhân Tâm', author: 'Dale Carnegie' },
-      { id: 57, q: 'Dù đường đời có lắm gian nan, chỉ cần giữ được tấm lòng lương thiện và sự lạc quan thì ta không bao giờ cô độc.', book: 'Không Gia Đình', author: 'Hector Malot' },
-      { id: 58, q: 'Tình thương không nhất thiết phải đến từ ruột thịt; nơi nào có sự che chở chân thành, nơi đó chính là nhà.', book: 'Không Gia Đình', author: 'Hector Malot' },
-      { id: 59, q: 'Vì cậu, tớ có thể làm cả ngàn lần như thế.', book: 'Người Đua Diều', author: 'Khaled Hosseini' },
-      { id: 60, q: 'Luôn có một con đường để trở lại làm người tốt.', book: 'Người Đua Diều', author: 'Khaled Hosseini' },
-      { id: 61, q: 'Những món quà nhỏ bé nhất đôi khi lại mang theo hương thơm dịu dàng ở lại trong tim ta suốt cả cuộc đời.', book: 'Vừa Nhắm Mắt Vừa Mở Cửa Sổ', author: 'Nguyễn Ngọc Thuần' },
-      { id: 62, q: 'Khi ta nhắm mắt lại và lắng nghe bằng cả tấm lòng, thế giới xung quanh bỗng trở nên gần gũi và kỳ diệu lạ thường.', book: 'Vừa Nhắm Mắt Vừa Mở Cửa Sổ', author: 'Nguyễn Ngọc Thuần' },
-      { id: 63, q: 'Giữa kích thích và phản ứng luôn có một khoảng trống. Trong khoảng trống đó là quyền tự do lựa chọn thái độ của chúng ta.', book: 'Đi Tìm Lẽ Sống', author: 'Viktor E. Frankl' },
-      { id: 64, q: 'Khi không thể thay đổi hoàn cảnh, chúng ta được thử thách để thay đổi chính mình.', book: 'Đi Tìm Lẽ Sống', author: 'Viktor E. Frankl' },
-      { id: 65, q: 'Nghĩ nhiều không phải là tội, chỉ là tâm trí bạn đang cố gắng bảo vệ bạn khỏi những tổn thương thôi.', book: 'Hành Tinh Của Một Kẻ Nghĩ Nhiều', author: 'Nguyễn Đoàn Minh Thư' },
-      { id: 66, q: 'Có những ngày bạn chỉ cần thở và đi qua hết ngày hôm đó thôi, như vậy đã là rất giỏi rồi.', book: 'Hành Tinh Của Một Kẻ Nghĩ Nhiều', author: 'Nguyễn Đoàn Minh Thư' },
-      { id: 67, q: 'Nóng giận là bản năng, tĩnh lặng mới là bản lĩnh. Người làm chủ được cảm xúc là người làm chủ được cuộc đời.', book: 'Nóng Giận Là Bản Năng, Tĩnh Lặng Là Bản Lĩnh', author: 'Tống Mặc' },
-      { id: 68, q: 'Học cách mỉm cười trước những chuyện không như ý, bạn sẽ thấy thế giới bỗng dịu dàng hơn rất nhiều.', book: 'Nóng Giận Là Bản Năng, Tĩnh Lặng Là Bản Lĩnh', author: 'Tống Mặc' },
-      { id: 69, q: 'Thói quen nhỏ mỗi ngày tạo nên sự khác biệt khổng lồ sau một năm. Chỉ cần tốt hơn một chút mỗi ngày là đủ.', book: 'Thói Quen Nguyên Tử', author: 'James Clear' },
-      { id: 70, q: 'Đừng so sánh chương mở đầu của mình với chương rực rỡ nhất của người khác.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 71, q: 'Làm việc sâu không phải là làm nhiều giờ hơn, mà là dành trọn sự chú tâm cho điều thực sự quan trọng.', book: 'Làm Ra Làm, Chơi Ra Chơi', author: 'Cal Newport' },
-      { id: 72, q: 'Lắng nghe ai đó mà không phán xét là món quà chữa lành quý giá nhất ta có thể trao cho nhau.', book: 'Đại Dương Đen', author: 'Đặng Hoàng Giang' },
-      { id: 73, q: 'Bất cứ điều gì bạn làm với tất cả sự dịu dàng đều sẽ để lại một vệt sáng đẹp đẽ trong lòng người khác.', book: 'Nếu Biết Trăm Năm Là Hữu Hạn', author: 'Phạm Lữ Ân' },
-      { id: 74, q: 'Nếu biết trăm năm là hữu hạn, cớ gì ta không sống thật sâu và thương nhau thật lòng ngay từ hôm nay?', book: 'Nếu Biết Trăm Năm Là Hữu Hạn', author: 'Phạm Lữ Ân' },
-      { id: 75, q: 'Đừng vội buồn khi một cánh cửa khép lại; có thể đó là cách cuộc đời bảo vệ bạn khỏi một cơn gió lạnh.', book: 'Nếu Biết Trăm Năm Là Hữu Hạn', author: 'Phạm Lữ Ân' },
-      { id: 76, q: 'Hãy giữ cho tâm hồn mình một khoảng trời trong xanh, dù ngoài kia thời tiết có thất thường đến đâu.', book: 'Mình Nói Gì Khi Nói Về Hạnh Phúc', author: 'Rosie Nguyễn' },
-      { id: 77, q: 'Đừng để những lo âu về ngày mai lấy mất đi sự bình yên dịu dàng của buổi tối hôm nay.', book: 'Quẳng Gánh Lo Đi Và Vui Sống', author: 'Dale Carnegie' },
-      { id: 78, q: 'Hãy sống trọn vẹn trong từng ngăn kín của ngày hôm nay; quá khứ đã qua và tương lai chưa tới.', book: 'Quẳng Gánh Lo Đi Và Vui Sống', author: 'Dale Carnegie' },
-      { id: 79, q: 'Một tâm hồn biết ơn luôn tìm thấy điều đẹp đẽ ngay cả trong những ngày tưởng chừng bình thường nhất.', book: 'Phép Màu', author: 'Rhonda Byrne' },
-      { id: 80, q: 'Bạn không cần phải sáng chói như mặt trời, chỉ cần ấm áp như một ngọn đèn nhỏ trong đêm mưa cũng đủ làm ai đó thấy bình yên.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo' },
-      { id: 81, q: 'Người ta thường quên những gì bạn nói, nhưng sẽ nhớ mãi cảm giác ấm áp bạn mang lại cho họ.', book: 'Phỏng theo danh ngôn phổ biến', author: 'Thường được gán cho Maya Angelou' },
-      { id: 82, q: 'Thất bại chỉ là một trạm nghỉ để bạn chỉnh lại dây giày trước khi chạy tiếp quãng đường đẹp nhất.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 83, q: 'Bình yên không phải là nơi không có tiếng ồn, mà là nơi giữa bộn bề lòng bạn vẫn giữ được sự tĩnh lặng.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh' },
-      { id: 84, q: 'Hãy cho phép mình được nghỉ ngơi khi mỏi mệt, nhưng đừng bao giờ nghi ngờ giá trị tốt đẹp bên trong bạn.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min' },
-      { id: 85, q: 'Đôi khi điều dũng cảm nhất bạn có thể làm hôm nay là nói lời dịu dàng với chính mình.', book: 'Hành Tinh Của Một Kẻ Nghĩ Nhiều', author: 'Nguyễn Đoàn Minh Thư' },
-      { id: 86, q: 'Nếu cuộc đời là một bản nhạc, những nốt lặng cũng quan trọng chẳng kém gì những nốt cao vút.', book: 'Rừng Na Uy', author: 'Haruki Murakami' },
-      { id: 87, q: 'Cứ thong thả mà sống, điều tốt đẹp dành cho bạn đang trên đường tới rồi.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min' },
-      { id: 88, q: 'Học cách ở một mình mà không thấy cô đơn là một trong những kỹ năng dịu dàng nhất của tuổi trưởng thành.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 89, q: 'Không sao đâu nếu hôm nay bạn chưa làm được gì to tát; chỉ cần bạn không bỏ cuộc với chính mình là đã đáng khen rồi.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 90, q: 'Sự hài hước là chiếc ô tốt nhất để bạn bước đi nhẹ tênh dưới những cơn mưa bất chợt của cuộc đời.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews' },
-      { id: 91, q: 'Đôi khi một giấc ngủ sâu và một ly nước ấm có thể giải quyết được một nửa nỗi buồn trên thế gian này.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 92, q: 'Đừng tự trách mình vì những ngày năng lượng xuống thấp; ngay cả mặt trời cũng cần lặn xuống để ngày mai rực rỡ trở lại.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc' },
-      { id: 93, q: 'Mỗi cuốn sách hay là một người bạn im lặng, luôn kiên nhẫn đợi bạn quay về bất cứ khi nào bạn cần an ủi.', book: 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', author: 'Nguyễn Nhật Ánh' },
-      { id: 94, q: 'Sự tử tế nhỏ bé hôm nay có thể trở thành ánh sáng nâng đỡ một ai đó suốt cả quãng đường dài.', book: 'Người Đua Diều', author: 'Khaled Hosseini' },
-      { id: 95, q: 'Khi lòng bạn đủ rộng, những chuyện nhỏ nhặt sẽ tự nhiên rơi xuống như chiếc lá khẽ chạm mặt hồ.', book: 'Hiểu Về Trái Tim', author: 'Thiền sư Minh Niệm' },
-      { id: 96, q: 'Mỗi buổi sáng thức dậy còn thấy ánh nắng chiếu qua khung cửa sổ đã là một lời chúc phúc lặng lẽ của cuộc đời.', book: 'Mắt Biếc', author: 'Nguyễn Nhật Ánh' },
+      { id: 1, q: 'Người ta chỉ nhìn thấy rõ bằng trái tim. Điều cốt yếu thì mắt thường không thể nhìn thấy.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry', tag: 'Văn học' },
+      { id: 2, q: 'Chính thời gian bạn bỏ ra cho bông hồng của mình đã làm cho bông hồng ấy trở nên quan trọng đến thế.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry', tag: 'Văn học' },
+      { id: 3, q: 'Điều làm cho sa mạc trở nên xinh đẹp là ở đâu đó nó ẩn giấu một cái giếng nước.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry', tag: 'Văn học' },
+      { id: 4, q: 'Những ngôi sao đều đẹp, bởi vì ở đâu đó có một bông hoa mà ta không nhìn thấy.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry', tag: 'Văn học' },
+      { id: 5, q: 'Tất cả người lớn đều từng là trẻ con, nhưng rất ít người trong số họ nhớ được điều đó.', book: 'Hoàng Tử Bé', author: 'Antoine de Saint-Exupéry', tag: 'Văn học' },
+      { id: 6, q: 'Khi bạn thực sự khao khát một điều gì đó, cả vũ trụ sẽ hợp lực giúp bạn đạt được nó.', book: 'Nhà Giả Kim', author: 'Paulo Coelho', tag: 'Cảm hứng' },
+      { id: 7, q: 'Chỉ có một điều khiến giấc mơ trở nên bất khả thi: đó là nỗi sợ thất bại.', book: 'Nhà Giả Kim', author: 'Paulo Coelho', tag: 'Trưởng thành' },
+      { id: 8, q: 'Bí mật của hạnh phúc là ngắm nhìn mọi kỳ quan của thế giới nhưng không bao giờ quên hai giọt dầu trên chiếc thìa.', book: 'Nhà Giả Kim', author: 'Paulo Coelho', tag: 'Sống chậm' },
+      { id: 9, q: 'Hãy lắng nghe trái tim mình. Nó biết mọi điều, bởi vì nó đến từ Tâm Linh Vũ Trụ và một ngày nào đó sẽ trở về nơi ấy.', book: 'Nhà Giả Kim', author: 'Paulo Coelho', tag: 'Chữa lành' },
+      { id: 10, q: 'Giờ khắc đen tối nhất của màn đêm luôn đến ngay trước khi bình minh ló dạng.', book: 'Nhà Giả Kim', author: 'Paulo Coelho', tag: 'Cảm hứng' },
+      { id: 11, q: 'Tại sao trẻ con lại phải lớn lên nhỉ?', book: 'Cây Cam Ngọt Của Tôi', author: 'José Mauro de Vasconcelos', tag: 'Văn học' },
+      { id: 12, q: 'Đau đớn không phải là bị đánh cho đến bất tỉnh. Đau đớn là thứ gì đó nhói lên tận trong tim, khiến ta chỉ muốn chết đi mà chẳng thể nói cùng ai.', book: 'Cây Cam Ngọt Của Tôi', author: 'José Mauro de Vasconcelos', tag: 'Văn học' },
+      { id: 13, q: 'Nếu một người thực sự yêu thương bạn, sự dịu dàng của họ sẽ trở thành nơi trú ẩn ấm áp nhất trong tuổi thơ bạn.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 14, q: 'Bản đồ của cậu là một tờ giấy trắng. Nhưng chính vì là giấy trắng nên cậu có thể vẽ bất cứ bản đồ nào mình muốn.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo', tag: 'Cảm hứng' },
+      { id: 15, q: 'Mọi thứ đều do cậu tự quyết định, mọi khả năng đều rộng mở trước mắt cậu. Điều đó thật tuyệt vời biết bao.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo', tag: 'Trưởng thành' },
+      { id: 16, q: 'Phần lớn những người đến xin lời khuyên thực ra đã có sẵn câu trả lời trong lòng; họ chỉ cần một người lắng nghe để xác nhận điều ấy.', book: 'Tiệm Tạp Hóa Giải Ưu', author: 'Higashino Keigo', tag: 'Chữa lành' },
+      { id: 17, q: 'Tôi viết cuốn sách này không dành cho trẻ em. Tôi viết cho những ai từng là trẻ em.', book: 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', author: 'Nguyễn Nhật Ánh', tag: 'Văn học' },
+      { id: 18, q: 'Cuộc sống vốn không hề tẻ nhạt, chỉ có đôi mắt người lớn đôi khi đã quên mất cách nhìn thế giới bằng sự tò mò trong veo.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 19, q: 'Để sống tốt hơn, đôi khi người ta phải học lại từ trẻ con cách tha thứ thật nhanh và vui vẻ với những điều giản dị.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 20, q: 'Có những người dù đi qua biết bao mùa hoa nở vẫn chỉ giữ nguyên trong tim một bóng hình dịu dàng của tuổi trẻ.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Văn học' },
+      { id: 21, q: 'Tôi thấy hoa vàng trên cỏ xanh — đôi khi hạnh phúc chỉ là được nhớ về một miền ký ức trong trẻo không bao giờ phai.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Văn học' },
+      { id: 22, q: 'Người ta hay bảo tình thương trong gia đình vụng về, nhưng chính sự vụng về bền bỉ ấy lại nâng đỡ ta đi qua bao giông gió.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 23, q: 'Con người ta không bao giờ quên những gì từng làm trái tim mình rung động thật lòng.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Văn học' },
+      { id: 24, q: 'Sự gắn bó chân thành không cần những lời hoa mỹ; chỉ cần lặng lẽ ở cạnh nhau qua những ngày nắng mưa là đủ.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 25, q: 'Không có con đường nào dẫn đến hạnh phúc; hạnh phúc chính là con đường.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh', tag: 'Sống chậm' },
+      { id: 26, q: 'Thở vào, tôi biết tôi đang thở vào. Thở ra, tôi mỉm cười với sự sống đang có mặt ngay giây phút này.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh', tag: 'Chữa lành' },
+      { id: 27, q: 'Khi nhìn sâu vào một bông hoa, ta thấy cả ánh nắng, đám mây và đất mẹ cùng hiện diện bên trong nó.', book: 'An Lạc Từng Bước Chân', author: 'Thiền sư Thích Nhất Hạnh', tag: 'Sống chậm' },
+      { id: 28, q: 'Không có bùn thì không có sen. Hiểu được nỗi khổ đau chính là chất liệu để nuôi dưỡng lòng từ bi và hạnh phúc.', book: 'Bùn Và Sen', author: 'Thiền sư Thích Nhất Hạnh', tag: 'Chữa lành' },
+      { id: 29, q: 'Có hiểu mới có thương. Khi ta lắng nghe bằng cả trái tim không phán xét, mọi khoảng cách đều trở nên gần lại.', book: 'Hiểu Về Trái Tim', author: 'Thiền sư Minh Niệm', tag: 'Chữa lành' },
+      { id: 30, q: 'Thay vì cố xua đuổi nỗi buồn, hãy ngồi xuống nhận diện và ôm ấp nó như một người bạn cũ rồi nó sẽ tự lắng dịu.', book: 'Hiểu Về Trái Tim', author: 'Thiền sư Minh Niệm', tag: 'Chữa lành' },
+      { id: 31, q: 'Khi thế gian xung quanh trở nên quá ồn ào và vội vã, không phải thế giới đang bận rộn, mà là tâm trí ta đang vội.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min', tag: 'Sống chậm' },
+      { id: 32, q: 'Khi bạn dừng lại nghỉ ngơi một chút, thế giới cũng sẽ dịu dàng chậm lại cùng bạn.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min', tag: 'Sống chậm' },
+      { id: 33, q: 'Đừng cố làm hài lòng tất cả mọi người. Hãy đối xử thật tốt với những người yêu thương bạn và trước hết là với chính bạn.', book: 'Bước Chậm Lại Giữa Thế Gian Vội Vã', author: 'Đại đức Hae Min', tag: 'Chữa lành' },
+      { id: 34, q: 'Hạnh phúc đôi khi chỉ đơn giản là một buổi chiều không vội vã, một cuốn sách hay và một tách trà ấm.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 35, q: 'Tâm trí ta giống như bầu trời rộng lớn, còn cảm xúc chỉ là những đám mây bay qua. Mây đến rồi tan, bầu trời vẫn ở đó.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min', tag: 'Chữa lành' },
+      { id: 36, q: 'Mỗi bông hoa đều có mùa nở rộ riêng. Đừng vội sốt ruột khi thấy hoa nhà người ta nở sớm hơn mình.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min', tag: 'Trưởng thành' },
+      { id: 37, q: 'Hãy trở thành người bạn tử tế với chính mình, nhất là trong những ngày bạn thấy mình chưa đủ hoàn hảo.', book: 'Yêu Những Điều Không Hoàn Hảo', author: 'Đại đức Hae Min', tag: 'Chữa lành' },
+      { id: 38, q: 'Cái chết không tồn tại như mặt đối lập của sự sống, mà là một phần của sự sống.', book: 'Rừng Na Uy', author: 'Haruki Murakami', tag: 'Văn học' },
+      { id: 39, q: 'Nếu bạn chỉ đọc những cuốn sách mà ai cũng đọc, bạn sẽ chỉ nghĩ những điều mà ai cũng nghĩ.', book: 'Rừng Na Uy', author: 'Haruki Murakami', tag: 'Trưởng thành' },
+      { id: 40, q: 'Khi cơn bão đi qua, bạn sẽ không còn là con người từng bước vào cơn bão ấy nữa. Đó chính là ý nghĩa của cơn bão.', book: 'Kafka Bên Bờ Biển', author: 'Haruki Murakami', tag: 'Trưởng thành' },
+      { id: 41, q: 'Ký ức sưởi ấm con người ta từ bên trong, dù đôi khi chúng cũng đủ sức làm lòng ta se thắt lại.', book: 'Kafka Bên Bờ Biển', author: 'Haruki Murakami', tag: 'Văn học' },
+      { id: 42, q: 'Bạn không bao giờ có thể chạm tới sự hoàn hảo, nhưng bạn có thể tin vào một đường tiệm cận mà mình không ngừng vươn tới.', book: 'Khi Hơi Thở Hóa Thinh Không', author: 'Paul Kalanithi', tag: 'Trưởng thành' },
+      { id: 43, q: 'Cuộc sống không chỉ là việc né tránh đau khổ, mà là kiến tạo ý nghĩa trong từng khoảnh khắc ta còn hiện diện.', book: 'Khi Hơi Thở Hóa Thinh Không', author: 'Paul Kalanithi', tag: 'Cảm hứng' },
+      { id: 44, q: 'Người đọc sách sống cả nghìn cuộc đời trước khi nhắm mắt. Kẻ không bao giờ đọc chỉ sống duy nhất một cuộc đời.', book: 'Vũ Điệu Với Bầy Rồng', author: 'George R. R. Martin', tag: 'Văn học' },
+      { id: 45, q: 'Đừng sợ đi chậm, chỉ sợ đứng yên. Mỗi bước chân nhỏ hôm nay đều đưa bạn gần hơn tới phiên bản tốt hơn của chính mình.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Trưởng thành' },
+      { id: 46, q: 'Bạn không cần phải biết hết mọi câu trả lời ngay từ đầu; tuổi trẻ đáng quý ở chỗ ta dám học, dám đi và dám sửa sai.', book: 'Tuổi Trẻ Đáng Giá Bao Nhiêu', author: 'Rosie Nguyễn', tag: 'Trưởng thành' },
+      { id: 47, q: 'Người hạnh phúc không phải là người có mọi thứ tốt nhất, mà là người biết tận hưởng những gì mình đang có.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews', tag: 'Sống chậm' },
+      { id: 48, q: 'Khi bạn thay đổi cách nhìn về một rắc rối, chính rắc rối ấy có thể trở thành một câu chuyện thú vị để kể lại sau này.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews', tag: 'Cảm hứng' },
+      { id: 49, q: 'Giữ được khiếu hài hước trước những điều bất như ý là cách nhẹ nhàng nhất để giữ thăng bằng cho tâm trí.', book: 'Đời Thay Đổi Khi Chúng Ta Thay Đổi', author: 'Andrew Matthews', tag: 'Sống chậm' },
+      { id: 50, q: 'Đừng đợi đến khi mọi thứ thật hoàn hảo mới mỉm cười; hãy mỉm cười trước để thấy mình đã có nhiều điều đáng quý.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 51, q: 'Sống tử tế, làm việc hết mình khi cần làm và học cách cười xòa trước những chuyện nhỏ nhặt — đời sẽ nhẹ đi rất nhiều.', book: 'Cà Phê Cùng Tony', author: 'Tony Buổi Sáng', tag: 'Trưởng thành' },
+      { id: 52, q: 'Nếu hôm nay mọi thứ không suôn sẻ, hãy tự thưởng một bữa ăn thật ngon. Dạ dày ấm thì trái tim cũng tự khắc dịu lại.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 53, q: 'Câu hỏi không phải là ai sẽ cho phép tôi, mà là ai sẽ có thể ngăn cản tôi.', book: 'Suối Nguồn', author: 'Ayn Rand', tag: 'Cảm hứng' },
+      { id: 54, q: 'Giá trị bền vững nhất của một con người nằm ở sự trung thực với chính bản thân và niềm đam mê với công việc họ theo đuổi.', book: 'Suối Nguồn', author: 'Ayn Rand', tag: 'Trưởng thành' },
+      { id: 55, q: 'Một nụ cười chẳng tốn kém gì nhưng lại mang đến rất nhiều; nó làm giàu cho người nhận mà chẳng làm nghèo đi người trao.', book: 'Đắc Nhân Tâm', author: 'Dale Carnegie', tag: 'Chữa lành' },
+      { id: 56, q: 'Muốn lấy mật thì đừng phá tổ ong. Sự chân thành và thấu hiểu luôn mở được những cánh cửa kiên cố nhất.', book: 'Đắc Nhân Tâm', author: 'Dale Carnegie', tag: 'Trưởng thành' },
+      { id: 57, q: 'Dù đường đời có lắm gian nan, chỉ cần giữ được tấm lòng lương thiện và sự kiên cường thì ta không bao giờ cô độc.', book: 'Không Gia Đình', author: 'Hector Malot', tag: 'Văn học' },
+      { id: 58, q: 'Tình thương không nhất thiết chỉ đến từ máu mủ; nơi nào có sự che chở chân thành, nơi đó chính là nhà.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 59, q: 'Vì cậu, tớ có thể làm cả ngàn lần như thế.', book: 'Người Đua Diều', author: 'Khaled Hosseini', tag: 'Văn học' },
+      { id: 60, q: 'Luôn có một con đường để trở lại làm người tốt.', book: 'Người Đua Diều', author: 'Khaled Hosseini', tag: 'Văn học' },
+      { id: 61, q: 'Những món quà nhỏ bé nhất đôi khi lại mang theo hương thơm dịu dàng ở lại trong tim ta rất lâu.', book: 'Vừa Nhắm Mắt Vừa Mở Cửa Sổ', author: 'Nguyễn Ngọc Thuần', tag: 'Văn học' },
+      { id: 62, q: 'Khi ta chịu chậm lại và lắng nghe bằng cả tấm lòng, thế giới quen thuộc xung quanh bỗng trở nên kỳ diệu lạ thường.', book: 'Vừa Nhắm Mắt Vừa Mở Cửa Sổ', author: 'Nguyễn Ngọc Thuần', tag: 'Sống chậm' },
+      { id: 63, q: 'Người ta có thể tước đoạt mọi thứ của con người, ngoại trừ một điều: quyền tự do cuối cùng — quyền lựa chọn thái độ của mình trong bất kỳ hoàn cảnh nào.', book: 'Đi Tìm Lẽ Sống', author: 'Viktor E. Frankl', tag: 'Trưởng thành' },
+      { id: 64, q: 'Khi không còn có thể thay đổi hoàn cảnh, chúng ta được thử thách để thay đổi chính mình.', book: 'Đi Tìm Lẽ Sống', author: 'Viktor E. Frankl', tag: 'Trưởng thành' },
+      { id: 65, q: 'Nghĩ nhiều không phải là tội; đôi khi đó chỉ là cách tâm trí đang cố gắng bảo vệ bạn khỏi những tổn thương.', book: 'Hành Tinh Của Một Kẻ Nghĩ Nhiều', author: 'Nguyễn Đoàn Minh Thư', tag: 'Chữa lành' },
+      { id: 66, q: 'Có những ngày bạn chỉ cần thở và bình an đi qua hết ngày hôm đó thôi, như vậy đã là rất đáng ghi nhận rồi.', book: 'Hành Tinh Của Một Kẻ Nghĩ Nhiều', author: 'Nguyễn Đoàn Minh Thư', tag: 'Chữa lành' },
+      { id: 67, q: 'Nóng giận là bản năng, tĩnh lặng mới là bản lĩnh.', book: 'Nóng Giận Là Bản Năng, Tĩnh Lặng Là Bản Lĩnh', author: 'Tống Mặc', tag: 'Trưởng thành' },
+      { id: 68, q: 'Giữ được sự điềm tĩnh giữa những chuyện không như ý sẽ giúp bạn nhìn thấy lối ra sáng rõ hơn rất nhiều.', book: 'Nóng Giận Là Bản Năng, Tĩnh Lặng Là Bản Lĩnh', author: 'Tống Mặc', tag: 'Sống chậm' },
+      { id: 69, q: 'Thói quen là lãi kép của sự tự hoàn thiện. Chỉ cần tốt hơn 1% mỗi ngày, sau một năm kết quả sẽ khác biệt khổng lồ.', book: 'Thói Quen Nguyên Tử', author: 'James Clear', tag: 'Trưởng thành' },
+      { id: 70, q: 'Đừng so sánh chương mở đầu của mình với chương rực rỡ nhất của người khác.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 71, q: 'Làm việc sâu không phải là làm nhiều giờ hơn, mà là dành trọn sự chú tâm không phân tán cho điều thực sự quan trọng.', book: 'Làm Ra Làm, Chơi Ra Chơi', author: 'Cal Newport', tag: 'Cảm hứng' },
+      { id: 72, q: 'Lắng nghe một ai đó mà không vội phán xét là một trong những món quà chữa lành quý giá nhất ta có thể trao cho nhau.', book: 'Đại Dương Đen', author: 'Đặng Hoàng Giang', tag: 'Chữa lành' },
+      { id: 73, q: 'Nếu biết trăm năm là hữu hạn, cớ gì ta không sống thật sâu và thương nhau thật lòng ngay từ hôm nay?', book: 'Nếu Biết Trăm Năm Là Hữu Hạn', author: 'Phạm Lữ Ân', tag: 'Sống chậm' },
+      { id: 74, q: 'Bất cứ điều gì bạn làm với sự tử tế và dịu dàng đều sẽ để lại một vệt sáng đẹp đẽ trong ký ức của người khác.', book: 'Nếu Biết Trăm Năm Là Hữu Hạn', author: 'Phạm Lữ Ân', tag: 'Chữa lành' },
+      { id: 75, q: 'Đừng vội buồn khi một cánh cửa khép lại; có thể đó chỉ là dấu hiệu cho thấy một con đường hợp với bạn hơn đang chờ phía trước.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 76, q: 'Giữa mùa đông khắc nghiệt nhất, tôi cuối cùng đã nhận ra rằng bên trong mình có một mùa hè bất khả chiến bại.', book: 'Trở Về Tipasa', author: 'Albert Camus', tag: 'Cảm hứng' },
+      { id: 77, q: 'Hãy đóng chặt những cánh cửa sắt ngăn cách quá khứ và tương lai để sống trọn vẹn trong từng ngăn kín của ngày hôm nay.', book: 'Quẳng Gánh Lo Đi Và Vui Sống', author: 'Dale Carnegie', tag: 'Sống chậm' },
+      { id: 78, q: 'Nỗi lo âu không lấy đi nỗi buồn của ngày mai, nó chỉ lấy mất đi sự bình yên của ngày hôm nay.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 79, q: 'Một tâm hồn biết ơn luôn tìm thấy điều đẹp đẽ ngay cả trong những ngày tưởng chừng bình thường nhất.', book: 'Phép Màu', author: 'Rhonda Byrne', tag: 'Chữa lành' },
+      { id: 80, q: 'Bạn không cần phải sáng chói như mặt trời; chỉ cần ấm áp như một ngọn đèn nhỏ trong đêm mưa cũng đủ làm ai đó thấy bình yên.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 81, q: 'Người ta có thể quên những gì bạn nói, quên những gì bạn làm, nhưng sẽ không bao giờ quên cảm giác mà bạn mang lại cho họ.', book: 'Danh ngôn phổ biến', author: 'Thường được gán cho Maya Angelou', tag: 'Chữa lành' },
+      { id: 82, q: 'Thất bại chỉ là một trạm nghỉ để bạn chỉnh lại dây giày trước khi bước tiếp quãng đường phía trước.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Trưởng thành' },
+      { id: 83, q: 'Bình yên không phải là nơi không có tiếng ồn, mà là nơi giữa bộn bề lòng bạn vẫn giữ được sự tĩnh lặng.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 84, q: 'Hãy cho phép mình được nghỉ ngơi khi mỏi mệt, nhưng đừng bao giờ nghi ngờ giá trị tốt đẹp bên trong bạn.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 85, q: 'Đôi khi điều dũng cảm nhất bạn có thể làm hôm nay là nói chuyện với chính mình bằng giọng nói dịu dàng hơn.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 86, q: 'Trong một bản nhạc, những quãng lặng cũng quan trọng chẳng kém gì những nốt ngân vang.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 87, q: 'Cứ thong thả đi từng bước nhỏ, điều tốt đẹp dành cho bạn đang trên đường tới rồi.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 88, q: 'Học cách ở một mình mà không thấy cô đơn là một trong những kỹ năng dịu dàng nhất của tuổi trưởng thành.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Trưởng thành' },
+      { id: 89, q: 'Không sao đâu nếu hôm nay bạn chưa làm được gì to tát; chỉ cần bạn không bỏ rơi chính mình là đã đáng khen rồi.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 90, q: 'Sự hài hước là chiếc ô tốt nhất để bạn bước đi nhẹ tênh dưới những cơn mưa bất chợt của cuộc đời.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Cảm hứng' },
+      { id: 91, q: 'Đôi khi một giấc ngủ sâu và một ly nước ấm có thể giải quyết được một nửa nỗi buồn trên thế gian này.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 92, q: 'Đừng tự trách mình vì những ngày năng lượng xuống thấp; ngay cả mặt trời cũng cần lặn xuống để ngày mai rực rỡ trở lại.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
+      { id: 93, q: 'Sách là giấc mơ kỳ diệu mà bạn có thể cầm trọn trong đôi bàn tay mình.', book: 'Lời tựa về sách', author: 'Neil Gaiman', tag: 'Văn học' },
+      { id: 94, q: 'Một hành động tử tế dù nhỏ bé đến đâu cũng không bao giờ bị uổng phí.', book: 'Ngụ ngôn Aesop', author: 'Aesop', tag: 'Chữa lành' },
+      { id: 95, q: 'Khi lòng ta đủ rộng, những chuyện nhỏ nhặt sẽ tự nhiên rơi xuống như chiếc lá khẽ chạm mặt hồ yên.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 96, q: 'Mỗi buổi sáng thức dậy còn thấy ánh nắng chiếu qua khung cửa sổ đã là một lời chúc phúc lặng lẽ của cuộc đời.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 97, q: 'Hạnh phúc của cuộc đời bạn phụ thuộc vào chất lượng những suy nghĩ của chính bạn.', book: 'Suy Tưởng (Meditations)', author: 'Marcus Aurelius', tag: 'Trưởng thành' },
+      { id: 98, q: 'Bạn có quyền lực đối với tâm trí mình, chứ không phải đối với các biến cố bên ngoài. Nhận ra điều đó, bạn sẽ tìm thấy sức mạnh.', book: 'Suy Tưởng (Meditations)', author: 'Marcus Aurelius', tag: 'Trưởng thành' },
+      { id: 99, q: 'Chúng ta thường đau khổ trong trí tưởng tượng nhiều hơn là trong thực tế.', book: 'Những Bức Thư Đạo Đức', author: 'Seneca', tag: 'Chữa lành' },
+      { id: 100, q: 'Không phải vì thời gian ta có quá ngắn, mà là vì ta đã lãng phí quá nhiều thời gian.', book: 'Về Sự Ngắn Ngủi Của Cuộc Đời', author: 'Seneca', tag: 'Sống chậm' },
+      { id: 101, q: 'Điều làm con người phiền muộn không phải là bản thân sự việc, mà là cách họ nhìn nhận sự việc ấy.', book: 'Cẩm Nang Sống (Enchiridion)', author: 'Epictetus', tag: 'Trưởng thành' },
+      { id: 102, q: 'Con người có thể bị hủy diệt chứ không thể bị đánh bại.', book: 'Ông Già Và Biển Cả', author: 'Ernest Hemingway', tag: 'Văn học' },
+      { id: 103, q: 'Ngay cả đêm tối nhất rồi cũng sẽ kết thúc, và mặt trời sẽ lại mọc.', book: 'Những Người Khốn Khổ', author: 'Victor Hugo', tag: 'Văn học' },
+      { id: 104, q: 'Chuyến du hành khám phá thực sự không nằm ở việc đi tìm những vùng đất mới, mà ở việc nhìn thế giới bằng một đôi mắt mới.', book: 'Đi Tìm Thời Gian Đã Mất', author: 'Marcel Proust', tag: 'Văn học' },
+      { id: 105, q: 'Vết nứt chính là nơi ánh sáng len vào.', book: 'Anthem', author: 'Leonard Cohen', tag: 'Chữa lành' },
+      { id: 106, q: 'Hãy là chính mình, bởi tất cả những người khác đều đã có người nhận rồi.', book: 'Tuyển tập danh ngôn', author: 'Oscar Wilde', tag: 'Cảm hứng' },
+      { id: 107, q: 'Bí quyết để tiến về phía trước là hãy bắt đầu.', book: 'Tuyển tập danh ngôn', author: 'Mark Twain', tag: 'Cảm hứng' },
+      { id: 108, q: 'Không gì trong cuộc đời này đáng để sợ hãi, chỉ cần ta hiểu nó. Bây giờ là lúc cần hiểu nhiều hơn để sợ ít đi.', book: 'Ghi chép khoa học', author: 'Marie Curie', tag: 'Cảm hứng' },
+      { id: 109, q: 'Trí tưởng tượng quan trọng hơn kiến thức. Kiến thức có giới hạn, còn trí tưởng tượng ôm trọn cả thế giới.', book: 'Phỏng vấn 1929', author: 'Albert Einstein', tag: 'Cảm hứng' },
+      { id: 110, q: 'Ở đâu đó ngoài kia, một điều kỳ diệu vẫn đang chờ được khám phá.', book: 'Vũ Trụ (Cosmos)', author: 'Carl Sagan', tag: 'Cảm hứng' },
+      { id: 111, q: 'Một ngày không có tiếng cười là một ngày bị lãng phí.', book: 'Tự truyện', author: 'Charlie Chaplin', tag: 'Sống chậm' },
+      { id: 112, q: 'Nếu bạn không thể bay thì hãy chạy; nếu không thể chạy thì hãy đi bộ; điều gì đi nữa, hãy cứ tiến về phía trước.', book: 'Diễn văn Spelman College', author: 'Martin Luther King Jr.', tag: 'Cảm hứng' },
+      { id: 113, q: 'Kẻ mạnh không phải là kẻ giẫm lên vai kẻ khác để thỏa mãn lòng ích kỷ. Kẻ mạnh chính là kẻ giúp đỡ kẻ khác trên đôi vai mình.', book: 'Đời Thừa', author: 'Nam Cao', tag: 'Văn học' },
+      { id: 114, q: 'Sống là cho, đâu chỉ nhận riêng mình.', book: 'Một Khúc Ca Xuân', author: 'Tố Hữu', tag: 'Văn học' },
+      { id: 115, q: 'Sống trong đời sống cần có một tấm lòng. Để làm gì em biết không? Để gió cuốn đi.', book: 'Để Gió Cuốn Đi', author: 'Trịnh Công Sơn', tag: 'Chữa lành' },
+      { id: 116, q: 'Tôi sống độc lập từ thuở bé. Ấy là tục lệ lâu đời trong họ nhà dế chúng tôi.', book: 'Dế Mèn Phiêu Lưu Ký', author: 'Tô Hoài', tag: 'Văn học' },
+      { id: 117, q: 'Nghệ thuật không cần phải là ánh trăng lừa dối, nghệ thuật có thể chỉ là tiếng đau khổ kia thoát ra từ những kiếp lầm than.', book: 'Trăng Sáng', author: 'Nam Cao', tag: 'Văn học' },
+      { id: 118, q: 'Biết bao điều giản dị chỉ cần ta dừng lại một nhịp là đủ thấy lòng bình yên.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Sống chậm' },
+      { id: 119, q: 'Nếu muốn đi thật nhanh hãy đi một mình; nếu muốn đi thật xa hãy đi cùng nhau.', book: 'Tục ngữ châu Phi', author: 'Dân gian', tag: 'Trưởng thành' },
+      { id: 120, q: 'Tâm hồn ta được nuôi dưỡng không chỉ bằng những thành tựu lớn lao, mà bằng những khoảnh khắc dịu dàng ta chọn giữ lại mỗi ngày.', book: 'Ghi chép của Tiệm', author: 'Tiệm Cảm Xúc', tag: 'Chữa lành' },
     ];
 
     let quoteBag = [], lastHomeQuoteId = null;
@@ -5538,7 +5701,7 @@
       return BOOK_QUOTES[idx];
     }
     const FAVORITE_QUOTES_KEY = 'tcx_favorite_quotes_v1';
-    const MAX_FAVORITE_QUOTES = 100;
+    const MAX_FAVORITE_QUOTES = 120;
     let favoriteQuoteIds = [];
     let quoteLibraryReturnFocus = null;
 
@@ -5603,6 +5766,7 @@
       } else {
         list.innerHTML = items.map((item) => `
           <article class="surface-soft rounded-2xl p-4">
+            <div class="mb-2"><span class="quote-tag-pill">${escapeHtml(item.tag || 'Trang sách')}</span></div>
             <p class="font-serif italic text-sm sm:text-base leading-relaxed">“${escapeHtml(item.q)}”</p>
             <p class="text-[11px] text-mut mt-2">— ${escapeHtml(item.book)} · ${escapeHtml(item.author)}</p>
             <div class="flex justify-end mt-3">
@@ -5652,6 +5816,8 @@
       const author = document.getElementById('home-random-author');
       quote.textContent = `“${item.q}”`;
       author.textContent = `— ${item.book} • ${item.author}`;
+      const tagEl = document.getElementById('home-quote-tag');
+      if (tagEl) tagEl.textContent = item.tag || 'Trang sách';
       updateQuoteFavoriteControls();
       const card = document.getElementById('home-quote-card');
       card.classList.remove('soft-pop'); void card.offsetWidth; card.classList.add('soft-pop');
@@ -6176,6 +6342,11 @@
         { name: 'Miến Lươn Nghệ An', emoji: '🍲', price: '45k - 60k', tag: 'Đậm vị' },
         { name: 'Mì Cay Hải Sản', emoji: '🔥', price: '50k - 65k', tag: 'Tỉnh ngủ' },
         { name: 'Cháo Sườn Quẩy Nóng', emoji: '🥣', price: '25k - 40k', tag: 'Ấm bụng' },
+        { name: 'Bún Mọc Sườn Sụn', emoji: '🍜', price: '35k - 50k', tag: 'Thanh đạm' },
+        { name: 'Mì Vịt Tiềm', emoji: '🍗', price: '65k - 95k', tag: 'Bồi bổ' },
+        { name: 'Bánh Đa Cua Hải Phòng', emoji: '🦀', price: '40k - 55k', tag: 'Thơm gạch cua' },
+        { name: 'Ramen Nhật Bản', emoji: '🍜', price: '85k - 140k', tag: 'Nước dùng béo' },
+        { name: 'Bún Mắm Miền Tây', emoji: '🍲', price: '50k - 70k', tag: 'Đậm đà' },
       ],
       kho: [
         { name: 'Cơm Tấm Sườn Bì Chả', emoji: '🍛', price: '40k - 60k', tag: 'Chắc bụng' },
@@ -6191,6 +6362,11 @@
         { name: 'Mì Trộn Indomie', emoji: '🍜', price: '30k - 45k', tag: 'Đậm vị' },
         { name: 'Sushi & Kimbap', emoji: '🍣', price: '70k - 160k', tag: 'Tươi ngon' },
         { name: 'Cơm Niêu Cá Kho', emoji: '🍛', price: '55k - 85k', tag: 'Chuẩn vị nhà' },
+        { name: 'Bánh Mì Thịt Nướng', emoji: '🥖', price: '25k - 35k', tag: 'Nhanh gọn' },
+        { name: 'Cơm Trộn Bibimbap', emoji: '🥗', price: '60k - 90k', tag: 'Đủ chất' },
+        { name: 'Mì Ý Sốt Bò Bằm', emoji: '🍝', price: '55k - 95k', tag: 'Dễ ăn' },
+        { name: 'Bún Thịt Nướng Chả Giò', emoji: '🥢', price: '35k - 50k', tag: 'Thanh mát' },
+        { name: 'Gỏi Cuốn Tôm Thịt', emoji: '🥬', price: '30k - 45k', tag: 'Nhẹ bụng' },
       ],
       vat: [
         { name: 'Bánh Tráng Trộn', emoji: '🥗', price: '20k - 30k', tag: 'Vua ăn vặt' },
@@ -6206,6 +6382,11 @@
         { name: 'Khoai Lang Kén', emoji: '🍠', price: '20k - 30k', tag: 'Ngọt bùi' },
         { name: 'Bánh Mì Nướng Muối Ớt', emoji: '🥖', price: '20k - 30k', tag: 'Cay giòn' },
         { name: 'Tàu Hũ Trân Châu', emoji: '🍨', price: '20k - 35k', tag: 'Mát lành' },
+        { name: 'Tokbokki Phô Mai', emoji: '🧀', price: '45k - 70k', tag: 'Dẻo cay' },
+        { name: 'Bánh Bèo Chén', emoji: '🥟', price: '25k - 40k', tag: 'Mềm thơm' },
+        { name: 'Sữa Chua Nếp Cẩm', emoji: '🍧', price: '20k - 35k', tag: 'Mát dịu' },
+        { name: 'Kem Dừa Trái Cây', emoji: '🥥', price: '30k - 50k', tag: 'Giải nhiệt' },
+        { name: 'Bánh Tiêu Kẹp Xôi', emoji: '🥯', price: '15k - 25k', tag: 'Giòn bùi' },
       ],
       uong: [
         { name: 'Trà Sữa Trân Châu', emoji: '🧋', price: '35k - 55k', tag: 'Chân ái' },
@@ -6220,16 +6401,25 @@
         { name: 'Chè Khúc Bạch', emoji: '🍧', price: '30k - 45k', tag: 'Thanh mát' },
         { name: 'Cacao Nóng', emoji: '🍫', price: '30k - 45k', tag: 'Ấm lòng' },
         { name: 'Nước Ép Cam Tươi', emoji: '🍊', price: '25k - 40k', tag: 'Tươi tỉnh' },
+        { name: 'Trà Sen Vàng Kem Cheese', emoji: '🪷', price: '40k - 55k', tag: 'Thơm bùi' },
+        { name: 'Cold Brew Cam Sả', emoji: '🧊', price: '40k - 55k', tag: 'Tỉnh táo' },
+        { name: 'Trà Vải Hoa Hồng', emoji: '🌹', price: '35k - 50k', tag: 'Thanh mát' },
+        { name: 'Sữa Đậu Nành Nóng', emoji: '🥛', price: '12k - 20k', tag: 'Dịu bụng' },
+        { name: 'Sinh Tố Dâu Chuối', emoji: '🍓', price: '30k - 45k', tag: 'Bổ dưỡng' },
+        { name: 'Trà Chanh Giã Tay', emoji: '🍋', price: '20k - 30k', tag: 'Thơm vỏ chanh' },
       ],
     };
     const ALL_FOODS = [...FOOD_DB.nuoc, ...FOOD_DB.kho, ...FOOD_DB.vat, ...FOOD_DB.uong];
-    const WHEEL_COLORS = ['#f59e0b', '#e11d48', '#8b5cf6', '#10b981', '#0ea5e9', '#ec4899', '#f97316', '#6366f1', '#14b8a6', '#eab308'];
+    const WHEEL_COLORS = ['#d97706', '#be123c', '#7c3aed', '#059669', '#0284c7', '#db2777', '#ea580c', '#4f46e5', '#0d9488', '#ca8a04'];
     const FOOD_ROASTS = [
       'Chốt đơn ngay! Đừng suy nghĩ nữa, chiếc bụng đang réo rồi kìa.',
       'Vũ trụ đã chọn giúp bạn rồi, xách ví lên đi thưởng thức thôi!',
       'Món này chuẩn bài! Ăn ngon rồi mọi chuyện tính sau nhé.',
-      'Đừng quay lại nữa nha, quay nữa là quán đóng cửa mất tiêu đó!',
-      'Thật ra trong đầu bạn có món muốn ăn sẵn rồi đúng không? Nhưng món này cũng đỉnh lắm!',
+      'Đừng quay lại nữa nha, quay nữa là quán đông hết bàn mất tiêu đó!',
+      'Thật ra trong đầu bạn có món muốn ăn sẵn rồi đúng không? Nhưng món này cũng rất đáng thử!',
+      'Đúng món hợp thời tiết hôm nay luôn, ăn xong đảm bảo tâm trạng lên vài bậc.',
+      'Khỏi lăn tăn nữa — chọn nhanh ăn sớm để còn giữ năng lượng làm việc nhé!',
+      'Gọi thêm chút topping hoặc ly nước mát ăn kèm là hết sảy luôn!',
     ];
 
     let activeFoodCat = 'mix', wheelItems = [], wheelDisplayItems = null, wheelAngle = 0, isSpinning = false;
@@ -6305,11 +6495,46 @@
       if (!fromStorage) AudioStudio.softTap();
     }
 
+    let wheelRenderedSize = 0;
+    let wheelRenderedDpr = 0;
+
+    function getWheelDpr() {
+      // Luôn render tối thiểu 2x DPR cho vòng quay để chữ tiếng Việt sắc nét ngay cả trên màn hình độ phân giải cao.
+      return Math.max(2, Math.min(window.devicePixelRatio || 2, 3));
+    }
+
+    function syncWheelCanvasResolution() {
+      const rect = wheelCanvas.getBoundingClientRect();
+      const size = Math.round(rect.width);
+      if (!size) return 0;
+      const dpr = getWheelDpr();
+      const targetPx = Math.round(size * dpr);
+      if (wheelCanvas.width !== targetPx || wheelCanvas.height !== targetPx || wheelRenderedDpr !== dpr) {
+        wheelCanvas.width = targetPx;
+        wheelCanvas.height = targetPx;
+        wheelRenderedSize = size;
+        wheelRenderedDpr = dpr;
+      }
+      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      wheelCtx.imageSmoothingEnabled = true;
+      return size;
+    }
+
     function resizeWheelCanvas() {
-      const rect = wheelCanvas.getBoundingClientRect(); if (!rect.width) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1 : 2);
-      wheelCanvas.width = rect.width * dpr; wheelCanvas.height = rect.width * dpr;
-      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWheel();
+      if (!syncWheelCanvasResolution()) return;
+      drawWheel();
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const wheelObserver = new ResizeObserver(() => {
+        if (currentView === 'wheel') resizeWheelCanvas();
+      });
+      wheelObserver.observe(wheelCanvas);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (currentView === 'wheel') resizeWheelCanvas();
+      }).catch(() => {});
     }
 
     function drawWheel(items = (wheelDisplayItems || wheelItems)) {
@@ -6319,37 +6544,82 @@
         const step = (items.length - 1) / 19;
         displayItems = Array.from({ length: 20 }, (_, i) => items[Math.round(i * step)]);
       }
-      const size = wheelCanvas.getBoundingClientRect().width;
+      const size = syncWheelCanvasResolution();
       if (!size) return;
-      const cx = size / 2, cy = size / 2, r = size / 2 - 5;
+      const cx = size / 2, cy = size / 2, r = size / 2 - 4;
       wheelCtx.clearRect(0, 0, size, size);
 
       if (!displayItems.length) {
         wheelCtx.beginPath(); wheelCtx.arc(cx, cy, r, 0, Math.PI * 2);
         wheelCtx.fillStyle = 'rgba(148, 163, 184, 0.16)'; wheelCtx.fill();
         wheelCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)'; wheelCtx.lineWidth = 2; wheelCtx.stroke();
-        wheelCtx.fillStyle = '#94a3b8'; wheelCtx.textAlign = 'center';
-        wheelCtx.font = '600 13px "Be Vietnam Pro", sans-serif';
+        wheelCtx.fillStyle = '#94a3b8'; wheelCtx.textAlign = 'center'; wheelCtx.textBaseline = 'middle';
+        wheelCtx.font = '600 13px "Be Vietnam Pro", system-ui, sans-serif';
         wheelCtx.fillText('Hãy thêm món để quay nhé!', cx, cy - 48);
         return;
       }
 
-      const arc = (Math.PI * 2) / displayItems.length;
+      const count = displayItems.length;
+      const arc = (Math.PI * 2) / count;
+      const fontSize = size < 300 ? (count > 14 ? 9.5 : 10.5) : (count > 16 ? 10.5 : 11.5);
+      const maxChars = count > 16 ? 13 : 16;
+
       displayItems.forEach((item, i) => {
         const start = wheelAngle + i * arc, end = start + arc;
+        const mid = start + arc / 2;
+
+        // Lát màu chính
         wheelCtx.beginPath(); wheelCtx.moveTo(cx, cy); wheelCtx.arc(cx, cy, r, start, end); wheelCtx.closePath();
-        wheelCtx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; wheelCtx.fill();
-        wheelCtx.lineWidth = 2; wheelCtx.strokeStyle = 'rgba(0,0,0,0.22)'; wheelCtx.stroke();
-        wheelCtx.save(); wheelCtx.translate(cx, cy); wheelCtx.rotate(start + arc / 2);
-        wheelCtx.textAlign = 'right'; wheelCtx.fillStyle = '#fff';
-        wheelCtx.shadowColor = 'rgba(15, 23, 42, 0.88)';
-        wheelCtx.shadowBlur = 3;
-        wheelCtx.shadowOffsetX = 0.5;
-        wheelCtx.shadowOffsetY = 1;
-        wheelCtx.font = `700 ${size < 300 ? 10 : 11.5}px "Be Vietnam Pro", sans-serif`;
-        const lbl = item.name.length > 15 ? item.name.slice(0, 14) + '…' : item.name;
-        wheelCtx.fillText(lbl, r - 12, 4); wheelCtx.restore();
+        wheelCtx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        wheelCtx.fill();
+
+        // Đường ngăn lát mảnh & sắc nét
+        wheelCtx.lineWidth = 1.5;
+        wheelCtx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+        wheelCtx.stroke();
+
+        // Chữ sắc nét: viền mảnh sắc cạnh thay cho shadowBlur gây mờ
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate(mid);
+        wheelCtx.textAlign = 'right';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.font = `700 ${fontSize}px "Be Vietnam Pro", system-ui, sans-serif`;
+        const lbl = item.name.length > maxChars ? item.name.slice(0, maxChars - 1) + '…' : item.name;
+        wheelCtx.lineJoin = 'round';
+        wheelCtx.miterLimit = 2;
+        wheelCtx.lineWidth = 2.8;
+        wheelCtx.strokeStyle = 'rgba(15, 23, 42, 0.58)';
+        wheelCtx.strokeText(lbl, r - 14, 0.5);
+        wheelCtx.fillStyle = '#ffffff';
+        wheelCtx.fillText(lbl, r - 14, 0.5);
+        wheelCtx.restore();
       });
+
+      // Ánh sáng khối nhẹ hướng tâm giúp vòng quay có chiều sâu nhưng vẫn trong trẻo
+      const sheen = wheelCtx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.12)');
+      sheen.addColorStop(0.75, 'rgba(255, 255, 255, 0)');
+      sheen.addColorStop(1, 'rgba(0, 0, 0, 0.16)');
+      wheelCtx.beginPath(); wheelCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      wheelCtx.fillStyle = sheen;
+      wheelCtx.fill();
+
+      // Viền ngoài + chốt sáng nhỏ tại ranh giới mỗi lát
+      wheelCtx.beginPath(); wheelCtx.arc(cx, cy, r - 0.75, 0, Math.PI * 2);
+      wheelCtx.lineWidth = 2;
+      wheelCtx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      wheelCtx.stroke();
+
+      for (let i = 0; i < count; i++) {
+        const a = wheelAngle + i * arc;
+        const px = cx + Math.cos(a) * (r - 5.5);
+        const py = cy + Math.sin(a) * (r - 5.5);
+        wheelCtx.beginPath();
+        wheelCtx.arc(px, py, 2.2, 0, Math.PI * 2);
+        wheelCtx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        wheelCtx.fill();
+      }
     }
 
     function spinWheel() {
@@ -6572,43 +6842,70 @@
        8. QUẺ HÔM NAY (LÁ BÀI NHÂN PHẨM 3D)
     ========================================================================= */
     const TAROT_FORTUNES = [
-      { badge: 'ĐẠI CÁT', stars: '★★★★★', emoji: '🌟', title: 'Vũ Trụ Chiều Lòng', color: 'Vàng ấm', action: 'Tự thưởng món ngon', msg: 'Hôm nay mọi việc đều trơn tru nhẹ nhàng. Một tin vui nhỏ đang đợi bạn ở cuối ngày đấy!' },
-      { badge: 'BÌNH YÊN', stars: '★★★★☆', emoji: '🌙', title: 'An Yên Ngập Tràn', color: 'Xanh ngọc', action: 'Nghe nhạc & ngủ sớm', msg: 'Một ngày êm ả không sóng gió. Rất hợp để đọc vài trang sách, nghe nhạc và nghỉ ngơi.' },
-      { badge: 'TỎA SÁNG', stars: '★★★★★', emoji: '✨', title: 'Năng Lượng Rực Rỡ', color: 'Cam sáng', action: 'Hoàn thành việc khó', msg: 'Đầu óc hôm nay cực kỳ minh mẫn, việc khó đến mấy cũng xử lý gọn gàng trong chớp mắt!' },
-      { badge: 'NGỌT NGÀO', stars: '★★★★★', emoji: '🌸', title: 'Duyên Lành Ghé Thăm', color: 'Hồng phấn', action: 'Mỉm cười nhiều hơn', msg: 'Đi đâu cũng gặp người dễ thương, có thể nhận được một lời khen bất ngờ làm bạn mỉm cười.' },
-      { badge: 'LỘC NHỎ', stars: '★★★★☆', emoji: '🍀', title: 'May Mắn Bất Ngờ', color: 'Xanh lá dịu', action: 'Rủ bạn đi ăn vặt', msg: 'Hôm nay có lộc ăn uống hoặc tình cờ tìm lại được món đồ dễ thương tưởng đã quên!' },
-      { badge: 'THẢNH THƠI', stars: '★★★★☆', emoji: '☁️', title: 'Nhẹ Như Mây Trời', color: 'Xanh da trời', action: 'Đi dạo hít gió mát', msg: 'Cứ thong thả làm từng việc nhỏ, đừng vội vàng — mọi thứ đẹp nhất đang tự tìm đến bạn.' },
-
-      { badge: 'BẮT ĐẦU', stars: '★★★★☆', emoji: '🌱', title: 'Một Bước Nhỏ', color: 'Xanh mầm', action: 'Bắt đầu việc 5 phút', msg: 'Một khởi đầu nhỏ cũng đáng quý. Chọn một việc vừa sức rồi để bản thân tiến lên từng chút nhé.' },
-      { badge: 'GẶP GỠ', stars: '★★★★☆', emoji: '🫶', title: 'Kết Nối Dịu Dàng', color: 'Hồng đào', action: 'Nhắn tin hỏi thăm', msg: 'Một cuộc trò chuyện chân thành có thể làm ngày bình thường trở nên đáng nhớ hơn.' },
-      { badge: 'SÁNG TẠO', stars: '★★★★★', emoji: '🎨', title: 'Ý Tưởng Nở Hoa', color: 'Tím nhạt', action: 'Ghi lại ý tưởng', msg: 'Hãy thử một cách làm mới hoặc ghi nhanh điều vừa lóe lên trong đầu. Biết đâu đó là khởi đầu thú vị.' },
-      { badge: 'TĨNH TÂM', stars: '★★★★☆', emoji: '🍃', title: 'Khoảng Lặng Xanh', color: 'Xanh lá', action: 'Hít thở chậm vài nhịp', msg: 'Không cần giải quyết mọi thứ cùng lúc. Dành một khoảng lặng để sắp xếp lại suy nghĩ.' },
-      { badge: 'KHÁM PHÁ', stars: '★★★★☆', emoji: '🧭', title: 'Lối Rẽ Mới', color: 'Xanh biển', action: 'Thử điều mới mẻ', msg: 'Đổi một góc ngồi, đọc một chủ đề lạ hoặc đi một con đường khác. Sự mới mẻ đôi khi bắt đầu rất giản dị.' },
-      { badge: 'HOÀN THÀNH', stars: '★★★★★', emoji: '✅', title: 'Niềm Vui Gọn Gàng', color: 'Vàng chanh', action: 'Tick một việc đã xong', msg: 'Hãy ghi nhận điều bạn đã làm được hôm nay, dù nhỏ đến đâu. Tiến bộ cũng cần được nhìn thấy.' },
-      { badge: 'NGHỈ NGƠI', stars: '★★★★☆', emoji: '🫖', title: 'Tách Trà An Yên', color: 'Nâu ấm', action: 'Nghỉ mắt một lát', msg: 'Một quãng nghỉ ngắn giúp bạn quay lại với sự tỉnh táo hơn. Nghỉ ngơi cũng là một phần của hành trình.' },
-      { badge: 'KIÊN NHẪN', stars: '★★★★☆', emoji: '🐢', title: 'Chậm Mà Chắc', color: 'Xanh ngọc', action: 'Làm từng bước', msg: 'Không phải việc gì cũng cần thật nhanh. Giữ nhịp đều đặn và cho bản thân thời gian để học hỏi.' },
-      { badge: 'BIẾT ƠN', stars: '★★★★★', emoji: '🌼', title: 'Điều Nhỏ Đáng Quý', color: 'Vàng hoa', action: 'Ghi một điều biết ơn', msg: 'Thử gọi tên một điều dễ chịu trong ngày. Đôi khi niềm vui nằm ngay trong những điều quen thuộc.' },
-      { badge: 'TỰ TIN', stars: '★★★★☆', emoji: '🦋', title: 'Tin Vào Mình', color: 'Tím mơ', action: 'Thử sức một lần', msg: 'Bạn không cần biết hết mọi thứ mới được phép bắt đầu. Cứ học trong lúc làm và điều chỉnh dần nhé.' },
-      { badge: 'GỌN GÀNG', stars: '★★★★☆', emoji: '🧺', title: 'Dọn Một Góc Nhỏ', color: 'Kem sữa', action: 'Sắp xếp bàn học', msg: 'Một góc nhỏ gọn hơn có thể giúp đầu óc dễ chịu hơn. Chọn một việc đơn giản để bắt đầu.' },
-      { badge: 'LẮNG NGHE', stars: '★★★★☆', emoji: '🎧', title: 'Nghe Điều Mình Cần', color: 'Xanh đêm', action: 'Bật bản nhạc yêu thích', msg: 'Dành thời gian nhận ra điều gì đang giúp bạn thấy dễ chịu và điều gì cần được điều chỉnh.' },
-      { badge: 'MỞ LÒNG', stars: '★★★★☆', emoji: '🌈', title: 'Sau Cơn Mưa', color: 'Cầu vồng', action: 'Nhìn lại điều tích cực', msg: 'Một ngày không hoàn hảo vẫn có thể chứa vài khoảnh khắc đẹp. Hãy để ý xem hôm nay có gì đáng nhớ.' },
-      { badge: 'TẬP TRUNG', stars: '★★★★★', emoji: '🎯', title: 'Một Việc Một Lúc', color: 'Cam đào', action: 'Tắt bớt thông báo', msg: 'Chọn một ưu tiên quan trọng và dành cho nó một khoảng thời gian đủ yên tĩnh.' },
-      { badge: 'THỬ THÁCH', stars: '★★★★☆', emoji: '🧩', title: 'Ghép Từng Mảnh', color: 'Tím lavender', action: 'Chia nhỏ việc khó', msg: 'Việc lớn sẽ bớt nặng nề khi được chia thành những phần có thể hoàn thành từng bước.' },
-      { badge: 'DỊU DÀNG', stars: '★★★★★', emoji: '💗', title: 'Nói Với Mình Nhẹ Hơn', color: 'Hồng phấn', action: 'Tự ghi nhận nỗ lực', msg: 'Hãy thử dùng với bản thân giọng nói dịu dàng mà bạn vẫn dành cho một người bạn quý mến.' },
-      { badge: 'TÒ MÒ', stars: '★★★★☆', emoji: '🔎', title: 'Một Điều Để Học', color: 'Xanh bạc hà', action: 'Đọc vài trang sách', msg: 'Sự tò mò giữ cho mỗi ngày có thêm điều mới. Hãy chọn một câu hỏi nhỏ để khám phá.' },
-      { badge: 'VỮNG VÀNG', stars: '★★★★☆', emoji: '⛰️', title: 'Bền Bỉ Đi Tiếp', color: 'Xanh đá', action: 'Kiên trì thêm một chút', msg: 'Có những tiến bộ chưa thể nhìn thấy ngay. Tiếp tục với nhịp phù hợp và điều chỉnh khi cần.' },
+      { badge: 'ĐẠI CÁT', stars: '★★★★★', emoji: '🌟', title: 'Vũ Trụ Chiều Lòng', color: 'Vàng ấm', time: '09:00 – 11:00', action: 'Tự thưởng món ngon', msg: 'Hôm nay mọi việc dễ trơn tru hơn dự tính. Một tin vui nho nhỏ hoặc sự hỗ trợ đúng lúc đang chờ bạn đấy!' },
+      { badge: 'BÌNH YÊN', stars: '★★★★☆', emoji: '🌙', title: 'An Yên Ngập Tràn', color: 'Xanh ngọc', time: '20:00 – 22:00', action: 'Nghe nhạc & ngủ sớm', msg: 'Một ngày êm ả không sóng gió. Rất hợp để đọc vài trang sách, pha ly trà ấm và để đầu óc nghỉ ngơi.' },
+      { badge: 'TỎA SÁNG', stars: '★★★★★', emoji: '✨', title: 'Năng Lượng Rực Rỡ', color: 'Cam sáng', time: '08:30 – 10:30', action: 'Chốt việc quan trọng', msg: 'Đầu óc hôm nay khá minh mẫn, việc từng thấy khó sẽ được xử lý gọn gàng nếu bạn bắt đầu ngay.' },
+      { badge: 'NGỌT NGÀO', stars: '★★★★★', emoji: '🌸', title: 'Duyên Lành Ghé Thăm', color: 'Hồng phấn', time: '15:00 – 17:00', action: 'Mỉm cười nhiều hơn', msg: 'Đi đâu cũng dễ gặp người tử tế, có thể nhận được một lời khen hoặc sự quan tâm bất ngờ làm bạn vui cả buổi.' },
+      { badge: 'LỘC NHỎ', stars: '★★★★☆', emoji: '🍀', title: 'May Mắn Bất Ngờ', color: 'Xanh lá dịu', time: '11:30 – 13:30', action: 'Rủ bạn đi ăn vặt', msg: 'Hôm nay có lộc ăn uống, gặp quán ngon hoặc tình cờ tìm lại được món đồ dễ thương tưởng đã quên!' },
+      { badge: 'THẢNH THƠI', stars: '★★★★☆', emoji: '☁️', title: 'Nhẹ Như Mây Trời', color: 'Xanh da trời', time: '16:30 – 18:00', action: 'Đi dạo hít gió mát', msg: 'Cứ thong thả làm từng việc nhỏ, đừng vội vàng — những điều phù hợp nhất đang tự tìm đến bạn.' },
+      { badge: 'BẮT ĐẦU', stars: '★★★★☆', emoji: '🌱', title: 'Một Bước Nhỏ', color: 'Xanh mầm', time: '09:00 – 10:00', action: 'Làm việc 5 phút', msg: 'Một khởi đầu nhỏ cũng rất đáng quý. Chọn việc nhẹ nhất để khởi động rồi nhịp tập trung sẽ tự tới.' },
+      { badge: 'GẶP GỠ', stars: '★★★★☆', emoji: '🫶', title: 'Kết Nối Dịu Dàng', color: 'Hồng đào', time: '18:00 – 20:00', action: 'Nhắn tin hỏi thăm', msg: 'Một cuộc trò chuyện chân thành với người thân quen có thể làm ngày bình thường trở nên đáng nhớ.' },
+      { badge: 'SÁNG TẠO', stars: '★★★★★', emoji: '🎨', title: 'Ý Tưởng Nở Hoa', color: 'Tím nhạt', time: '14:00 – 16:00', action: 'Ghi nhanh ý tưởng', msg: 'Hãy thử một cách làm mới hoặc ghi lại ý nghĩ vừa lóe lên. Biết đâu đó là khởi đầu rất thú vị.' },
+      { badge: 'TĨNH TÂM', stars: '★★★★☆', emoji: '🍃', title: 'Khoảng Lặng Xanh', color: 'Xanh lá', time: '12:30 – 13:30', action: 'Thở chậm vài nhịp', msg: 'Không cần giải quyết mọi thứ cùng lúc. Dành mười phút yên tĩnh để sắp xếp lại thứ tự ưu tiên.' },
+      { badge: 'KHÁM PHÁ', stars: '★★★★☆', emoji: '🧭', title: 'Lối Rẽ Mới', color: 'Xanh biển', time: '15:30 – 17:30', action: 'Đổi góc ngồi học', msg: 'Thử đổi chỗ ngồi, ghé một quán mới hoặc đọc một chủ đề lạ — sự mới mẻ sẽ đánh thức hứng thú của bạn.' },
+      { badge: 'HOÀN THÀNH', stars: '★★★★★', emoji: '✅', title: 'Niềm Vui Gọn Gàng', color: 'Vàng chanh', time: '10:00 – 12:00', action: 'Gạch 1 việc đã xong', msg: 'Hãy ghi nhận những điều bạn đã làm được hôm nay, dù nhỏ. Nhìn thấy tiến bộ giúp bạn nhẹ lòng hơn hẳn.' },
+      { badge: 'NGHỈ NGƠI', stars: '★★★★☆', emoji: '🫖', title: 'Tách Trà An Yên', color: 'Nâu ấm', time: '15:00 – 16:00', action: 'Nghỉ mắt 10 phút', msg: 'Một quãng nghỉ ngắn giúp bạn quay lại tỉnh táo hơn rất nhiều. Nghỉ ngơi cũng là một phần của năng suất.' },
+      { badge: 'KIÊN NHẪN', stars: '★★★★☆', emoji: '🐢', title: 'Chậm Mà Chắc', color: 'Xanh ngọc', time: '13:30 – 15:30', action: 'Đi từng bước nhỏ', msg: 'Không phải việc gì cũng cần thật nhanh. Giữ nhịp đều đặn và cho bản thân đủ thời gian để làm thật kỹ.' },
+      { badge: 'BIẾT ƠN', stars: '★★★★★', emoji: '🌼', title: 'Điều Nhỏ Đáng Quý', color: 'Vàng hoa', time: '19:00 – 21:00', action: 'Viết 1 dòng biết ơn', msg: 'Thử gọi tên một điều dễ chịu trong ngày. Đôi khi niềm vui nằm ngay trong những điều quen thuộc nhất.' },
+      { badge: 'TỰ TIN', stars: '★★★★☆', emoji: '🦋', title: 'Tin Vào Chính Mình', color: 'Tím mơ', time: '09:30 – 11:30', action: 'Mạnh dạn thử sức', msg: 'Bạn không cần biết hết mọi thứ mới được phép bắt đầu. Cứ học trong lúc làm và điều chỉnh dần nhé.' },
+      { badge: 'GỌN GÀNG', stars: '★★★★☆', emoji: '🧺', title: 'Dọn Một Góc Nhỏ', color: 'Kem sữa', time: '17:00 – 18:30', action: 'Dọn sạch mặt bàn', msg: 'Một góc bàn thoáng đãng hơn sẽ giúp tâm trí nhẹ đi đáng kể. Chỉ cần dọn năm phút là thấy khác liền.' },
+      { badge: 'LẮNG NGHE', stars: '★★★★☆', emoji: '🎧', title: 'Nghe Điều Mình Cần', color: 'Xanh đêm', time: '21:00 – 22:30', action: 'Bật bản nhạc êm', msg: 'Hãy lắng nghe xem hôm nay cơ thể và cảm xúc bạn đang cần gì nhất: một bữa ngon, một giấc ngủ hay sự yên tĩnh?' },
+      { badge: 'MỞ LÒNG', stars: '★★★★☆', emoji: '🌈', title: 'Sau Cơn Mưa', color: 'Cầu vồng', time: '16:00 – 18:00', action: 'Nhìn góc tích cực', msg: 'Một ngày không hoàn hảo vẫn có thể chứa vài khoảnh khắc đẹp. Rồi mọi chuyện rối rắm cũng sẽ dần sáng tỏ.' },
+      { badge: 'TẬP TRUNG', stars: '★★★★★', emoji: '🎯', title: 'Một Việc Một Lúc', color: 'Cam đào', time: '08:00 – 10:00', action: 'Bật 1 phiên Pomodoro', msg: 'Chọn duy nhất một việc quan trọng nhất, tắt bớt thông báo và dành cho nó 25 phút thật trọn vẹn.' },
+      { badge: 'THỬ THÁCH', stars: '★★★★☆', emoji: '🧩', title: 'Ghép Từng Mảnh', color: 'Tím lavender', time: '10:30 – 12:00', action: 'Chia nhỏ việc khó', msg: 'Việc lớn sẽ bớt áp lực ngay khi được tách thành ba bước nhỏ vừa sức. Làm xong bước một là đã đi nửa đường rồi.' },
+      { badge: 'DỊU DÀNG', stars: '★★★★★', emoji: '💗', title: 'Nói Với Mình Nhẹ Hơn', color: 'Hồng phấn', time: '20:30 – 22:00', action: 'Tự khen bản thân', msg: 'Hãy thử dùng với chính mình giọng nói dịu dàng mà bạn vẫn dành cho một người bạn quý mến.' },
+      { badge: 'TÒ MÒ', stars: '★★★★☆', emoji: '🔎', title: 'Một Điều Để Học', color: 'Xanh bạc hà', time: '14:30 – 16:30', action: 'Đọc vài trang sách', msg: 'Sự tò mò giữ cho mỗi ngày thêm thú vị. Hôm nay hãy tìm hiểu một kiến thức nhỏ mà bạn luôn muốn biết.' },
+      { badge: 'VỮNG VÀNG', stars: '★★★★☆', emoji: '⛰️', title: 'Bền Bỉ Đi Tiếp', color: 'Xanh đá', time: '08:30 – 11:00', action: 'Giữ vững nhịp độ', msg: 'Có những tiến bộ âm thầm chưa hiện ra ngay. Chỉ cần đừng bỏ cuộc, quả ngọt đang dần thành hình rồi.' },
+      { badge: 'BÌNH MINH', stars: '★★★★★', emoji: '🌅', title: 'Trang Giấy Mới', color: 'Cam nắng', time: '07:00 – 09:00', action: 'Uống 1 ly nước ấm', msg: 'Chuyện hôm qua đã khép lại rồi. Hôm nay là một trang mới tinh để bạn chọn lại tâm thế nhẹ nhàng hơn.' },
+      { badge: 'ĐỒNG ĐIỆU', stars: '★★★★☆', emoji: '🎵', title: 'Bắt Đúng Tần Số', color: 'Xanh lam', time: '19:30 – 21:30', action: 'Mở không gian Lo-Fi', msg: 'Hôm nay bạn đặc biệt nhạy với những điều đẹp đẽ — một giai điệu hay hay câu nói tinh tế sẽ nạp đầy pin cho bạn.' },
+      { badge: 'QUÝ NHÂN', stars: '★★★★★', emoji: '🤝', title: 'Gặp Người Hợp Ý', color: 'Vàng mật', time: '10:00 – 11:30', action: 'Chủ động trao đổi', msg: 'Đừng ngại hỏi hoặc chia sẻ khi cần giúp đỡ; hôm nay xác suất gặp người nhiệt tình hỗ trợ rất cao.' },
+      { badge: 'NHẸ NHÀNG', stars: '★★★★☆', emoji: '🕊️', title: 'Buông Điều Không Đáng', color: 'Trắng ngà', time: '17:30 – 19:00', action: 'Thả lỏng đôi vai', msg: 'Có một chuyện nhỏ khiến bạn hơi bận tâm nhưng thật ra chẳng ảnh hưởng gì lâu dài. Cười xòa cho qua nhé!' },
+      { badge: 'TỈNH TÁO', stars: '★★★★☆', emoji: '💎', title: 'Sáng Suốt Đúng Lúc', color: 'Xanh băng', time: '09:00 – 11:00', action: 'Soi kỹ trước khi mua', msg: 'Hôm nay trực giác tài chính và lý trí của bạn khá sắc bén — rất thích hợp để cân nhắc quyết định quan trọng.' },
+      { badge: 'ẤM ÁP', stars: '★★★★★', emoji: '🕯️', title: 'Ngọn Đèn Nhỏ', color: 'Hổ phách', time: '19:00 – 21:00', action: 'Gửi một lời khen', msg: 'Một câu nói tử tế của bạn hôm nay có thể vô tình làm dịu đi cả một ngày mệt mỏi của ai đó.' },
+      { badge: 'THUẬN LỢI', stars: '★★★★★', emoji: '⛵', title: 'Xuôi Chiều Gió Mát', color: 'Xanh biển', time: '13:00 – 15:00', action: 'Gửi email/tin nhắn chờ', msg: 'Những việc còn dang dở hoặc tin nhắn bạn ngại gửi sẽ nhận về phản hồi tích cực hơn bạn tưởng.' },
+      { badge: 'NUÔI DƯỠNG', stars: '★★★★☆', emoji: '🪴', title: 'Tưới Nước Tâm Hồn', color: 'Xanh rêu', time: '16:00 – 17:30', action: 'Ăn thêm rau/trái cây', msg: 'Chăm sóc cơ thể thật tốt hôm nay — ngủ đủ, uống đủ nước và ăn một bữa ấm nóng sẽ giúp tinh thần vững hơn.' },
+      { badge: 'ĐỘT PHÁ', stars: '★★★★★', emoji: '🚀', title: 'Bước Nhảy Bất Ngờ', color: 'Tím than', time: '10:00 – 12:00', action: 'Giải quyết nút thắt', msg: 'Một vấn đề từng khiến bạn bí ý tưởng sẽ đột nhiên thông suốt nếu bạn thử nhìn nó từ góc độ đơn giản hơn.' },
+      { badge: 'HÀI HÒA', stars: '★★★★☆', emoji: '⚖️', title: 'Vừa Đủ Là Đẹp', color: 'Be ấm', time: '12:00 – 14:00', action: 'Giữ cân bằng làm - nghỉ', msg: 'Đừng ép bản thân chạy quá sức. Làm tốt phần vừa tầm và giữ lại chút năng lượng cho buổi tối thư giãn nhé.' },
+      { badge: 'PHÉP MÀU', stars: '★★★★★', emoji: '🌠', title: 'Điều Ước Dịu Êm', color: 'Xanh tím', time: '21:00 – 23:00', action: 'Ghi mục tiêu tuần này', msg: 'Khi bạn rõ ràng về điều mình mong muốn và bình tĩnh tiến tới, những cơ hội trùng hợp đẹp đẽ sẽ bắt đầu xuất hiện.' },
+      { badge: 'LẠC QUAN', stars: '★★★★☆', emoji: '🌻', title: 'Hướng Về Phía Nắng', color: 'Vàng nắng', time: '08:00 – 10:00', action: 'Mở rèm đón sáng', msg: 'Ánh sáng tự nhiên và một thái độ cởi mở sẽ biến ngày hôm nay thành một ngày đầy năng lượng tích cực.' },
+      { badge: 'TRỌN VẸN', stars: '★★★★★', emoji: '🎐', title: 'Chuông Gió Gọi Vui', color: 'Xanh ngọc', time: '16:30 – 18:30', action: 'Tận hưởng khoảnh khắc', msg: 'Tạm cất điện thoại xuống mười lăm phút để thật sự thưởng thức món ăn, bầu trời hoặc cuộc trò chuyện trước mặt.' },
+      { badge: 'BẢN LĨNH', stars: '★★★★☆', emoji: '🦁', title: 'Điềm Tĩnh Tự Tin', color: 'Nâu vàng', time: '09:30 – 11:30', action: 'Nói điều mình nghĩ', msg: 'Bạn hoàn toàn có quyền từ chối nhẹ nhàng những điều làm mình quá tải. Sự rõ ràng luôn đáng được tôn trọng.' },
+      { badge: 'MƠ MỘNG', stars: '★★★★☆', emoji: '🫧', title: 'Thả Trôi Ý Nghĩ', color: 'Xanh pastel', time: '17:00 – 19:00', action: 'Thư giãn 5 phút', msg: 'Cho phép mình thảnh thơi một chút không có nghĩa là tụt lại. Đôi khi ý tưởng hay nhất đến lúc ta không gồng mình.' },
+      { badge: 'VIÊN MÃN', stars: '★★★★★', emoji: '🏮', title: 'Đêm Về Bình An', color: 'Đỏ trầm', time: '20:00 – 22:00', action: 'Khép lại ngày nhẹ nhàng', msg: 'Cuối ngày hãy tự vỗ vai mình một cái: bạn đã cố gắng hết sức trong khả năng của ngày hôm nay rồi.' },
     ];
-    let tarotFlipped = false, currentTarot = TAROT_FORTUNES[0];
+    let tarotFlipped = false, currentTarot = TAROT_FORTUNES[0], tarotBag = [];
+    function nextTarotFromBag() {
+      if (!tarotBag.length) {
+        tarotBag = TAROT_FORTUNES.map((_, i) => i);
+        for (let i = tarotBag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [tarotBag[i], tarotBag[j]] = [tarotBag[j], tarotBag[i]];
+        }
+      }
+      return TAROT_FORTUNES[tarotBag.pop()];
+    }
     function flipTarotCard() {
       const inner = document.getElementById('tarot-inner');
       if (!tarotFlipped) {
-        currentTarot = TAROT_FORTUNES[Math.floor(Math.random() * TAROT_FORTUNES.length)];
+        currentTarot = nextTarotFromBag();
         document.getElementById('tarot-badge').textContent = currentTarot.badge;
         document.getElementById('tarot-stars').textContent = currentTarot.stars;
         document.getElementById('tarot-emoji').textContent = currentTarot.emoji;
         document.getElementById('tarot-title').textContent = currentTarot.title;
         document.getElementById('tarot-msg').textContent = currentTarot.msg;
         document.getElementById('tarot-color').textContent = currentTarot.color;
+        const timeEl = document.getElementById('tarot-time');
+        if (timeEl) timeEl.textContent = currentTarot.time || 'Cả ngày';
         document.getElementById('tarot-action').textContent = currentTarot.action;
         inner.classList.add('rotate-y-180'); tarotFlipped = true;
         AudioStudio.chimeBell(); launchConfetti(35);
@@ -6618,49 +6915,75 @@
     }
     function copyTarotResult() {
       if (!tarotFlipped) { showToast('Hãy chạm lật lá bài trước nhé! 🃏'); return; }
-      copyTextValue(`Quẻ hôm nay: ${currentTarot.title} (${currentTarot.stars}) — ${currentTarot.msg} | Màu hợp vía: ${currentTarot.color}`, 'Đã sao chép quẻ hôm nay 🃏');
+      copyTextValue(`Quẻ hôm nay: ${currentTarot.title} (${currentTarot.stars}) — ${currentTarot.msg} | Màu hợp vía: ${currentTarot.color} | Giờ đẹp: ${currentTarot.time} | Gợi ý nhỏ: ${currentTarot.action}`, 'Đã sao chép quẻ hôm nay 🃏');
     }
 
-    // Góc Lời Vui Đổi Gió
+    // Góc Lời Vui Đổi Gió (50 câu duyên dáng, dùng shuffle bag không lặp)
     const FUN_QUOTES = [
-      { e: '😄', t: 'Tôi không hề lười biếng, tôi chỉ đang ở chế độ tiết kiệm năng lượng bảo vệ môi trường thôi!' },
-      { e: '🛌', t: 'Sáng nào cũng đấu tranh giữa "dậy sớm để thành công" và "ngủ thêm chút nữa". Và chiếc giường luôn thắng.' },
-      { e: '🧋', t: 'Người ta nói tiền không mua được hạnh phúc, nhưng ngồi uống trà sữa vẫn vui hơn ngồi khóc ngoài nắng.' },
-      { e: '🙃', t: 'Nếu cuộc đời ném cho bạn quả chanh, hãy xin thêm đường, đá và chút muối để pha nước uống cho mát!' },
-      { e: '⚡', t: 'Không có áp lực thì không có kim cương... nhưng áp lực quá thì thành than luôn, nhớ nghỉ ngơi nha!' },
-      { e: '🍜', t: 'Hôm nay quyết định ăn kiêng: chỉ ăn khi đói. Tiếc là bụng cứ đói đều đặn từ sáng tới tối.' },
-      { e: '🌻', t: 'Hãy sống như bông hoa hướng dương: luôn hướng về mặt trời... trừ buổi trưa nắng quá thì núp bóng râm.' },
-      { e: '🧠', t: 'Não người tiêu thụ rất nhiều năng lượng, nên ngồi suy nghĩ vẩn vơ cũng tính là đang tập thể dục đó!' },
-      { e: '✨', t: 'Hôm nay bạn chưa giàu cũng không sao cả, vì ít ra hôm nay bạn đang rất dễ thương!' },
-      { e: '🦦', t: 'Rái cá biển nắm tay nhau khi ngủ để không bị sóng cuốn trôi — dễ thương xỉu luôn!' },
-
-      { e: '📚', t: 'Mục tiêu hôm nay: đọc một trang sách. Kết quả: đọc xong mục lục và thấy mình cũng rất có tinh thần.' },
-      { e: '🧦', t: 'Đôi tất thất lạc trong máy giặt chắc đang bắt đầu một cuộc sống mới ở chiều không gian khác.' },
-      { e: '☕', t: 'Tôi không trì hoãn. Tôi chỉ đang cho deadline cơ hội được tỏa sáng đúng lúc.' },
-      { e: '🐈', t: 'Mèo ngủ 16 tiếng mỗi ngày. Cuối cùng cũng có một chuyên gia cân bằng cuộc sống để noi theo.' },
-      { e: '📝', t: 'Viết to-do list rất nhanh. Làm to-do list thì cần thêm một cuộc họp nội bộ.' },
-      { e: '🌧️', t: 'Trời mưa là thời tiết lý tưởng để ở nhà. Trời nắng cũng vậy. Tôi khá linh hoạt.' },
-      { e: '🍞', t: 'Bánh mì không phán xét bạn. Bánh mì chỉ hỏi: hôm nay ăn kèm gì?' },
-      { e: '🧹', t: 'Dọn phòng để tìm đồ thất lạc, rồi tìm thấy thêm ba món đồ mình cũng quên mất.' },
-      { e: '🧠', t: 'Não tôi có rất nhiều tab đang mở. Một tab phát nhạc, một tab lo xa, còn lại không nhớ để làm gì.' },
-      { e: '🪴', t: 'Cây cối lớn lên nhờ ánh sáng và nước. Tôi lớn lên nhờ lời khen và một bữa ăn ngon.' },
-      { e: '🛒', t: 'Vào siêu thị mua một món. Ra về với một túi đồ và câu hỏi: mình vào đây vì gì nhỉ?' },
-      { e: '🧋', t: 'Trà sữa không giải quyết được mọi vấn đề, nhưng ít nhất nó khiến cuộc họp với chiếc bụng vui hơn.' },
-      { e: '🕰️', t: 'Tôi rất giỏi quản lý thời gian. Chỉ là thời gian đôi khi không chịu hợp tác.' },
-      { e: '🎧', t: 'Bật một bài nhạc để tập trung. Ba bài sau vẫn đang chọn bài phù hợp để tập trung.' },
-      { e: '🐢', t: 'Đi chậm không sao. Quan trọng là đừng quên mình đang đi đâu — và mang theo nước.' },
-      { e: '🍜', t: 'Bản đồ cảm xúc của tôi có ba địa điểm: đói, sắp đói và vừa ăn xong nhưng vẫn nghĩ đến món tiếp theo.' },
-      { e: '🔋', t: 'Pin xã hội còn 2%. Xin phép chuyển sang chế độ tiết kiệm và trả lời bằng sticker.' },
-      { e: '🧸', t: 'Người trưởng thành cũng cần một món đồ dễ thương để nhắc rằng cuộc sống không chỉ có hóa đơn.' },
-      { e: '🧊', t: 'Tôi thích mọi thứ rõ ràng, đặc biệt là nước đá trong ly nước của mình.' },
-      { e: '📦', t: 'Mở hộp hàng mới là môn thể thao kết hợp giữa tò mò, kiên nhẫn và tìm kéo.' },
-      { e: '🌻', t: 'Hôm nay hãy nở hoa. Nhưng nhớ tưới nước và đừng quên bôi kem chống nắng.' },
-      { e: '🧭', t: 'Đôi khi đi lạc cũng là khám phá. Nhưng bật bản đồ lên thì vẫn yên tâm hơn.' },
+      { e: '😄', t: 'Tôi không hề lười biếng, tôi chỉ đang ở chế độ tiết kiệm năng lượng thân thiện với môi trường thôi!' },
+      { e: '🛌', t: 'Sáng nào cũng đấu tranh giữa "dậy sớm để thành công" và "ngủ thêm 5 phút". Và chiếc gối luôn thắng bằng kinh nghiệm.' },
+      { e: '🧋', t: 'Người ta nói tiền không mua được hạnh phúc, nhưng cầm ly trà sữa mát lạnh vẫn dễ chịu hơn đứng ngoài nắng.' },
+      { e: '🙃', t: 'Nếu cuộc đời ném cho bạn quả chanh, hãy xin thêm đường, đá và vài lá bạc hà để pha ly trà chanh giải nhiệt!' },
+      { e: '⚡', t: 'Không có áp lực thì không có kim cương... nhưng áp lực quá thì thành than luôn, nhớ nghỉ ngơi đúng lúc nha!' },
+      { e: '🍜', t: 'Hôm nay quyết định ăn kiêng thật nghiêm túc: chỉ ăn khi đói. Tiếc là bụng cứ đói đều đặn từ sáng tới tối.' },
+      { e: '🌻', t: 'Hãy sống như bông hoa hướng dương: luôn hướng về mặt trời... trừ buổi trưa nắng gắt thì núp bóng râm.' },
+      { e: '🧠', t: 'Não người tiêu thụ khoảng 20% năng lượng cơ thể, nên ngồi suy nghĩ vẩn vơ cũng coi như đang đốt calo nhẹ!' },
+      { e: '✨', t: 'Hôm nay bạn chưa giàu cũng không sao cả, vì ít ra hôm nay bạn đang sống rất đàng hoàng và đáng yêu!' },
+      { e: '🦦', t: 'Rái cá biển nắm tay nhau khi ngủ để không bị sóng cuốn trôi — thiên nhiên đôi khi lãng mạn hơn cả phim!' },
+      { e: '📚', t: 'Mục tiêu hôm nay: đọc xong một chương sách. Kết quả: đọc xong mục lục và thấy tinh thần học hỏi tăng vọt.' },
+      { e: '🧦', t: 'Những chiếc tất mất tích trong máy giặt chắc đang mở một câu lạc bộ riêng ở chiều không gian khác.' },
+      { e: '☕', t: 'Tôi không trì hoãn. Tôi chỉ đang cho deadline cơ hội được chứng tỏ sức mạnh tập trung của mình.' },
+      { e: '🐈', t: 'Mèo ngủ 16 tiếng mỗi ngày mà vẫn được yêu quý hết mực. Đúng là bậc thầy cân bằng cuộc sống.' },
+      { e: '📝', t: 'Viết danh sách việc cần làm mất 2 phút. Nhìn danh sách đó rồi thuyết phục bản thân bắt đầu mất 20 phút.' },
+      { e: '🌧️', t: 'Trời mưa rất hợp để ở nhà trùm chăn. Trời nắng gắt cũng vậy. Tôi là người thích nghi khá tốt.' },
+      { e: '🍞', t: 'Bánh mì không bao giờ phán xét bạn. Bánh mì chỉ hỏi một câu dịu dàng: hôm nay thêm ốp la hay pate?' },
+      { e: '🧹', t: 'Dọn phòng để tìm món đồ bị lạc, cuối cùng tìm thấy thêm ba món đồ mình quên hẳn từng mua.' },
+      { e: '🧠', t: 'Não tôi đang mở 17 tab cùng lúc: một tab phát nhạc, một tab nghĩ tối ăn gì, còn lại treo không rõ lý do.' },
+      { e: '🪴', t: 'Cây xanh lớn lên nhờ ánh nắng và nước. Tôi lớn lên nhờ lời khen đúng lúc và một bữa ăn nóng hổi.' },
+      { e: '🛒', t: 'Vào cửa hàng tiện lợi định mua đúng một chai nước. Bước ra với cả túi đồ và câu hỏi: sao nhanh vậy?' },
+      { e: '🧋', t: 'Trà sữa không giải quyết được mọi vấn đề, nhưng ít nhất nó giúp cuộc họp nội bộ với chiếc bụng êm đẹp hơn.' },
+      { e: '🕰️', t: 'Tôi rất biết quý trọng thời gian. Chỉ là hai ngày cuối tuần trôi nhanh hơn luật vật lý bình thường.' },
+      { e: '🎧', t: 'Mở nhạc lên để tập trung làm việc. Hai mươi phút sau vẫn đang nghiêm túc chọn playlist hoàn hảo để bắt đầu.' },
+      { e: '🐢', t: 'Đi chậm không sao hết. Quan trọng là đừng quên mình đang đi đâu — và nhớ mang theo bình nước.' },
+      { e: '🍜', t: 'Bản đồ cảm xúc của tôi gồm ba trạng thái chính: đói, hơi đói và vừa ăn no nhưng vẫn tò mò món tráng miệng.' },
+      { e: '🔋', t: 'Pin xã hội còn 5%. Xin phép bật chế độ tiết kiệm và phản hồi bằng những chiếc sticker thiện chí.' },
+      { e: '🧸', t: 'Người lớn cũng cần vài niềm vui nhỏ xíu để nhớ rằng cuộc đời không chỉ xoay quanh hóa đơn và lịch họp.' },
+      { e: '🧊', t: 'Tôi thích mọi thứ rõ ràng, nhất là độ ngọt 50% và ít đá trong ly nước của mình.' },
+      { e: '📦', t: 'Mở kiện hàng mới đặt là môn thể thao kết hợp hài hòa giữa sự háo hức, kiên nhẫn và công cuộc đi tìm kéo.' },
+      { e: '🌻', t: 'Hôm nay hãy tự tin tỏa sáng. Nhưng nhớ uống đủ nước và đừng quên chống nắng trước khi ra đường.' },
+      { e: '🧭', t: 'Đôi khi đi nhầm đường cũng giúp thấy quán ngon mới. Tuy nhiên bật bản đồ lên thì vẫn đỡ quay xe hơn.' },
+      { e: '⏰', t: 'Đặt 5 cái báo thức cách nhau 5 phút không phải vì cẩn thận, mà là để tạo cảm giác mình có nhiều cơ hội.' },
+      { e: '📱', t: 'Tự nhủ lướt điện thoại đúng 5 phút rồi đi ngủ. Ngoảnh lại đã thấy đồng hồ chuyển sang ngày hôm sau.' },
+      { e: '🍲', t: 'Câu hỏi triết học khó nhất mỗi ngày không phải "ta là ai", mà là "trưa nay ăn gì cho đỡ ngán?".' },
+      { e: '💸', t: 'Lương về giống như một vị khách lịch sự: ghé thăm chớp nhoáng, chào hỏi vài câu rồi đi thanh toán hóa đơn.' },
+      { e: '🪑', t: 'Đang ngồi gù lưng đúng không? Thẳng lưng lên nào, chiếc cột sống gửi lời cảm ơn chân thành đến bạn!' },
+      { e: '🌦️', t: 'Mang áo mưa thì trời nắng chang chang, để áo mưa ở nhà thì mây kéo tới như có hẹn trước.' },
+      { e: '🔋', t: 'Mình sạc điện thoại mỗi khi nó xuống 20%, vậy mà lại hay bắt bản thân cố tiếp dù năng lượng đã về 5%.' },
+      { e: '🥛', t: 'Uống một ngụm nước mát ngay bây giờ đi — coi như bạn vừa làm một việc tốt cho bản thân trong hôm nay.' },
+      { e: '🎶', t: 'Một bài hát đúng tâm trạng đôi khi hiệu quả ngang một cuộc trò chuyện dài hai tiếng đồng hồ.' },
+      { e: '🐾', t: 'Gặp một chú mèo hay chú chó ngoài đường mà nó chịu cho xoa đầu: chính thức được tính là ngày đại cát!' },
+      { e: '🍰', t: 'Định luật bảo toàn đồ ngọt: dù bữa chính có no đến đâu, dạ dày vẫn luôn chừa sẵn một ngăn riêng cho món tráng miệng.' },
+      { e: '🌤️', t: 'Những ngày chẳng có kế hoạch gì đặc biệt đôi khi lại là những ngày khiến ta thấy dễ thở nhất.' },
+      { e: '💻', t: 'Kỹ năng sinh tồn thời hiện đại: nhớ bấm Ctrl + S trước khi mọi thứ kịp trở thành kỷ niệm.' },
+      { e: '🚶', t: 'Đi bộ 10 phút hít thở khí trời đôi khi gỡ rối được cả bài toán mà bạn ngồi nhìn màn hình cả tiếng chưa ra.' },
+      { e: '🛋️', t: 'Lịch trình cuối tuần lý tưởng: không chuông báo thức, không vội vàng và không phải giải thích với ai.' },
+      { e: '☕', t: 'Cà phê sáng không thay đổi được lịch làm việc, nhưng ít ra nó giúp ta nhìn lịch làm việc với thái độ bình tĩnh hơn.' },
+      { e: '📖', t: 'Mua sách và đọc sách là hai sở thích hoàn toàn độc lập, và cả hai đều mang lại niềm vui chính đáng!' },
+      { e: '🌈', t: 'Chuyện hôm nay có hơi lộn xộn một chút cũng chẳng sao — vài tháng nữa nhìn lại có khi lại thấy buồn cười.' },
     ];
-    let lastFunIdx = -1;
+    let funQuoteBag = [], lastFunIdx = -1;
     function nextFunQuote(sfx = false) {
-      let idx = Math.floor(Math.random() * FUN_QUOTES.length);
-      if (idx === lastFunIdx) idx = (idx + 1) % FUN_QUOTES.length;
+      if (!funQuoteBag.length) {
+        funQuoteBag = FUN_QUOTES.map((_, i) => i);
+        for (let i = funQuoteBag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [funQuoteBag[i], funQuoteBag[j]] = [funQuoteBag[j], funQuoteBag[i]];
+        }
+      }
+      let idx = funQuoteBag.pop();
+      if (idx === lastFunIdx && funQuoteBag.length) {
+        const alt = funQuoteBag.pop(); funQuoteBag.unshift(idx); idx = alt;
+      }
       lastFunIdx = idx;
       const item = FUN_QUOTES[idx];
       document.getElementById('fun-quote-emoji').textContent = item.e;
@@ -6853,29 +7176,336 @@
     [convPrice, convWage].forEach((inp) => inp.addEventListener('input', () => { const v = parseVND(inp.value); inp.value = v ? fmtVND(v) : ''; updateConverter(); }));
     document.getElementById('conv-name').addEventListener('input', updateConverter);
 
-    // Văn Mẫu Hủy Kèo / Xin Nghỉ
+    // Văn Mẫu Hủy Kèo / Xin Nghỉ (đúng vai vế theo từng người nhận, tự nhiên & gửi thật được ngay)
     const excuseState = { recipient: 'friends', situation: 'cancel', level: 5 };
-    const EXCUSE_GREET = { boss: 'Dạ anh/chị ơi,', teacher: 'Dạ thưa thầy/cô,', friends: 'Ê tụi bây ơi,', lover: 'Người thương ơi,' };
-    const EXCUSE_BODIES = {
-      cancel: {
-        low: ['hôm nay mình hơi mệt nên xin phép về nghỉ sớm nhé, hẹn hôm khác mình mời nước bù lại!', 'đột xuất gia đình có việc cần xử lý nên không đi cùng được rồi, tiếc quá!'],
-        mid: ['chuẩn bị thay đồ xong xuôi rồi mà con xe dở chứng không nổ máy, chắc ông trời kêu ở nhà tiết kiệm tiền rồi!', 'pin xã hội hôm nay tụt về mức báo động rồi, cho mình về sạc pin bữa nay nha!'],
-        high: ['vừa mở cửa thấy con mèo hàng xóm nhìn bằng ánh mắt trầm cảm, phải ở lại tâm sự động viên nó!', 'hôm nay chiếc giường tự nhiên phát sinh lực hút trọng trường mạnh quá khiến không thể tách rời được!'],
+    const EXCUSE_TEMPLATES = {
+      friends: {
+        cancel: {
+          low: [
+            'Mọi người ơi, hôm nay mình có việc đột xuất ở nhà nên không qua kịp rồi. Thật sự xin lỗi cả nhà, để hôm tới mình mời nước bù lại nhé!',
+            'Nay người mình hơi đuối với đau đầu nhẹ nên xin phép ở nhà nghỉ sớm nha. Chúc cả nhà đi chơi vui vẻ, lần sau mình đi bù nhiệt tình!',
+            'Ui nay mình bị kẹt việc phát sinh đến tối muộn nên đành lỡ hẹn hôm nay rồi. Xin lỗi mọi người nhiều, có gì chụp ảnh gửi vào nhóm cho mình xem ké với nha.',
+            'Hôm nay lịch gia đình mình thay đổi đột ngột nên không đi cùng mọi người được. Hẹn cả nhà cuối tuần sau mình bao kèo cà phê chuộc lỗi nhé!',
+          ],
+          mid: [
+            'Cả nhà ơi, nay mình cạn sạch pin từ chiều tới giờ, sợ ra ngoài ngồi lại làm tụt mood mọi người mất. Cho mình khất kèo hôm nay để sạc pin, tuần sau gặp bù nha!',
+            'Định thay đồ đi rồi mà trời với công việc hôm nay hợp sức giữ chân mình ở nhà luôn. Thôi cho mình xin phép vắng mặt một bữa, lần sau mình có mặt sớm nhất đội!',
+            'Xin lỗi mọi người nha, nay mình bị dí việc phút chót không kịp trở tay. Cả nhà cứ triển trước đi, bữa tới mình chủ động đặt bàn bù lại cho!',
+            'Nay ví với sức khỏe mình đều đang báo đèn vàng rồi, cho mình xin phép ở nhà dưỡng sức một hôm nha. Hẹn kèo trà đá hoặc cà phê tuần tới nhé!',
+          ],
+          high: [
+            'Mọi người ơi, hôm nay pin xã hội của mình tụt nhanh hơn pin điện thoại cũ nữa rồi. Cho mình xin phép nạp lại năng lượng tối nay, hẹn bữa sau trở lại lợi hại gấp đôi nha!',
+            'Tình hình là mình đã lên đồ sẵn sàng trong tâm trí, còn ngoài đời thì việc nhà giữ lại mất rồi. Cả nhà cứ ăn ngon chơi vui, phần kèo bù cứ ghi sổ cho mình!',
+            'Nay lịch trình của mình bị xoay như chong chóng, chắc phải xin khất kèo tối nay thật rồi. Mọi người đi chơi vui nha, nhớ đừng nói xấu đứa vắng mặt là được!',
+            'Hôm nay mình xin phép dùng thẻ miễn trừ một buổi vì cơ thể đang đòi đi ngủ sớm bất thường. Hẹn lần sau mình có mặt đúng giờ và mời nước tạ lỗi cả hội!',
+          ],
+        },
+        leave: {
+          low: [
+            'Mọi người ơi, hôm nay mình hơi mệt nên xin phép vắng buổi gặp/nhóm hôm nay nhé. Phần việc của mình mình sẽ hoàn thành và gửi lại đúng hạn.',
+            'Nay nhà mình có việc bận đột xuất nên mình không tham gia buổi hôm nay được. Có thông tin gì quan trọng mọi người nhắn lại giúp mình với nha, cảm ơn nhiều!',
+            'Xin phép cả nhóm cho mình nghỉ buổi hôm nay vì lịch cá nhân bị trùng giờ. Mình sẽ xem lại biên bản và cập nhật phần việc ngay tối nay.',
+            'Hôm nay sức khỏe mình không ổn lắm nên xin nghỉ một buổi để hồi phục. Mọi người cứ trao đổi nhé, cần gì cứ tag mình trả lời ngay khi xem được.',
+          ],
+          mid: [
+            'Cả nhà ơi, nay mình xin phép vắng mặt một buổi để xử lý nốt việc nhà nhé. Phần việc của mình đã ghi chú rõ rồi, mai mình quay lại chạy tiếp cùng mọi người!',
+            'Hôm nay mình hơi quá tải từ mấy hôm trước nên xin nghỉ một buổi lấy lại tinh thần. Cảm ơn mọi người nhiều, có gì cần hỗ trợ gấp cứ nhắn mình nha.',
+            'Nay lịch mình bị kẹt cứng vào đúng khung giờ họp/tụ tập nên đành xin vắng một hôm. Mình sẽ đọc kỹ tin nhắn nhóm để không bị lỡ nhịp nhé!',
+            'Cho mình xin phép nghỉ buổi hôm nay nha mọi người, tối nay mình xử lý xong việc sẽ gửi cập nhật đầy đủ vào nhóm.',
+          ],
+          high: [
+            'Hôm nay não mình đang chạy chế độ tiết kiệm năng lượng, xin phép cả nhóm cho nghỉ một buổi để khởi động lại cho mượt nha. Phần việc mình vẫn lo đủ!',
+            'Mình xin phép vắng buổi hôm nay để bảo trì sức khỏe định kỳ một chút. Mọi người cứ họp vui vẻ, phần mình làm xong sẽ gửi lên gọn gàng!',
+            'Nay thời tiết với khối lượng việc làm mình tụt mood nhẹ, cho mình xin nghỉ một buổi lấy lại phong độ nhé. Hôm sau quay lại chiến gấp đôi!',
+            'Xin phép vắng mặt một buổi hôm nay nhé cả nhà — vắng người chứ không vắng trách nhiệm đâu, deadline mình vẫn bám sát!',
+          ],
+        },
+        reply: {
+          low: [
+            'Xin lỗi nha, nãy giờ mình bận xử lý việc nên không cầm điện thoại, giờ mới thấy tin nhắn của bạn nè!',
+            'Ôi mình xin lỗi rep trễ quá, nãy giờ mình tập trung làm việc nên để máy im lặng. Giờ mình rảnh rồi, có chuyện gì kể mình nghe đi!',
+            'Sorry bạn nha, chiều nay mình di chuyển liên tục nên chưa kịp mở máy. Vừa về tới nơi là nhắn lại ngay nè!',
+            'Mình mới xong việc nên giờ mới đọc được tin nhắn. Xin lỗi để bạn đợi lâu nha, mình xử lý/trả lời ngay đây!',
+          ],
+          mid: [
+            'Xin lỗi rep muộn nha! Nãy mình thấy thông báo rồi định làm nốt 2 phút là trả lời, ai ngờ cuốn một mạch tới tận giờ luôn.',
+            'Úi sorry bạn nhiều, nãy mình gõ sẵn câu trả lời trong đầu kỹ lắm rồi mà quên mất chưa bấm gửi ngoài đời thật!',
+            'Nay máy mình để chế độ tập trung nên ẩn hết thông báo, giờ mở lên mới thấy tin nhắn của bạn. Đừng giận mình nha!',
+            'Vừa dứt tay khỏi mớ việc là mình mở tin nhắn trả lời liền nè. Xin lỗi để bạn chờ nhé, mời bạn một ly nước lần tới bù lại!',
+          ],
+          high: [
+            'Xin lỗi rep trễ nha! Mình vừa trải qua một buổi bận rộn tới mức điện thoại nằm ngay trước mặt mà nhìn không thấy luôn.',
+            'Sorry bạn nha, nãy mình tưởng đã rep rồi, mở lên xem lại mới thấy tin nhắn vẫn nằm yên trong ô nháp. Đúng là trí nhớ cá vàng!',
+            'Thông báo của bạn vừa kịp giải cứu mình khỏi đống việc ngập đầu nè. Xin lỗi để chờ lâu, giờ mình toàn tâm toàn ý nghe bạn đây!',
+            'Mình đây mình đây! Nãy giờ tắt thông báo học/làm bài nghiêm túc quá nên hơi mất kết nối với thế giới một xíu, đừng dỗi nha!',
+          ],
+        },
+        party: {
+          low: [
+            'Cảm ơn mọi người đã rủ nhé! Tiếc là tối nay mình có việc phải dậy sớm mai nên xin phép khất kèo này, chúc cả nhà liên hoan thật vui!',
+            'Nay dạ dày mình hơi yếu nên không ăn uống khuya cùng mọi người được rồi. Hẹn bữa khác khỏe hơn mình tham gia đầy đủ nhé!',
+            'Tối nay mình có lịch hẹn từ trước nên đành lỡ cuộc vui với cả nhà rồi. Mọi người cứ chơi hết mình nha!',
+            'Cảm ơn cả nhà nhớ tới mình, nhưng tuần này mình hơi bận nên xin hẹn lại dịp tới nhé. Chúc mọi người tối nay thật vui vẻ!',
+          ],
+          mid: [
+            'Mọi người cứ đi vui vẻ nha, tuần này mình đang siết lại giờ ngủ với ví tiền một chút nên xin phép khất kèo này. Hẹn bữa cà phê cuối tuần nhé!',
+            'Thấy kèo hấp dẫn lắm nhưng tối nay mình cần ở nhà nghỉ ngơi để mai còn tỉnh táo. Mọi người đi nhớ giữ sức nha, lần sau mình bù!',
+            'Hôm nay mình xin phép làm khán giả từ xa nhé cả nhà, nay đi làm về hơi oải nên chỉ muốn ăn nhẹ rồi ngủ sớm thôi.',
+            'Cảm ơn mọi người rủ rê, nhưng tháng này mình đã dùng hết hạn mức đi chơi rồi. Hẹn kèo trà đá vỉa hè gọn nhẹ bữa khác nha!',
+          ],
+          high: [
+            'Nghe kèo là muốn đi liền mà chiếc ví với cái lưng mình đồng loạt giơ tay phản đối rồi. Chúc mọi người quẩy vui, mình xin hẹn kèo sau nhẹ nhàng hơn nhé!',
+            'Hôm nay mình đang theo lối sống lành mạnh ăn sạch ngủ sớm được hẳn… nửa ngày rồi, mọi người đừng rủ rê kẻo hỏng kế hoạch nha!',
+            'Xin phép khất kèo tối nay nhé cả nhà — tối nay mình đã có lịch hẹn quan trọng với cái chăn ấm và giấc ngủ 8 tiếng rồi!',
+            'Cả nhà cứ vui hết mình đi nhé, mình ở nhà giữ sức để tuần sau còn đủ tỉnh táo nghe mọi người kể lại chiến tích tối nay!',
+          ],
+        },
       },
-      leave: {
-        low: ['em/mình xin phép nghỉ buổi hôm nay do sức khỏe không đảm bảo, em sẽ chủ động xem lại bài đầy đủ ạ.', 'gia đình có việc đột xuất trong hôm nay nên xin phép nghỉ một buổi ạ.'],
-        mid: ['tối qua thức khuya ôn bài quá nên sáng nay người hơi lảo đảo, xin phép nghỉ một buổi nạp lại năng lượng ạ!', 'sáng nay trời mưa làm con xe cũng muốn nghỉ phép theo, xin phép cho em làm từ xa nhé!'],
-        high: ['sáng nay mở mắt ra thấy mình đang ở chế độ cập nhật hệ điều hành chưa xong, xin nghỉ để khởi động lại!', 'linh hồn em đã đến nơi rồi nhưng thể xác vẫn đang bị kẹt trong chăn chưa thoát ra được!'],
+      boss: {
+        cancel: {
+          low: [
+            'Dạ anh/chị ơi, hôm nay em có việc gia đình đột xuất cần xử lý ngay nên em xin phép dời lịch hẹn hôm nay sang thời điểm thuận tiện hơn cho anh/chị ạ. Em rất xin lỗi vì sự bất tiện này và sẽ chủ động gửi lại cập nhật công việc trước cuối ngày ạ.',
+            'Dạ em chào anh/chị ạ. Hôm nay sức khỏe em không được tốt nên em xin phép hủy lịch gặp chiều nay để nghỉ ngơi ạ. Mọi nội dung cần trao đổi em xin phép gửi qua email/tin nhắn chi tiết để không ảnh hưởng tiến độ ạ.',
+            'Dạ anh/chị ơi, lịch cá nhân của em hôm nay phát sinh việc gấp không thể sắp xếp kịp giờ hẹn. Em thành thật xin lỗi anh/chị và mong anh/chị cho em xin dời sang sáng mai hoặc khung giờ phù hợp với anh/chị ạ.',
+            'Dạ em xin lỗi anh/chị vì báo hơi gấp ạ, hôm nay em có việc riêng đột xuất nên chưa thể tham dự đúng hẹn. Em đã chuẩn bị sẵn tài liệu cần thiết và xin gửi trước để anh/chị tiện xem ạ.',
+          ],
+          mid: [
+            'Dạ anh/chị ơi, hôm nay em hơi bị dồn lịch cá nhân ngoài dự kiến nên xin phép anh/chị cho em dời buổi hẹn hôm nay sang ngày mai ạ. Em sẽ sắp xếp gọn gàng các đầu việc để trao đổi nhanh gọn nhất ạ.',
+            'Dạ anh/chị ơi, chiều nay thời tiết và sức khỏe không ủng hộ em lắm nên em xin phép chuyển lịch gặp sang buổi khác hoặc trao đổi nhanh online nếu anh/chị tiện ạ. Em cảm ơn anh/chị nhiều ạ!',
+            'Dạ em xin phép anh/chị cho em khất lịch hẹn hôm nay nhé ạ, em có chút việc đột xuất cần xử lý trong chiều nay. Em sẽ chủ động cập nhật tiến độ công việc đầy đủ qua tin nhắn ạ.',
+            'Dạ anh/chị ơi, em rất tiếc nhưng hôm nay em không kịp thu xếp qua đúng giờ được ạ. Anh/chị cho em xin phép hẹn lại vào khung giờ anh/chị rảnh gần nhất nhé ạ.',
+          ],
+          high: [
+            'Dạ anh/chị ơi, hôm nay mọi thứ đột nhiên dồn vào cùng một khung giờ khiến em xoay không kịp tay ạ. Anh/chị cho em xin phép dời lịch hẹn sang hôm sau nhé, em hứa hôm đó chuẩn bị thật chu đáo và mời anh/chị ly cà phê tạ lỗi ạ!',
+            'Dạ báo cáo anh/chị, hôm nay năng lượng của em hơi sụt nhẹ nên em xin phép lùi lịch gặp lại một hôm để nạp pin cho tỉnh táo nhất khi trao đổi với anh/chị ạ. Em vẫn bám sát công việc đầy đủ ạ!',
+            'Dạ anh/chị ơi, nay việc cá nhân bất ngờ “gõ cửa” đúng phút 89 nên em đành xin phép dời buổi hẹn hôm nay ạ. Em cảm ơn anh/chị đã thông cảm, mai em sẽ cập nhật gọn gàng ngay ạ!',
+            'Dạ anh/chị cho em xin sử dụng quyền “dời lịch một nhịp” hôm nay nhé ạ, em có việc gấp cần giải quyết trong chiều nay. Mọi đầu việc cần gấp em vẫn online hỗ trợ ngay ạ!',
+          ],
+        },
+        leave: {
+          low: [
+            'Dạ em chào anh/chị ạ. Hôm nay sức khỏe em không đảm bảo (bị mệt/sốt nhẹ) nên em xin phép nghỉ một ngày để nghỉ ngơi ạ. Các đầu việc gấp trong ngày em đã bàn giao và có thể hỗ trợ qua tin nhắn nếu thực sự cần thiết ạ. Em cảm ơn anh/chị!',
+            'Dạ anh/chị ơi, gia đình em có việc đột xuất cần giải quyết trong hôm nay nên em xin phép nghỉ phép một buổi/một ngày ạ. Em sẽ chủ động làm bù và đảm bảo tiến độ công việc tuần này không bị ảnh hưởng ạ.',
+            'Dạ em xin phép anh/chị cho em nghỉ buổi sáng/chiều hôm nay để đi khám sức khỏe định kỳ ạ. Em đã sắp xếp trước các đầu việc ưu tiên và sẽ quay lại xử lý đầy đủ ngay khi xong ạ.',
+            'Dạ anh/chị ơi, em xin phép nghỉ ngày hôm nay vì lý do cá nhân đột xuất ạ. Em đã cập nhật tiến độ hiện tại trên file chung để mọi người tiện theo dõi, rất mong anh/chị thông cảm ạ.',
+          ],
+          mid: [
+            'Dạ anh/chị ơi, hôm nay người em hơi mệt nhẹ, em xin phép anh/chị cho em làm việc tại nhà (hoặc nghỉ buổi chiều) để hồi sức ạ. Em vẫn giữ liên lạc đầy đủ và hoàn thành các đầu việc đúng hạn ạ.',
+            'Dạ sáng nay mưa lớn/đường ngập quá mà em cũng hơi cảm nhẹ, anh/chị cho em xin phép làm việc từ xa hôm nay nhé ạ. Em sẽ online đúng giờ và cập nhật tiến độ đầy đủ ạ!',
+            'Dạ anh/chị ơi, hôm nay em có việc cá nhân cần có mặt ở nhà nên xin phép nghỉ phép một buổi ạ. Em đã xử lý xong phần gấp từ sáng và sẽ hoàn thiện phần còn lại ngay khi quay lại ạ.',
+            'Dạ em chào anh/chị, mấy hôm nay em hơi thiếu ngủ nên sáng nay người hơi uể oải. Anh/chị cho em xin phép nghỉ hôm nay để hồi phục sức khỏe, mai em quay lại làm việc thật hiệu quả ạ.',
+          ],
+          high: [
+            'Dạ báo cáo anh/chị, hôm nay sức khỏe em đang báo “pin yếu cần sạc gấp” nên em xin phép nghỉ một ngày để hồi phục phong độ ạ. Mọi việc gấp em đã chuẩn bị sẵn, mai em quay lại chạy hết công suất ạ!',
+            'Dạ anh/chị ơi, sáng nay trời mưa làm con xe em cũng có dấu hiệu muốn nghỉ phép theo ạ. Anh/chị cho em xin phép làm việc online hôm nay để đảm bảo cả an toàn lẫn tiến độ nhé ạ!',
+            'Dạ anh/chị ơi, hôm nay em xin phép nghỉ một buổi để “bảo trì” sức khỏe một chút ạ. Các đầu việc ưu tiên em đã xử lý gọn gàng trước khi xin phép rồi ạ, em cảm ơn anh/chị nhiều!',
+            'Dạ em xin phép anh/chị nghỉ hôm nay để giải quyết việc nhà đột xuất ạ. Em hứa mai quay lại tinh thần sảng khoái và làm việc gấp đôi để không phụ lòng anh/chị thông cảm ạ!',
+          ],
+        },
+        reply: {
+          low: [
+            'Dạ em xin lỗi anh/chị vì phản hồi muộn ạ. Nãy giờ em đang tập trung xử lý công việc (hoặc đang trên đường di chuyển) nên chưa kịp xem tin nhắn. Em đã nắm thông tin và sẽ triển khai ngay ạ.',
+            'Dạ em chào anh/chị, em thành thật xin lỗi vì trả lời chậm ạ. Em vừa xem được tin nhắn của anh/chị, em xin phép kiểm tra lại chi tiết và phản hồi đầy đủ trong ít phút nữa ạ.',
+            'Dạ em xin lỗi để anh/chị chờ ạ, lúc nãy điện thoại em để chế độ im lặng khi đang họp/làm việc. Em đã nhận yêu cầu và sẽ ưu tiên xử lý ngay bây giờ ạ.',
+            'Dạ em cảm ơn anh/chị đã nhắn ạ, em xin lỗi vì phản hồi hơi trễ. Em đã xem kỹ nội dung và gửi lại cập nhật chi tiết ngay dưới đây ạ.',
+          ],
+          mid: [
+            'Dạ em xin lỗi anh/chị vì rep hơi trễ ạ, nãy giờ em mải tập trung chốt nốt phần việc nên không để ý thông báo điện thoại. Em nhận thông tin ngay và xử lý liền đây ạ!',
+            'Dạ anh/chị ơi, em vừa xong việc cầm máy lên là thấy tin nhắn của anh/chị liền ạ. Em xin lỗi để anh/chị đợi một lát, em phản hồi ngay dưới đây nhé ạ.',
+            'Dạ em xin lỗi phản hồi muộn ạ, lúc nãy em đang di chuyển ngoài đường nên chưa tiện trả lời ngay. Giờ em đã về bàn làm việc và sẽ gửi kết quả sớm nhất cho anh/chị ạ.',
+            'Dạ anh/chị thông cảm cho em trả lời hơi chậm một chút ạ. Em đã đọc kỹ yêu cầu và đang triển khai ngay để kịp tiến độ ạ!',
+          ],
+          high: [
+            'Dạ em xin lỗi anh/chị vì rep chậm ạ, nãy em tập trung làm việc sâu quá nên tắt luôn thông báo cho khỏi xao nhãng. Giờ em đã có mặt và xử lý ngay yêu cầu của anh/chị đây ạ!',
+            'Dạ em thành thật xin lỗi để anh/chị chờ ạ — em vừa hoàn thành xong một đầu việc khác thì thấy tin nhắn của anh/chị ngay. Em ưu tiên xử lý việc này trước tiên luôn ạ!',
+            'Dạ em đây anh/chị ơi! Nãy điện thoại em để chế độ yên lặng mà nó yên lặng nhiệt tình quá nên giờ mới thấy tin. Em vào việc xử lý ngay lập tức ạ!',
+            'Dạ em xin lỗi anh/chị rep hơi muộn một nhịp ạ. Em đã tiếp nhận đủ thông tin và bắt tay làm ngay để gửi anh/chị sớm nhất nhé ạ!',
+          ],
+        },
+        party: {
+          low: [
+            'Dạ em cảm ơn anh/chị và mọi người đã rủ ạ! Tiếc là tối nay em có việc gia đình đã hẹn trước nên chưa thể tham gia cùng team được. Em chúc anh/chị và cả nhà buổi liên hoan thật vui vẻ ạ!',
+            'Dạ em rất cảm ơn lời mời của anh/chị ạ. Tối nay sức khỏe em không được ổn lắm nên em xin phép vắng mặt buổi liên hoan hôm nay. Hẹn dịp tới em sẽ tham gia đầy đủ cùng team ạ!',
+            'Dạ anh/chị ơi, tối nay em có lịch cá nhân khá gấp nên đành xin phép khất buổi gặp mặt hôm nay ạ. Em chúc mọi người có một buổi tối thật vui và gắn kết ạ!',
+            'Dạ em cảm ơn anh/chị đã mời ạ. Mai em có lịch dậy rất sớm nên tối nay em xin phép về nghỉ sớm ạ, rất mong dịp sau được tham gia trọn vẹn cùng mọi người ạ.',
+          ],
+          mid: [
+            'Dạ em cảm ơn anh/chị đã rủ ạ, tiếc quá tối nay em lại vướng chút việc nhà nên đành xin phép vắng mặt một bữa. Chúc anh/chị và team liên hoan thật vui nhé ạ!',
+            'Dạ nay dạ dày em hơi yếu nên em xin phép khất kèo ăn uống tối nay cùng mọi người ạ. Hẹn bữa tới khỏe khoắn hơn em sẽ có mặt đầy đủ cùng team ạ!',
+            'Dạ cảm ơn anh/chị nhiều ạ! Tối nay em hơi mệt sau cả tuần làm việc nên xin phép về sớm nạp lại năng lượng, chúc cả nhà mình ăn ngon chơi vui nhé ạ!',
+            'Dạ em tiếc lắm nhưng tối nay có hẹn trước với gia đình mất rồi ạ. Em xin phép hẹn lại team vào buổi tụ tập gần nhất nhé ạ!',
+          ],
+          high: [
+            'Dạ em cảm ơn anh/chị rủ rê ạ, nghe menu là thấy hấp dẫn rồi mà tối nay việc nhà giữ chân em mất tiêu. Chúc anh/chị và team liên hoan thật vui, nhớ chụp ảnh cho em xem ké với ạ!',
+            'Dạ tối nay em xin phép làm “cổ động viên từ xa” cho buổi liên hoan của team nhé anh/chị, mai em có lịch sớm nên cần sạc pin sớm một hôm ạ. Hẹn kèo sau em góp mặt đủ ạ!',
+            'Dạ nay cơ thể em phát tín hiệu cần ăn nhẹ ngủ sớm nên em đành xin phép khất tiệc tối nay ạ. Chúc anh/chị và mọi người có buổi tối thật vui và nhiều tiếng cười ạ!',
+            'Dạ tiếc quá tối nay em có việc riêng nên không kịp chung vui cùng cả nhà. Hẹn dịp tới em sẽ tham gia sớm nhất để bù lại buổi hôm nay ạ!',
+          ],
+        },
       },
-      reply: {
-        low: ['xin lỗi nhiều lắm vì nãy giờ bận quá không cầm điện thoại nên giờ mới thấy tin nhắn!', 'vừa mới xong việc cầm máy lên là rep ngay nè, đừng giận nha!'],
-        mid: ['nãy trong đầu đã trả lời đầy đủ rồi mà quên bấm nút gửi ra ngoài mất tiêu!', 'điện thoại để chế độ im lặng xong nó im luôn tới giờ mới chịu hiện thông báo!'],
-        high: ['sóng Wi-Fi nhà mình nãy giờ bị gió thổi lệch hướng nên tin nhắn bay lòng vòng giờ mới đáp xuống!', 'vừa mới đi du hành thời gian vài tiếng về tới nơi là mở máy trả lời liền nè!'],
+      teacher: {
+        cancel: {
+          low: [
+            'Dạ em chào thầy/cô ạ. Hôm nay em có việc gia đình đột xuất nên em xin phép thầy/cô cho em dời lịch hẹn trao đổi hôm nay sang buổi khác thuận tiện cho thầy/cô ạ. Em rất xin lỗi vì làm ảnh hưởng đến thời gian của thầy/cô ạ.',
+            'Dạ thưa thầy/cô, hôm nay sức khỏe em không đảm bảo nên em xin phép không thể đến gặp theo lịch hẹn được ạ. Em xin phép gửi nội dung cần hỏi qua email trước và hẹn gặp thầy/cô vào buổi tới ạ.',
+            'Dạ em chào thầy/cô ạ. Vì lịch cá nhân hôm nay phát sinh việc gấp ngoài ý muốn nên em xin phép hủy lịch hẹn hôm nay ạ. Em thành thật xin lỗi thầy/cô và rất mong được thầy/cô sắp xếp lại một buổi khác ạ.',
+            'Dạ thưa thầy/cô, hôm nay em bị trùng lịch đột xuất không thể thu xếp kịp giờ gặp. Em xin lỗi thầy/cô rất nhiều và sẽ chủ động liên hệ lại để xin lịch hẹn mới ạ.',
+          ],
+          mid: [
+            'Dạ thưa thầy/cô, hôm nay em có chút việc bận đột xuất ở nhà nên chưa kịp lên gặp thầy/cô đúng giờ hẹn ạ. Em xin phép thầy/cô cho em hẹn lại vào buổi học tới hoặc khung giờ thầy/cô rảnh ạ. Em cảm ơn thầy/cô nhiều ạ!',
+            'Dạ em chào thầy/cô ạ, nay người em hơi mệt nhẹ nên em xin phép lùi buổi trao đổi hôm nay lại nhé ạ. Em sẽ chuẩn bị kỹ câu hỏi và tài liệu để buổi sau trao đổi thật gọn gàng ạ.',
+            'Dạ thầy/cô ơi, chiều nay đường xa/thời tiết hơi bất tiện và em có việc gấp ở nhà nên em xin phép chuyển lịch hẹn hôm nay sang hôm khác ạ. Em cảm ơn thầy/cô đã thông cảm ạ.',
+            'Dạ em xin lỗi thầy/cô vì báo hơi sát giờ ạ, hôm nay em không kịp thu xếp qua trường. Nếu tiện em xin phép gửi bài/câu hỏi qua tin nhắn hoặc email trước để thầy/cô xem qua giúp em ạ.',
+          ],
+          high: [
+            'Dạ thưa thầy/cô, hôm nay mọi việc bất ngờ dồn lại cùng lúc khiến em không kịp qua đúng hẹn ạ. Em rất mong thầy/cô thông cảm cho em dời lịch sang buổi gần nhất, em hứa sẽ chuẩn bị bài thật chỉn chu để bù lại ạ!',
+            'Dạ thầy/cô ơi, hôm nay sức khỏe em hơi “đình công” nhẹ nên em xin phép hẹn lại thầy/cô buổi sau để lên gặp với tinh thần tỉnh táo nhất ạ. Em cảm ơn thầy/cô nhiều ạ!',
+            'Dạ em xin lỗi thầy/cô ạ, hôm nay việc cá nhân đột xuất làm em lỡ mất lịch hẹn quý giá này. Thầy/cô cho em xin phép hẹn lại vào buổi tới, em sẽ có mặt sớm trước giờ ạ!',
+            'Dạ thưa thầy/cô, hôm nay em có sự cố nhỏ trên đường nên không kịp tới gặp thầy/cô. Em xin phép gửi trước phần chuẩn bị của em và hẹn gặp trực tiếp thầy/cô vào buổi học kế tiếp ạ.',
+          ],
+        },
+        leave: {
+          low: [
+            'Dạ em chào thầy/cô ạ. Em tên là [Tên của bạn], lớp [Tên lớp]. Hôm nay sức khỏe em không đảm bảo nên em xin phép thầy/cô cho em nghỉ học buổi hôm nay ạ. Em sẽ chủ động chép bài và hoàn thành đầy đủ bài tập được giao ạ. Em cảm ơn thầy/cô!',
+            'Dạ thưa thầy/cô, gia đình em hôm nay có việc đột xuất cần giải quyết nên em xin phép vắng mặt buổi học hôm nay ạ. Em sẽ hỏi lại bạn bè nội dung bài giảng và nộp bài đầy đủ theo yêu cầu của thầy/cô ạ.',
+            'Dạ em chào thầy/cô ạ. Hôm nay em có lịch khám sức khỏe trùng với giờ học nên em xin phép nghỉ một buổi ạ. Em sẽ xem lại tài liệu và chuẩn bị bài đầy đủ cho buổi học tiếp theo ạ.',
+            'Dạ thưa thầy/cô, em xin phép nghỉ học buổi hôm nay vì lý do cá nhân đột xuất ạ. Em cam kết tự ôn lại bài giảng hôm nay và hoàn thành bài tập đúng hạn ạ. Em rất mong thầy/cô thông cảm ạ.',
+          ],
+          mid: [
+            'Dạ thưa thầy/cô, sáng nay em hơi mệt và đau đầu nhẹ nên sợ lên lớp không tập trung học tốt được ạ. Em xin phép thầy/cô cho em nghỉ buổi hôm nay, em sẽ mượn vở các bạn chép bài và làm bài tập đầy đủ ạ.',
+            'Dạ thầy/cô ơi, hôm nay nhà em có việc riêng cần em hỗ trợ nên em xin phép nghỉ một buổi ạ. Em sẽ chủ động cập nhật nội dung buổi học và hoàn thiện bài tập trước buổi tới ạ.',
+            'Dạ em chào thầy/cô, hôm nay trời mưa to/sức khỏe em hơi cảm lạnh nên em xin phép vắng mặt buổi học hôm nay để giữ sức ạ. Em sẽ tự đọc kỹ bài giảng và làm bài đầy đủ ạ.',
+            'Dạ thưa thầy/cô, em xin phép vắng buổi học hôm nay vì lịch cá nhân phát sinh đột xuất ạ. Em sẽ nhờ bạn ghi chú lại các dặn dò của thầy/cô để không bị bỏ lỡ nội dung nào ạ.',
+          ],
+          high: [
+            'Dạ thưa thầy/cô, hôm nay sức khỏe em hơi xuống pin nên em xin phép nghỉ một buổi để hồi sức cho buổi sau học thật tập trung ạ. Em hứa sẽ chép bài và làm bài tập đầy đủ không thiếu câu nào ạ!',
+            'Dạ thầy/cô ơi, sáng nay xe em bất ngờ giở chứng giữa đường nên em không kịp đến lớp đúng giờ ạ. Em xin phép thầy/cô cho em nghỉ buổi hôm nay và em sẽ tự ôn kỹ bài giảng hôm nay ạ.',
+            'Dạ em chào thầy/cô ạ, hôm nay em hơi bị cảm nhẹ nên xin phép ở nhà dưỡng sức một buổi để tránh lây sang các bạn cùng lớp ạ. Bài vở hôm nay em sẽ nhờ bạn gửi và hoàn thành đầy đủ ạ!',
+            'Dạ thưa thầy/cô, hôm nay em xin phép vắng mặt một buổi vì lý do sức khỏe ạ. Em sẽ chủ động xem lại slide bài học và chuẩn bị thật tốt cho buổi học tới ạ!',
+          ],
+        },
+        reply: {
+          low: [
+            'Dạ em chào thầy/cô ạ. Em rất xin lỗi vì trả lời tin nhắn của thầy/cô muộn ạ, nãy giờ em đang trong giờ học/làm việc nên không sử dụng điện thoại. Em đã đọc kỹ hướng dẫn của thầy/cô và sẽ thực hiện ngay ạ.',
+            'Dạ thưa thầy/cô, em thành thật xin lỗi vì phản hồi chậm ạ. Em vừa mới mở máy và thấy thông báo của thầy/cô. Em xin phép tiếp nhận và gửi lại kết quả sớm nhất ạ.',
+            'Dạ em xin lỗi thầy/cô vì giờ em mới trả lời ạ, lúc nãy em để điện thoại chế độ im lặng nên không thấy tin nhắn. Em cảm ơn thầy/cô đã nhắn và em sẽ làm theo đúng yêu cầu ạ.',
+            'Dạ em chào thầy/cô ạ, em xin lỗi để thầy/cô đợi phản hồi ạ. Em đã nắm rõ thông tin thầy/cô gửi và sẽ hoàn thiện đúng hạn ạ.',
+          ],
+          mid: [
+            'Dạ em xin lỗi thầy/cô vì trả lời hơi trễ ạ, lúc nãy em đang trên đường về nên chưa kịp xem tin nhắn. Em đã nhận được thông tin và sẽ làm ngay bây giờ ạ!',
+            'Dạ thầy/cô ơi, em vừa xong việc cầm máy lên là thấy tin của thầy/cô liền ạ. Em xin lỗi vì phản hồi chậm một chút, em cảm ơn thầy/cô nhiều ạ!',
+            'Dạ em xin lỗi thầy/cô rep muộn ạ, lúc nãy em tắt thông báo để tập trung làm bài nên chưa thấy tin nhắn ngay. Em đã nắm rõ và sẽ thực hiện đầy đủ ạ.',
+            'Dạ em cảm ơn thầy/cô đã nhắc ạ, em xin lỗi vì giờ mới phản hồi. Em sẽ kiểm tra lại và gửi thầy/cô sớm nhất trong hôm nay ạ.',
+          ],
+          high: [
+            'Dạ em xin lỗi thầy/cô vì rep hơi chậm một nhịp ạ! Nãy em tập trung ôn bài nên cất điện thoại ra xa, giờ mở lên mới thấy tin nhắn của thầy/cô. Em thực hiện ngay bây giờ ạ!',
+            'Dạ em chào thầy/cô, em xin lỗi để thầy/cô chờ ạ — điện thoại em để im lặng kỹ quá nên giờ em mới đọc được tin. Em đã nhận đủ thông tin và làm ngay ạ!',
+            'Dạ thầy/cô ơi, em vừa xong tiết/việc là vội mở máy trả lời thầy/cô ngay đây ạ. Em xin lỗi vì phản hồi trễ và cảm ơn thầy/cô rất nhiều ạ!',
+            'Dạ em thành thật xin lỗi thầy/cô vì trả lời muộn ạ. Em đã đọc kỹ dặn dò của thầy/cô và sẽ hoàn thành thật cẩn thận ạ!',
+          ],
+        },
+        party: {
+          low: [
+            'Dạ em cảm ơn thầy/cô và tập thể lớp đã mời ạ! Tiếc là tối nay em có việc gia đình đã sắp xếp trước nên không thể tham dự buổi gặp mặt được. Em kính chúc thầy/cô và mọi người có buổi tối thật ấm áp và vui vẻ ạ!',
+            'Dạ thưa thầy/cô, hôm nay sức khỏe em không được tốt nên em xin phép vắng mặt buổi liên hoan của lớp ạ. Em chúc thầy/cô nhiều sức khỏe và chúc cả lớp có nhiều kỷ niệm đẹp ạ!',
+            'Dạ em rất cảm ơn lời mời của thầy/cô ạ, nhưng tối nay em bị trùng lịch cá nhân không thể dời được. Em xin phép hẹn dịp khác sẽ tham gia đầy đủ cùng thầy/cô và các bạn ạ.',
+            'Dạ thưa thầy/cô, mai em có lịch đi sớm nên tối nay em xin phép không thể ở lại dự tiệc cùng lớp ạ. Em chúc thầy/cô và tập thể lớp buổi gặp mặt thật vui vẻ ạ!',
+          ],
+          mid: [
+            'Dạ em cảm ơn thầy/cô đã rủ ạ! Tiếc quá tối nay em vướng chút việc nhà nên đành xin phép khất buổi liên hoan này ạ. Chúc thầy/cô và các bạn có một buổi tối thật nhiều niềm vui nhé ạ!',
+            'Dạ thầy/cô ơi, nay sức khỏe em hơi mệt nhẹ nên em xin phép về nghỉ sớm ạ. Hẹn buổi gặp mặt lần sau em sẽ tham gia nhiệt tình cùng thầy/cô và lớp mình ạ!',
+            'Dạ em tiếc lắm nhưng tối nay em có hẹn trước với gia đình mất rồi ạ. Em chúc thầy/cô và mọi người ăn ngon, trò chuyện thật vui vẻ ạ!',
+            'Dạ em cảm ơn lời mời của thầy/cô ạ, tối nay em hơi kẹt lịch riêng nên xin phép vắng mặt một buổi. Em sẽ xem ảnh kỷ niệm của lớp mình sau ạ!',
+          ],
+          high: [
+            'Dạ em cảm ơn thầy/cô và lớp mình đã rủ ạ, nghe là thấy vui rồi nhưng tối nay việc nhà giữ chân em mất ạ. Em chúc thầy/cô và mọi người buổi tiệc thật vui, nhớ giữ lại ảnh đẹp cho em xem ké với ạ!',
+            'Dạ tối nay em xin phép cổ vũ tinh thần cho lớp mình từ xa ạ, vì nhà em có lịch riêng không trốn được. Hẹn dịp sau em sẽ có mặt sớm nhất cùng thầy/cô và mọi người ạ!',
+            'Dạ nay sức khỏe em hơi cần nghỉ sớm nên em xin phép khất buổi liên hoan tối nay ạ. Kính chúc thầy/cô và các bạn có một buổi tối thật vui và đáng nhớ ạ!',
+            'Dạ tiếc quá tối nay em lỡ mất kèo vui cùng thầy/cô và cả lớp. Hẹn lần tới em nhất định tham gia trọn vẹn để bù lại ạ!',
+          ],
+        },
       },
-      party: {
-        low: ['hôm nay dạ dày mình hơi yếu nên xin phép khất kèo nhậu bữa khác nhé, chúc mọi người vui vẻ!', 'tối nay mình có lịch phải dậy sớm mai nên xin phép về sớm giữ sức nhé!'],
-        mid: ['bác sĩ dặn dạo này phải hạn chế tụ tập để bảo vệ ví tiền và giấc ngủ, hẹn kèo trà đá nhé!', 'hôm nay mình đang theo chế độ sống lành mạnh được nửa ngày rồi, đừng rủ rê kẻo hỏng kế hoạch!'],
-        high: ['sao Thủy đang nghịch hành chiếu thẳng vào cung tiêu hóa, bước ra quán nhậu là dễ tốn tiền lắm nên mình xin ở nhà!', 'hôm nay mình bận làm chuyên gia tư vấn tâm lý cho chiếc gối ôm ở nhà rồi!'],
+      lover: {
+        cancel: {
+          low: [
+            'Người thương ơi, hôm nay mình có việc đột xuất ở nhà nên chưa qua gặp nhau được rồi. Thật sự xin lỗi nhiều lắm, để hôm tới mình bù lại một buổi đi ăn món bạn thích thật trọn vẹn nhé!',
+            'Nay người mình hơi mệt nhẹ nên chắc mình ở nhà nghỉ sớm một hôm nha. Xin lỗi làm lỡ hẹn hôm nay, tối rảnh gọi điện nói chuyện một lát cho đỡ nhớ nhé!',
+            'Xin lỗi nhiều lắm, hôm nay công việc phát sinh sát giờ nên mình không kịp qua đúng hẹn rồi. Đừng buồn nha, cuối tuần này mình dành trọn thời gian bù lại cho!',
+            'Hôm nay lịch gia đình mình thay đổi bất ngờ nên đành lỡ cuộc hẹn của hai đứa mất rồi. Mình áy náy lắm, hẹn sớm gặp lại để mời món ngon chuộc lỗi nha!',
+          ],
+          mid: [
+            'Ơi, nay công việc dí sát nút quá nên chắc mình phải xin khất kèo hôm nay rồi. Thương lắm đừng giận nha, hẹn bữa tới mình đưa đi ăn đúng quán bạn đang thèm!',
+            'Hôm nay mình hơi đuối sau cả ngày dài, sợ gặp nhau lại lờ đờ không chăm sóc bạn chu đáo được. Cho mình nghỉ tối nay nạp đầy năng lượng, mai gặp nhau thật tươi tỉnh nha!',
+            'Xin lỗi người thương nhiều lắm, nay trời với lịch việc đều không chiều lòng hai đứa rồi. Tối nay mình gọi video trò chuyện bù, rồi cuối tuần đi chơi bù gấp đôi nhé!',
+            'Đang háo hức gặp nhau lắm mà việc đột xuất lại kéo chân mất rồi. Cho mình ghi sổ một buổi hẹn thật xịn bù lại ngay khi rảnh nha!',
+          ],
+          high: [
+            'Người thương ơi, cho mình xin phép dùng quyền “khất hẹn một hôm” vì hôm nay bận xoay như chong chóng mất rồi. Đừng giận nha, lần sau gặp mình bao trọn từ bữa chính tới trà sữa luôn!',
+            'Hôm nay pin năng lượng của mình tụt còn có 5%, sợ ra gặp lại chỉ biết ngồi dựa vai ngủ gật mất thôi. Cho mình sạc pin tối nay để hôm sau gặp nhau thật sung sức nha!',
+            'Thật lòng là muốn chạy qua gặp lắm luôn, chỉ tiếc việc đột xuất không chịu buông tha. Tối nay gọi điện nghe giọng nhau một xíu cho bớt nhớ, rồi cuối tuần mình đền kèo xịn nhé!',
+            'Xin lỗi vì lỡ hẹn hôm nay nha! Mình đã tự phạt bản thân bằng cách lên sẵn kế hoạch ăn ngon cho buổi hẹn bù rồi, chỉ chờ bạn duyệt thôi đấy!',
+          ],
+        },
+        leave: {
+          low: [
+            'Người thương ơi, hôm nay mình hơi mệt nên xin phép nghỉ ngơi sớm một chút nha. Có gì mình sẽ nhắn ngay khi khỏe hơn, bạn cũng nhớ giữ gìn sức khỏe nhé!',
+            'Nay mình có việc gia đình cần tập trung xử lý nên có thể sẽ ít cầm điện thoại một buổi. Xong việc mình nhắn liền cho bạn yên tâm nha!',
+            'Hôm nay đầu óc mình hơi căng nên xin phép nghỉ một nhịp ngắn cho đỡ mệt nhé. Cảm ơn bạn lúc nào cũng hiểu và nhẹ nhàng với mình!',
+            'Mình xin phép ngủ sớm hôm nay để hồi lại sức nha. Chúc bạn buổi tối thật dịu dàng, sáng mai dậy mình nhắn liền!',
+          ],
+          mid: [
+            'Nay mình hơi hết pin nên xin phép “nghỉ giải lao” một buổi tối để nạp năng lượng nha. Tối nay ngủ sớm mai khỏe lại liền để còn đi chơi với bạn!',
+            'Hôm nay lịch việc dày quá nên cho mình xin vài tiếng tập trung xử lý cho xong hẳn nhé. Xong xuôi mình quay lại toàn tâm toàn ý với bạn ngay!',
+            'Nay người hơi uể oải nhẹ nên mình xin phép nghỉ sớm một hôm nha. Đừng lo nhé, chỉ cần ngủ một giấc sâu là mai lại tươi ngay thôi!',
+            'Cho mình xin phép nghỉ ngơi sớm hôm nay một chút nhé người thương. Nhớ ăn uống đầy đủ và đừng thức khuya quá nha!',
+          ],
+          high: [
+            'Báo cáo người thương, hôm nay mình xin phép nghỉ sớm để bảo dưỡng nhan sắc và sức khỏe, mai còn đủ tươi tắn gặp bạn nữa chứ!',
+            'Nay mình xin nghỉ phép một buổi tối để sạc đầy 100% năng lượng, hứa mai quay lại nhắn tin nhiệt tình bù lại hết luôn!',
+            'Cho mình xin “tạm ẩn” vài tiếng để xử lý gọn mớ việc tồn đọng nha. Xong việc mình tự động xuất hiện đòi thưởng ngay!',
+            'Hôm nay cho mình xin phép nghỉ sớm một chút nhé, nhưng trước khi ngủ vẫn phải nhắn chúc người thương ngủ thật ngon đã!',
+          ],
+        },
+        reply: {
+          low: [
+            'Xin lỗi người thương nhiều nha, nãy giờ mình bận việc không cầm điện thoại nên giờ mới thấy tin nhắn. Mình về rồi đây, hôm nay của bạn thế nào?',
+            'Vừa xong việc mở máy lên là mình nhắn lại liền nè! Xin lỗi để bạn chờ lâu nha, kể mình nghe hôm nay có gì vui không?',
+            'Nãy giờ mình di chuyển ngoài đường nên chưa kịp trả lời ngay. Xin lỗi nhiều nha, giờ mình rảnh hẳn rồi đây!',
+            'Xin lỗi rep trễ quá, nãy mình tập trung làm việc nên để máy im lặng. Đừng buồn nha, giờ mình nghe bạn kể chuyện nè!',
+          ],
+          mid: [
+            'Xin lỗi để người thương đợi lâu nha! Nãy mình thấy tin nhắn rồi định làm nốt một xíu là rep dài cho tử tế, ai ngờ cuốn mất luôn. Thương đừng giận nha!',
+            'Mình vừa dứt tay khỏi việc là chạy ngay vào khung chat đây nè. Xin lỗi rep muộn một chút, để lần tới gặp mình bù bằng cái ôm thật chặt nhé!',
+            'Úi nay điện thoại để im lặng nên không thấy thông báo của bạn, lỗi tại mình hết. Giờ mình rảnh rồi, muốn đi ăn hay nói chuyện gì mình chiều hết!',
+            'Xin lỗi rep chậm nha! Nãy giờ đầu óc cứ nghĩ lát xong việc sẽ nhắn cho bạn liền mà loay hoay mãi giờ mới xong thật nè.',
+          ],
+          high: [
+            'Người thương ơi đừng dỗi nha! Nãy mình rep trong đầu dài cả trang rồi mà quên mất tay chưa kịp bấm gửi. Giờ mình trả lời đàng hoàng đầy đủ đây!',
+            'Xin lỗi để bạn chờ lâu quá! Mình vừa thoát khỏi đống việc ngập đầu là việc đầu tiên làm ngay là mở tin nhắn tìm bạn nè!',
+            'Mình có mặt ngay đây! Nãy tắt thông báo làm việc chăm chỉ một xíu để cuối tuần rảnh đi chơi với bạn đó, đừng giận người chăm chỉ nha!',
+            'Xin lỗi rep trễ một nhịp nha — phạt mình một ly nước món bạn thích vào lần gặp tới nhé, đồng ý không nào?',
+          ],
+        },
+        party: {
+          low: [
+            'Người thương ơi, tối nay mình hơi mệt với mai có lịch sớm nên mình không đi tụ tập cùng mọi người được rồi. Bạn cứ đi chơi vui vẻ nhé, về muộn nhớ nhắn mình biết cho yên tâm!',
+            'Tối nay mình có việc nhà cần ở lại nên không đi cùng bạn được. Chúc bạn và mọi người có buổi tối thật vui, ăn ngon nhớ giữ sức nha!',
+            'Nay dạ dày mình hơi yếu nên mình xin phép ở nhà ăn nhẹ nghỉ sớm nhé. Bạn cứ đi chung vui với mọi người đi, đừng ngại nhé!',
+            'Tối nay mình bận hoàn thiện nốt việc cho kịp mai nên đành lỡ buổi tụ tập cùng bạn. Bạn đi chơi vui vẻ rồi về kể mình nghe nhé!',
+          ],
+          mid: [
+            'Tối nay mình hơi hết pin xã hội nên xin phép ở nhà nghỉ ngơi một hôm nhé. Bạn cứ đi chơi vui với mọi người, xong sớm thì ghé qua gặp nhau một lát nha!',
+            'Nay mình chỉ muốn ăn nhẹ rồi nằm nghỉ sớm thôi nên xin khất buổi tiệc tối nay nhé. Bạn đi vui vẻ, nhớ uống vừa phải và về an toàn nha!',
+            'Tối nay cho mình ở nhà sạc pin nhé người thương, tuần này mình đi nhiều hơi đuối rồi. Để cuối tuần hai đứa đi ăn riêng thoải mái hơn nha!',
+            'Mình xin phép vắng buổi tụ tập tối nay nhé, ở nhà lo xong việc cho thảnh thơi rồi mai hai đứa hẹn hò bù nha!',
+          ],
+          high: [
+            'Tối nay mình xin phép ở nhà làm “hậu phương” đợi bạn đi chơi về kể chuyện nhé, vì hôm nay năng lượng hơi cạn rồi. Bạn đi vui vẻ, nhớ về sớm với mình là được!',
+            'Nay đông người quá mình hơi ngại ồn, cho mình khất buổi tiệc tối nay nhé — hẹn đổi sang buổi hẹn hai đứa yên tĩnh hơn nha!',
+            'Tối nay mình xin phép hẹn hò với chiếc giường sớm một bữa để mai đủ sức chiều bạn cả ngày luôn. Bạn đi chơi thật vui và nhớ nhắn lúc về tới nhà nhé!',
+            'Mình ở nhà nghỉ ngơi nạp pin tối nay nha, bạn cứ đi vui với bạn bè đi — có món gì ngon nhớ chụp khoe mình thèm chơi nhé!',
+          ],
+        },
       },
     };
 
@@ -6883,8 +7513,8 @@
       const hint = document.getElementById('excuse-guidance');
       if (!hint) return;
       hint.textContent = (['boss', 'teacher'].includes(excuseState.recipient) && excuseState.level >= 8)
-        ? 'Bạn đang chọn mức “Diễn sâu”. Hãy dùng để giải trí; khi gửi thật cho Sếp/Thầy cô, nên chọn mức 1–7.'
-        : 'Mẹo nhỏ: Với Sếp hoặc Thầy cô, nên ưu tiên mức 1–7 để lời nhắn vẫn lịch sự nhé.';
+        ? 'Mức “Hóm hỉnh, có duyên” phù hợp khi bạn đã khá thân thiết với Sếp/Thầy cô; nếu cần thật trang trọng, hãy chọn mức 1–3.'
+        : 'Mẹo nhỏ: Lời nhắn đã tự điều chỉnh cách xưng hô theo người nhận — bạn có thể sao chép và sửa tên/giờ cho khớp tình huống thực tế.';
     }
     function setExcuseOption(type, val) {
       AudioStudio.softTap(); excuseState[type] = val;
@@ -6898,18 +7528,21 @@
     }
     function updateExcuseSlider(v) {
       excuseState.level = parseInt(v, 10);
-      document.getElementById('excuse-level-label').textContent = v <= 3 ? 'Chân thành thật thà' : v <= 7 ? 'Vừa phải duyên dáng' : 'Diễn sâu hết cỡ';
+      document.getElementById('excuse-level-label').textContent = v <= 3 ? 'Chân thành, lịch sự' : v <= 7 ? 'Khéo léo, tự nhiên' : 'Hóm hỉnh, có duyên';
       updateExcuseGuidance();
       generateExcuse(false);
     }
     function generateExcuse(sfx = false) {
       const tier = excuseState.level <= 3 ? 'low' : excuseState.level <= 7 ? 'mid' : 'high';
-      const list = EXCUSE_BODIES[excuseState.situation][tier];
-      const cur = document.getElementById('excuse-output').textContent;
-      let body = list[Math.floor(Math.random() * list.length)];
-      let full = `${EXCUSE_GREET[excuseState.recipient]} ${body}`;
-      if (list.length > 1 && full === cur) full = `${EXCUSE_GREET[excuseState.recipient]} ${list.find((x) => `${EXCUSE_GREET[excuseState.recipient]} ${x}` !== cur) || body}`;
-      document.getElementById('excuse-output').textContent = full;
+      const byRecipient = EXCUSE_TEMPLATES[excuseState.recipient] || EXCUSE_TEMPLATES.friends;
+      const bySituation = byRecipient[excuseState.situation] || byRecipient.cancel;
+      const list = bySituation[tier] || bySituation.low;
+      const outEl = document.getElementById('excuse-output');
+      const cur = outEl.textContent;
+      const candidates = list.length > 1 ? list.filter((x) => x !== cur) : list;
+      const picked = candidates[Math.floor(Math.random() * candidates.length)] || list[0];
+      outEl.textContent = picked;
+      outEl.classList.remove('soft-pop'); void outEl.offsetWidth; outEl.classList.add('soft-pop');
       if (sfx) AudioStudio.softTap();
     }
 
