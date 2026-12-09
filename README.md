@@ -118,3 +118,9 @@ Lưu ý: âm thanh được tổng hợp ngay trong trình duyệt. Nếu nghe t
 - Loại bỏ xung đột giữa `background-attachment: fixed`, `transition: background-color` trên `html`/`body` và `background` gradient trên `.surface-card`.
 - Tích hợp View Transitions API để chuyển cảnh cross-fade mượt mà khi đổi theme (có cơ chế khóa transition 1 khung hình làm dự phòng cho trình duyệt cũ và bỏ qua hiệu ứng thừa lúc khởi tạo).
 - Nâng phiên bản cache Service Worker lên `v7` để trình duyệt cập nhật ngay `index.html` mới.
+
+## Tinh chỉnh thị giác, xóa viền dày & dọn sạch mã nguồn (09/12/2026 — bản v8)
+
+- **Làm dịu 2 chủ đề sáng (`paper` Cà Phê Giấy & `sakura` Gió Hoa Anh Đào):** hạ độ chói nền và thẻ sang tông ấm/phấn mờ dịu (`#ebe2d3` / `#f5efe4` và `#efe2e7` / `#f7eff2`), bỏ lớp trộn trắng và `backdrop-filter` lồng nhau trên giao diện sáng, tăng độ tương phản chữ phụ, chữ mờ và chữ điểm nhấn (`>= 6.2:1`), đồng thời chỉnh màu phím Đàn Chill và bóng khí rõ nét hơn.
+- **Loại bỏ viền bao quanh dày khi chọn mục / ô nhập liệu:** xóa toàn bộ `outline: 2px/3px` lệch khung từng đè lên nhãn; tạo lớp `.field-input` đồng nhất bo góc và nền cho mọi ô nhập/chọn, tách khoảng cách nhãn rõ ràng (`flex-col gap-1.5`), chỉ hiện viền siêu mảnh `1px` ôm sát khi focus hoặc điều hướng bằng bàn phím.
+- **Dọn gọn & tối ưu mượt mà:** tái cấu trúc phần Custom CSS gọn gàng không trùng lặp media query, chỉ bật `will-change` trong lúc chuyển tab, gộp và debounce sự kiện `resize`, đồng bộ `offline.html` theo bảng màu mới và nâng Service Worker lên `v8`.
