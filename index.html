@@ -2188,7 +2188,7 @@
       --bg-mesh: radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.22), transparent 46%),
                  radial-gradient(circle at 84% 82%, rgba(245, 158, 11, 0.14), transparent 45%),
                  radial-gradient(circle at 52% 45%, rgba(56, 189, 248, 0.10), transparent 52%);
-      --bg-header: rgba(11, 16, 33, 0.90);
+      --bg-header: rgba(11, 16, 33, 0.94);
       --bg-card: rgba(20, 27, 52, 0.84);
       --bg-card-solid: #151d38;
       --bg-soft: rgba(255, 255, 255, 0.065);
@@ -2214,7 +2214,7 @@
       --bg-base: #ebe2d3;
       --bg-mesh: radial-gradient(circle at 14% 16%, rgba(196, 132, 68, 0.13), transparent 48%),
                  radial-gradient(circle at 86% 80%, rgba(168, 92, 54, 0.10), transparent 48%);
-      --bg-header: rgba(235, 226, 211, 0.94);
+      --bg-header: rgba(235, 226, 211, 0.96);
       --bg-card: #f5efe4;
       --bg-card-solid: #f5efe4;
       --bg-soft: rgba(88, 58, 36, 0.075);
@@ -2240,7 +2240,7 @@
       --bg-base: #0d1a22;
       --bg-mesh: radial-gradient(circle at 20% 18%, rgba(20, 184, 166, 0.18), transparent 48%),
                  radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.16), transparent 48%);
-      --bg-header: rgba(13, 26, 34, 0.90);
+      --bg-header: rgba(13, 26, 34, 0.94);
       --bg-card: rgba(20, 40, 52, 0.84);
       --bg-card-solid: #152b38;
       --bg-soft: rgba(153, 246, 228, 0.075);
@@ -2267,7 +2267,7 @@
       --bg-mesh: radial-gradient(circle at 14% 14%, rgba(214, 146, 174, 0.24), transparent 48%),
                  radial-gradient(circle at 86% 20%, rgba(176, 158, 222, 0.20), transparent 48%),
                  radial-gradient(circle at 50% 88%, rgba(226, 188, 142, 0.15), transparent 50%);
-      --bg-header: rgba(239, 226, 231, 0.94);
+      --bg-header: rgba(239, 226, 231, 0.96);
       --bg-card: #f7eff2;
       --bg-card-solid: #f7eff2;
       --bg-soft: rgba(132, 60, 86, 0.08);
@@ -2309,7 +2309,7 @@
       background-size: 100% 100%;
       color: var(--text-primary);
       overflow-x: clip;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
       font-synthesis: none;
       font-kerning: normal;
       text-rendering: optimizeLegibility;
@@ -2363,24 +2363,19 @@
       animation-timing-function: ease-out;
     }
 
-    /* Tiện ích bổ sung cho các thành phần động */
-    .hidden { display: none !important; }
+    /* Tiện ích bổ sung cho các thành phần động (không ghi đè .hidden trong @layer utilities) */
     .text-sec { color: var(--text-secondary); }
     .text-mut { color: var(--text-muted); }
     .bg-black\/55 { background-color: rgb(0 0 0 / 0.55); }
     .max-h-\[88vh\] { max-height: 88vh; }
     .shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
     .py-10 { padding-block: 2.5rem; }
-    .inset-x-0 { left: 0; right: 0; }
-    .bottom-0 { bottom: 0; }
+    .whitespace-nowrap { white-space: nowrap; }
     .max-w-\[112px\] { max-width: 112px; }
     @media (min-width: 40rem) {
       .sm\:max-w-\[145px\] { max-width: 145px; }
       .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
       .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
-    }
-    @media (min-width: 48rem) {
-      .md\:px-6 { padding-inline: 1.5rem; }
     }
 
     /* Thanh cuộn tinh gọn */
@@ -2746,9 +2741,64 @@
     .home-feature-cta { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent-text); font-size: 0.78rem; font-weight: 800; }
     .home-feature-card:hover .home-feature-cta { gap: 0.55rem; }
 
-    /* Banner cập nhật PWA & thanh phát nhạc nổi */
+    /* Header gọn 1 hàng trên Desktop & kính mờ chống lộ chữ khi cuộn */
+    .site-header {
+      background: var(--bg-header);
+      border-color: var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.65rem;
+      padding-block: 0.45rem;
+    }
+    .header-nav-wrap {
+      order: 3;
+      flex: 1 0 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .header-nav-arrow {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.55rem;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .header-nav-arrow.is-visible { display: inline-flex; }
+    #main-nav-scroller {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #main-nav-scroller::-webkit-scrollbar { display: none; }
+    .header-theme-btn {
+      min-width: 30px;
+      min-height: 30px;
+      padding: 0.2rem 0.35rem;
+      border-radius: 0.5rem;
+    }
+    .header-sfx-btn {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 0 0.4rem;
+    }
+
+    /* Banner cập nhật PWA & trình phát nhạc nổi gọn góc phải */
     .app-update-banner {
-      position: fixed; z-index: 100; left: 50%; bottom: 5.8rem; transform: translateX(-50%);
+      position: fixed; z-index: 100; left: 50%; bottom: 4.75rem; transform: translateX(-50%);
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       width: min(680px, calc(100vw - 24px)); padding: 0.8rem 0.9rem;
       border: 1px solid var(--border-hover); border-radius: 1.1rem;
@@ -2759,22 +2809,60 @@
     .app-update-banner.hidden { display: none; }
     .app-update-message { font-size: 0.78rem; line-height: 1.45; font-weight: 700; }
 
-    #mini-expanded-bar { max-width: min(420px, calc(100vw - 24px)); }
     .mini-player-dock {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      padding-right: max(1rem, calc((100vw - 1120px) / 2));
-      background: linear-gradient(to top,
-        color-mix(in srgb, var(--bg-header) 97%, transparent) 0%,
-        color-mix(in srgb, var(--bg-header) 88%, transparent) 72%,
-        transparent 100%);
-      border-top: 1px solid color-mix(in srgb, var(--border-subtle) 55%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right, 0px));
+      bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      display: flex;
+      justify-content: flex-end;
+      pointer-events: none;
     }
+    #mini-expanded-bar {
+      max-width: min(360px, calc(100vw - 24px));
+      padding: 0.3rem 0.45rem;
+    }
+    .mini-collapsed-pill {
+      position: relative;
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .mini-collapsed-pill.is-playing {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent), var(--shadow-card);
+    }
+    .mini-collapsed-pill.is-playing::after {
+      content: "";
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    .mini-ctrl-btn {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .mini-ctrl-btn:hover { opacity: 0.88; }
+    .mini-ctrl-btn:active { transform: scale(0.94); }
 
     /* Chế độ tối ưu cho thiết bị cấu hình thấp & giảm chuyển động */
     html[data-performance="lite"] body::after { filter: blur(10px); animation: none; opacity: calc(var(--glow-opacity) * 0.7); }
     html[data-performance="lite"] #atmosphere-canvas { opacity: 0.55; }
+    html[data-performance="lite"] .site-header {
+      background: var(--bg-card-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
     html[data-performance="lite"] :is(.backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-lg, .backdrop-blur-xl, .backdrop-blur-2xl) {
       -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
     }
@@ -2796,8 +2884,26 @@
     @media (min-width: 920px) {
       .home-card-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+    @media (min-width: 1080px) {
+      .header-inner {
+        flex-wrap: nowrap;
+        height: 3.5rem;
+        padding-block: 0;
+        gap: 0.65rem;
+      }
+      .header-nav-wrap {
+        order: 2;
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      #header-controls { order: 3; }
+      #main-nav-scroller { flex: 0 1 auto; }
+    }
     @media (max-width: 640px) {
-      body { letter-spacing: -0.008em; }
+      body {
+        letter-spacing: -0.008em;
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      }
       body::after { filter: blur(12px); animation-duration: 22s; }
       .surface-card-hover:hover { transform: none; }
       .home-categories { gap: 1.45rem; padding-bottom: 2rem; }
@@ -2806,28 +2912,31 @@
       .home-category-count { font-size: 0.62rem; }
       .home-feature-card { min-height: 0; padding: 1.1rem; gap: 0.85rem; }
       .home-feature-description { font-size: 0.78rem; }
-      .app-update-banner { bottom: 5.2rem; align-items: flex-start; flex-direction: column; gap: 0.65rem; }
-      .mini-player-dock { justify-content: center; padding: 0.55rem 0.5rem; }
-      #mini-expanded-bar { max-width: calc(100vw - 16px); }
+      .app-update-banner { bottom: 4.5rem; align-items: flex-start; flex-direction: column; gap: 0.65rem; }
+      .mini-player-dock {
+        right: 0.75rem;
+        bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+      }
+      #mini-expanded-bar { max-width: calc(100vw - 24px); }
     }
     @media (max-width: 360px) {
       #site-brand { gap: 0.35rem !important; }
-      #site-brand .brand-mark { width: 2.125rem !important; height: 2.125rem !important; min-width: 2.125rem !important; border-radius: 0.8rem; }
+      #site-brand .brand-mark { width: 1.85rem !important; height: 1.85rem !important; min-width: 1.85rem !important; border-radius: 0.65rem; }
       #site-brand .brand-title { font-size: 0.82rem; white-space: nowrap; }
       #header-controls { min-width: 0; gap: 0.2rem !important; }
       #theme-switcher { flex: 0 0 auto; gap: 0; padding: 0.1rem; }
-      #theme-switcher .theme-btn { flex: 0 0 30px; width: 30px !important; min-width: 30px !important; max-width: 30px !important; min-height: 32px; padding: 0 !important; }
-      #sfx-toggle-btn { flex: 0 0 34px; width: 34px !important; min-width: 34px !important; max-width: 34px !important; min-height: 36px; padding-inline: 0.2rem; }
+      #theme-switcher .theme-btn { flex: 0 0 28px; width: 28px !important; min-width: 28px !important; max-width: 28px !important; min-height: 30px; padding: 0 !important; }
+      #sfx-toggle-btn { flex: 0 0 32px; width: 32px !important; min-width: 32px !important; max-width: 32px !important; min-height: 32px; padding: 0 !important; }
     }
     @media (max-width: 330px) {
       .home-category-count { display: none; }
       #site-brand { gap: 0.25rem !important; flex-shrink: 1 !important; min-width: 0; }
-      #site-brand .brand-mark { flex: 0 0 28px; width: 28px !important; min-width: 28px !important; height: 28px !important; }
-      #site-brand .brand-title { font-size: 0.68rem !important; white-space: nowrap; }
+      #site-brand .brand-mark { flex: 0 0 26px; width: 26px !important; min-width: 26px !important; height: 26px !important; }
+      #site-brand .brand-title { font-size: 0.72rem !important; white-space: nowrap; }
       #header-controls { gap: 0.12rem !important; flex: 0 0 auto; }
       #theme-switcher { padding: 0.08rem !important; }
       #theme-switcher .theme-btn { flex: 0 0 26px; width: 26px !important; min-width: 26px !important; max-width: 26px !important; padding: 0 !important; }
-      #sfx-toggle-btn { flex: 0 0 30px; width: 30px !important; min-width: 30px !important; max-width: 30px !important; padding: 0 !important; }
+      #sfx-toggle-btn { flex: 0 0 28px; width: 28px !important; min-width: 28px !important; max-width: 28px !important; padding: 0 !important; }
     }
 </style>
 </head>
@@ -2846,57 +2955,52 @@
     </div>
   </aside>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-40 border-b transition-colors duration-300" style="background: var(--bg-header); border-color: var(--border-subtle);">
-    <div class="max-w-[1120px] mx-auto px-3.5 sm:px-6">
-      <div class="flex items-center justify-between h-16 gap-2">
-        <!-- Brand -->
-        <button id="site-brand" onclick="switchView('home')" class="flex items-center gap-2.5 group shrink-0 min-h-[44px] focus:outline-none">
-          <div class="brand-mark w-10 h-10 rounded-2xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-white" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-              <path d="M19 3v4"/><path d="M21 5h-4"/>
-            </svg>
-          </div>
-          <div class="text-left">
-            <div class="brand-title theme-heading font-bold text-base sm:text-lg leading-none tracking-tight">Tiệm Cảm Xúc</div>
-            <div class="text-[11px] text-mut hidden sm:block mt-0.5">Chữa lành, học tập &amp; giải trí nhẹ nhàng</div>
-          </div>
-        </button>
+  <!-- ==================== HEADER (GỌN 1 HÀNG TRÊN DESKTOP) ==================== -->
+  <header class="site-header sticky top-0 z-40 border-b transition-colors duration-300">
+    <div class="header-inner max-w-[1120px] mx-auto px-3.5 sm:px-6">
+      <!-- Brand gọn -->
+      <button id="site-brand" type="button" onclick="switchView('home')" class="flex items-center gap-2 group shrink-0 min-h-[38px]">
+        <span class="brand-mark w-8 h-8 rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform text-white" style="background: linear-gradient(135deg, var(--accent), var(--accent-2));">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            <path d="M19 3v4"/><path d="M21 5h-4"/>
+          </svg>
+        </span>
+        <span class="brand-title theme-heading font-bold text-sm sm:text-base leading-none tracking-tight whitespace-nowrap">Tiệm Cảm Xúc</span>
+      </button>
 
-        <!-- Right Controls: Quick Pomodoro + 4 Themes + Soft Tap Sound -->
-        <div id="header-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button onclick="switchView('study')" aria-label="Mở Góc Học Pomodoro và xem thời gian còn lại" class="hidden sm:flex items-center gap-1.5 surface-soft px-3 py-1.5 rounded-xl text-xs font-bold min-h-[40px] hover:opacity-90 transition-all" title="Mở Góc Học Pomodoro">
-            <span id="header-pomo-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="header-pomo-time" class="tabular-nums">25:00</span>
-          </button>
-
-          <div id="theme-switcher" class="flex items-center surface-soft rounded-xl p-1 gap-0.5" role="group" aria-label="Chọn không gian">
-            <button data-theme-btn="firefly" aria-label="Chọn giao diện Đêm Đom Đóm" aria-pressed="true" onclick="setTheme('firefly')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Đêm Đom Đóm">✨<span class="hidden lg:inline ml-1">Đom Đóm</span></button>
-            <button data-theme-btn="paper" aria-label="Chọn giao diện Quán Cà Phê Giấy" aria-pressed="false" onclick="setTheme('paper')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Quán Cà Phê Giấy">☕<span class="hidden lg:inline ml-1">Cà Phê Giấy</span></button>
-            <button data-theme-btn="rain" aria-label="Chọn giao diện Cửa Sổ Mưa" aria-pressed="false" onclick="setTheme('rain')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Cửa Sổ Mưa">🌧️<span class="hidden lg:inline ml-1">Cửa Sổ Mưa</span></button>
-            <button data-theme-btn="sakura" aria-label="Chọn giao diện Gió Hoa Anh Đào" aria-pressed="false" onclick="setTheme('sakura')" class="theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all" title="Gió Hoa Anh Đào">🌸<span class="hidden lg:inline ml-1">Anh Đào</span></button>
-          </div>
-
-          <button id="sfx-toggle-btn" aria-label="Bật hoặc tắt âm thanh chạm êm" onclick="toggleUISfx()" class="surface-soft min-w-[40px] min-h-[40px] px-2 rounded-xl flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition-all" title="Bật/Tắt tiếng chạm êm">
-            <span id="sfx-icon">🔕</span>
-          </button>
-        </div>
+      <!-- Điều hướng tích hợp cùng hàng trên Desktop -->
+      <div class="header-nav-wrap">
+        <button id="nav-arrow-left" type="button" onclick="scrollNavBy(-200)" class="header-nav-arrow surface-card" aria-label="Cuộn trái">‹</button>
+        <nav id="main-nav-scroller" class="flex-1 scroll-smooth" aria-label="Điều hướng chính">
+          <button data-nav="home" aria-current="page" type="button" onclick="switchView('home')" class="nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px]">🏡 Trang chủ</button>
+          <button data-nav="study" type="button" onclick="switchView('study')" class="nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px]">⏱️ Góc học</button>
+          <button data-nav="wheel" type="button" onclick="switchView('wheel')" class="nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px]">🎡 Ăn gì</button>
+          <button data-nav="healing" type="button" onclick="switchView('healing')" class="nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px]">🌬️ Chữa lành</button>
+          <button data-nav="tarot" type="button" onclick="switchView('tarot')" class="nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px]">🃏 Quẻ vui</button>
+          <button data-nav="tools" type="button" onclick="switchView('tools')" class="nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px]">🍜 Tạp hóa</button>
+          <button data-nav="stress" type="button" onclick="switchView('stress')" class="nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px]">🫧 Xả stress</button>
+        </nav>
+        <button id="nav-arrow-right" type="button" onclick="scrollNavBy(200)" class="header-nav-arrow surface-card" aria-label="Cuộn phải">›</button>
       </div>
 
-      <!-- Unified Single-Row Horizontal Navigation (PC & Mobile with Sleek Scrollbar & Arrows) -->
-      <div class="relative flex items-center pb-2.5 pt-0.5">
-        <button id="nav-arrow-left" onclick="scrollNavBy(-220)" class="hidden md:flex items-center justify-center w-8 h-8 rounded-xl surface-card shrink-0 mr-1.5 text-xs font-bold opacity-0 pointer-events-none transition-opacity" aria-label="Cuộn trái">‹</button>
-        <nav id="main-nav-scroller" class="flex-1 flex items-center gap-1.5 overflow-x-auto nice-scroll pb-1.5 scroll-smooth" aria-label="Điều hướng chính">
-          <button data-nav="home" aria-current="page" onclick="switchView('home')" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px]">🏡 Trang chủ</button>
-          <button data-nav="study" onclick="switchView('study')" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px]">⏱️ Góc học</button>
-          <button data-nav="wheel" onclick="switchView('wheel')" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px]">🎡 Ăn gì</button>
-          <button data-nav="healing" onclick="switchView('healing')" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px]">🌬️ Chữa lành</button>
-          <button data-nav="tarot" onclick="switchView('tarot')" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px]">🃏 Quẻ vui</button>
-          <button data-nav="tools" onclick="switchView('tools')" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px]">🍜 Tạp hóa</button>
-          <button data-nav="stress" onclick="switchView('stress')" class="nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px]">🫧 Xả stress</button>
-        </nav>
-        <button id="nav-arrow-right" onclick="scrollNavBy(220)" class="hidden md:flex items-center justify-center w-8 h-8 rounded-xl surface-card shrink-0 ml-1.5 text-xs font-bold opacity-0 pointer-events-none transition-opacity" aria-label="Cuộn phải">›</button>
+      <!-- Cụm nút điều khiển: Quick Pomodoro + 4 Themes + Soft Tap Sound -->
+      <div id="header-controls" class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="switchView('study')" aria-label="Mở Góc Học Pomodoro và xem thời gian còn lại" class="hidden sm:flex items-center gap-1.5 surface-soft px-2.5 py-1 rounded-xl text-xs font-bold min-h-[34px] hover:opacity-90 transition-all" title="Mở Góc Học Pomodoro">
+          <span id="header-pomo-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="header-pomo-time" class="tabular-nums">25:00</span>
+        </button>
+
+        <div id="theme-switcher" class="flex items-center surface-soft rounded-xl p-1 gap-0.5" role="group" aria-label="Chọn không gian">
+          <button data-theme-btn="firefly" type="button" aria-label="Chọn giao diện Đêm Đom Đóm" aria-pressed="true" onclick="setTheme('firefly')" class="theme-btn header-theme-btn text-xs font-semibold transition-all" title="Đêm Đom Đóm">✨</button>
+          <button data-theme-btn="paper" type="button" aria-label="Chọn giao diện Quán Cà Phê Giấy" aria-pressed="false" onclick="setTheme('paper')" class="theme-btn header-theme-btn text-xs font-semibold transition-all" title="Quán Cà Phê Giấy">☕</button>
+          <button data-theme-btn="rain" type="button" aria-label="Chọn giao diện Cửa Sổ Mưa" aria-pressed="false" onclick="setTheme('rain')" class="theme-btn header-theme-btn text-xs font-semibold transition-all" title="Cửa Sổ Mưa">🌧️</button>
+          <button data-theme-btn="sakura" type="button" aria-label="Chọn giao diện Gió Hoa Anh Đào" aria-pressed="false" onclick="setTheme('sakura')" class="theme-btn header-theme-btn text-xs font-semibold transition-all" title="Gió Hoa Anh Đào">🌸</button>
+        </div>
+
+        <button id="sfx-toggle-btn" type="button" aria-label="Bật hoặc tắt âm thanh chạm êm" onclick="toggleUISfx()" class="surface-soft header-sfx-btn rounded-xl flex items-center justify-center text-sm hover:opacity-90 active:scale-95 transition-all" title="Bật/Tắt tiếng chạm êm">
+          <span id="sfx-icon">🔕</span>
+        </button>
       </div>
     </div>
   </header>
@@ -3577,28 +3681,28 @@
     </div>
   </div>
 
-  <!-- ==================== FLOATING MINI-PLAYER (COLLAPSIBLE ON MOBILE) ==================== -->
-  <div id="mini-player-dock" class="mini-player-dock fixed inset-x-0 bottom-0 z-40 flex justify-end px-3 md:px-6 py-2.5 pointer-events-none">
+  <!-- ==================== FLOATING MINI-PLAYER (GỌN GÓC PHẢI, THU GỌN ĐƯỢC TRÊN MỌI THIẾT BỊ) ==================== -->
+  <div id="mini-player-dock" class="mini-player-dock">
     <!-- Collapsed Pill -->
-    <button id="mini-collapsed-btn" aria-label="Mở trình phát nhạc thu gọn" onclick="setMiniCollapsed(false)" class="hidden surface-card pointer-events-auto rounded-full w-12 h-12 flex items-center justify-center shadow-xl text-base" title="Mở trình phát nhạc">🎶</button>
+    <button id="mini-collapsed-btn" type="button" aria-label="Mở trình phát nhạc" onclick="setMiniCollapsed(false)" class="hidden mini-collapsed-pill surface-card pointer-events-auto rounded-full flex items-center justify-center shadow-xl text-base hover:opacity-95 active:scale-95 transition-all" title="Mở trình phát nhạc">🎶</button>
 
     <!-- Expanded Pill -->
-    <div id="mini-expanded-bar" class="surface-card pointer-events-auto rounded-full px-2.5 py-1.5 flex items-center gap-2 shadow-xl">
-      <button id="mini-play-btn" onclick="AudioStudio.togglePlay()" class="w-10 h-10 rounded-full accent-btn flex items-center justify-center text-xs shrink-0" aria-label="Phát hoặc tạm dừng">▶</button>
-      <button onclick="toggleMusicDrawer(true)" aria-label="Mở phòng nhạc và bộ trộn âm thanh" class="flex items-center gap-2 text-left min-w-0 focus:outline-none">
-        <div id="mini-eq" class="flex items-end gap-0.5 h-3.5 shrink-0">
+    <div id="mini-expanded-bar" class="surface-card pointer-events-auto rounded-full flex items-center gap-1.5 shadow-xl">
+      <button id="mini-play-btn" type="button" onclick="AudioStudio.togglePlay()" class="w-8 h-8 rounded-full accent-btn flex items-center justify-center text-[11px] shrink-0" aria-label="Phát hoặc tạm dừng">▶</button>
+      <button type="button" onclick="toggleMusicDrawer(true)" aria-label="Mở phòng nhạc và bộ trộn âm thanh" class="flex items-center gap-1.5 text-left min-w-0 px-1">
+        <div id="mini-eq" class="flex items-end gap-0.5 h-3 shrink-0">
           <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
         </div>
         <div class="leading-tight min-w-0">
-          <div id="mini-track-name" class="text-xs font-bold truncate max-w-[112px] sm:max-w-[145px]">Đêm Mưa Băng Cassette</div>
-          <div class="text-[10px] text-mut"><span id="mini-elapsed-time" class="tabular-nums">00:00</span> • Chạm mở bộ trộn</div>
+          <div id="mini-track-name" class="text-[11px] font-bold truncate max-w-[112px] sm:max-w-[145px]">Đêm Mưa Băng Cassette</div>
+          <div class="text-[10px] text-mut tabular-nums"><span id="mini-elapsed-time">00:00</span> · Bộ trộn</div>
         </div>
       </button>
       <div class="flex items-center gap-1 shrink-0">
-        <button aria-label="Phát bài trước" onclick="AudioStudio.prevTrack()" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bài trước">⏮</button>
-        <button aria-label="Phát bài tiếp theo" onclick="AudioStudio.nextTrack()" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bài tiếp">⏭</button>
-        <button aria-label="Mở bộ trộn nhạc" onclick="toggleMusicDrawer(true)" class="surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Bộ trộn nhạc">🎛️</button>
-        <button aria-label="Thu gọn trình phát nhạc" onclick="setMiniCollapsed(true)" class="md:hidden surface-soft w-8 h-8 rounded-full flex items-center justify-center text-[11px]" title="Thu gọn">▾</button>
+        <button type="button" aria-label="Phát bài trước" onclick="AudioStudio.prevTrack()" class="surface-soft mini-ctrl-btn" title="Bài trước">⏮</button>
+        <button type="button" aria-label="Phát bài tiếp theo" onclick="AudioStudio.nextTrack()" class="surface-soft mini-ctrl-btn" title="Bài tiếp">⏭</button>
+        <button type="button" aria-label="Mở bộ trộn nhạc" onclick="toggleMusicDrawer(true)" class="surface-soft mini-ctrl-btn" title="Bộ trộn nhạc">🎛️</button>
+        <button type="button" aria-label="Thu gọn trình phát nhạc" onclick="setMiniCollapsed(true)" class="surface-soft mini-ctrl-btn" title="Thu gọn">▾</button>
       </div>
     </div>
   </div>
@@ -4906,6 +5010,8 @@
         if (vibe) vibe.textContent = `${tr.bpm} BPM`;
         const eq = document.getElementById('mini-eq');
         if (eq) eq.classList.toggle('eq-playing', isPlaying);
+        const collapsedBtn = document.getElementById('mini-collapsed-btn');
+        if (collapsedBtn) collapsedBtn.classList.toggle('is-playing', isPlaying);
         syncAudioPreferenceControls();
         renderStudioTracks();
       }
@@ -4956,12 +5062,9 @@
         });
       }
 
-      // Persist the latest volume slider positions even when the page is closed quickly.
-      window.addEventListener('pagehide', flushAudioPreferences);
-
-      // Preserve the audio scheduler when the page enters the back-forward cache.
-      // Rebuild it on restoration so a stale Worker tick cannot leave playback silent.
+      // Flush volume preferences and clean up Worker when leaving the page (preserve for bfcache).
       window.addEventListener('pagehide', (event) => {
+        flushAudioPreferences();
         if (!event.persisted) disposeSchedulerWorker();
       });
       window.addEventListener('pageshow', (event) => {
@@ -5014,9 +5117,10 @@
         musicReturnFocus = null;
       }
     }
-    function setMiniCollapsed(collapsed) {
+    function setMiniCollapsed(collapsed, persist = true) {
       document.getElementById('mini-expanded-bar').classList.toggle('hidden', collapsed);
       document.getElementById('mini-collapsed-btn').classList.toggle('hidden', !collapsed);
+      if (persist) safeStorageWrite('tcx_mini_collapsed_v1', String(!!collapsed));
     }
 
     /* =========================================================================
@@ -5135,7 +5239,7 @@
       document.querySelectorAll('.theme-btn').forEach((b) => {
         const act = b.getAttribute('data-theme-btn') === name;
         b.setAttribute('aria-pressed', String(act));
-        b.className = `theme-btn min-w-[36px] min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold transition-all ${act ? 'accent-pill' : 'text-sec hover:opacity-100'}`;
+        b.className = `theme-btn header-theme-btn text-xs font-semibold transition-all ${act ? 'accent-pill' : 'text-sec hover:opacity-100'}`;
       });
       initAtmParticles();
     }
@@ -5182,12 +5286,11 @@
       const leftBtn = document.getElementById('nav-arrow-left');
       const rightBtn = document.getElementById('nav-arrow-right');
       if (!nav || !leftBtn || !rightBtn) return;
-      const canLeft = nav.scrollLeft > 8;
-      const canRight = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 8;
-      leftBtn.classList.toggle('opacity-0', !canLeft);
-      leftBtn.classList.toggle('pointer-events-none', !canLeft);
-      rightBtn.classList.toggle('opacity-0', !canRight);
-      rightBtn.classList.toggle('pointer-events-none', !canRight);
+      const overflows = nav.scrollWidth > nav.clientWidth + 4;
+      const canLeft = overflows && nav.scrollLeft > 6;
+      const canRight = overflows && (nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 6);
+      leftBtn.classList.toggle('is-visible', canLeft);
+      rightBtn.classList.toggle('is-visible', canRight);
     }
 
     function scrollNavBy(px) {
@@ -5228,7 +5331,7 @@
         const act = b.getAttribute('data-nav') === viewId;
         if (act) b.setAttribute('aria-current', 'page');
         else b.removeAttribute('aria-current');
-        b.className = `nav-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all min-h-[38px] ${act ? 'accent-pill' : 'text-sec'}`;
+        b.className = `nav-pill shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all min-h-[34px] ${act ? 'accent-pill' : 'text-sec'}`;
         if (act) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
       if (viewId === 'wheel') setTimeout(resizeWheelCanvas, 40);
@@ -5275,7 +5378,10 @@
     function launchConfetti(count = 45) {
       if (prefersReducedMotion) return;
       if (isLowPowerDevice) count = Math.min(count, 22);
-      confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1 : 2);
+      confettiCanvas.width = Math.round(window.innerWidth * dpr);
+      confettiCanvas.height = Math.round(window.innerHeight * dpr);
+      confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const colors = ['#f59e0b', '#e11d48', '#8b5cf6', '#10b981', '#38bdf8', '#f472b6'];
       for (let i = 0; i < count; i++) {
         confettiPieces.push({
@@ -5287,7 +5393,7 @@
       }
       if (!confettiRaf) {
         (function loop() {
-          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
           confettiPieces = confettiPieces.filter((p) => p.life > 0.02);
           confettiPieces.forEach((p) => {
             p.x += p.vx; p.y += p.vy; p.vy += 0.3; p.rot += p.vRot; p.life -= 0.016;
@@ -5297,7 +5403,7 @@
             confettiCtx.restore();
           });
           if (confettiPieces.length) confettiRaf = requestAnimationFrame(loop);
-          else { confettiRaf = null; confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+          else { confettiRaf = null; confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
         })();
       }
     }
@@ -7233,7 +7339,9 @@
       switchStressTab('burn');
       refillBubbles();
       initKalimba();
-      if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) setMiniCollapsed(true);
+      const savedMiniCollapsed = safeStorageRead('tcx_mini_collapsed_v1', null);
+      if (savedMiniCollapsed !== null) setMiniCollapsed(savedMiniCollapsed === 'true', false);
+      else if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) setMiniCollapsed(true, false);
 
       const initialHashView = String(window.location.hash || '').replace(/^#/, '');
       switchView(ALL_VIEWS.includes(initialHashView) ? initialHashView : 'home', false, false);

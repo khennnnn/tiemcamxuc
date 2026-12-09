@@ -124,3 +124,10 @@ Lưu ý: âm thanh được tổng hợp ngay trong trình duyệt. Nếu nghe t
 - **Làm dịu 2 chủ đề sáng (`paper` Cà Phê Giấy & `sakura` Gió Hoa Anh Đào):** hạ độ chói nền và thẻ sang tông ấm/phấn mờ dịu (`#ebe2d3` / `#f5efe4` và `#efe2e7` / `#f7eff2`), bỏ lớp trộn trắng và `backdrop-filter` lồng nhau trên giao diện sáng, tăng độ tương phản chữ phụ, chữ mờ và chữ điểm nhấn (`>= 6.2:1`), đồng thời chỉnh màu phím Đàn Chill và bóng khí rõ nét hơn.
 - **Loại bỏ viền bao quanh dày khi chọn mục / ô nhập liệu:** xóa toàn bộ `outline: 2px/3px` lệch khung từng đè lên nhãn; tạo lớp `.field-input` đồng nhất bo góc và nền cho mọi ô nhập/chọn, tách khoảng cách nhãn rõ ràng (`flex-col gap-1.5`), chỉ hiện viền siêu mảnh `1px` ôm sát khi focus hoặc điều hướng bằng bàn phím.
 - **Dọn gọn & tối ưu mượt mà:** tái cấu trúc phần Custom CSS gọn gàng không trùng lặp media query, chỉ bật `will-change` trong lúc chuyển tab, gộp và debounce sự kiện `resize`, đồng bộ `offline.html` theo bảng màu mới và nâng Service Worker lên `v8`.
+
+## Tối ưu hóa không gian Header, Mini-Player & vá lỗi responsive (09/12/2026 — bản v9)
+
+- **Vá lỗi `.hidden { display: none !important; }`:** gỡ quy tắc unlayered ghi đè các lớp hiển thị responsive (`sm:flex`, `sm:block`, `md:flex`), khôi phục đồng hồ Pomodoro nhanh trên thanh trên cùng và hiển thị đúng trên mọi kích thước màn hình.
+- **Header gọn 1 hàng trên Desktop (`56px`):** gộp logo, 7 mục điều hướng và cụm nút điều khiển vào một hàng duy nhất ở màn hình `>= 1080px`; thêm hiệu ứng kính mờ (`backdrop-filter: blur(16px)`) cùng độ đục cao hơn (và nền đặc ở chế độ `lite`) để chấm dứt tình trạng lộ chữ nội dung khi cuộn trang.
+- **Mini-Player nổi gọn góc phải:** bỏ hoàn toàn dải thanh ngang tối kín đáy màn hình, giảm chiều cao pill và khoảng đệm đáy trang; mở nút thu gọn (`▾`) cho cả PC lẫn di động, lưu trạng thái thu gọn vào `localStorage` và thêm dấu chấm báo đang phát trên nút tròn thu gọn.
+- **Tinh gọn mã nguồn:** gộp sự kiện `pagehide` trùng lặp trong `AudioStudio`, nhân tỷ lệ `devicePixelRatio` cho `confetti-canvas` sắc nét trên màn hình Retina, và nâng phiên bản cache Service Worker lên `v9`.
